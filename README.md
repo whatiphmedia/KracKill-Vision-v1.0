@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.0.4
+# KracKill$ Vision v1.0.5
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters, splits stems, transcribes and times lyrics, cuts lyric-driven encyclopedia pages, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.0.4, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.0.5, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -436,7 +436,7 @@ The target cursor and the setting highlight give two levels of feedback: which m
 | 3 | Split stems / Model files… | Spleeter 4-stem split (see [Stems](#stems)). Model files… loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. |
 | 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings (exports always use the full mix). |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
-| 6 | Game | Shows or hides the mini game strip. |
+| 6 | Game | Turns the mini game on or off. **Hide** on the strip puts it away until Game is pressed again. |
 | 7 | Ruler | Drag to scrub. It shows the whole track and marks the zoomed window. |
 | 8 | Mix | RGB waveform of the track, with the output volume. The zoomed window is outlined. |
 | 9 | Stem lanes | Drums, vocals, other, bass, each with volume, **M** (mute) and **S** (solo). They appear only after a split. |
@@ -460,7 +460,7 @@ The zoom ruler, video lanes and camera lane zoom together. The mix lane, stem la
 | Action | Keys and gestures |
 |---|---|
 | Zoom in / out around the playhead | `=` / `−`, or the **+** / **−** buttons |
-| Zoom around the pointer | Scroll over any lane (trackpad pinch on a Mac) |
+| Zoom around the pointer | Scroll or Ctrl/⌘ + scroll over any lane (trackpad pinch on a Mac) |
 | Fit the whole track | `\` or Shift + Z, or **Fit** |
 | Pan | Shift + scroll, a sideways trackpad swipe, or Shift-drag on the zoom ruler |
 | Phones and tablets | Pinch on any lane to zoom, two fingers to pan |
@@ -471,6 +471,8 @@ The zoom ruler, video lanes and camera lane zoom together. The mix lane, stem la
 - **Zoom ruler labels:** seconds plus frames at 30 fps, for example `0:06 +10f`. Frame ticks show when zoomed in far enough.
 - **Snap:** keyframes, clip moves and trims, loop drags and camera keys land on whole frames at 30 fps. Snap is on by default, and the setting is remembered in this browser.
 - **Playback:** while playing zoomed in, the view follows the playhead when it runs off the edge.
+- **Waveforms zoom too:** the mix and stem lanes show the zoomed window, drawn from the samples themselves, down to single samples. Drag a loop's start or end on its own; Shift snaps it to the beat grid; the status line shows the loop to the millisecond. The top ruler stays the full-length overview.
+- **Space** plays and pauses everywhere except in text fields. **Enter** (or a click) activates buttons and other controls.
 - **Mini game:** the shortcuts are ignored while the game is being played, because it uses W A S D.
 
 #### Camera path
@@ -581,25 +583,26 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 
 ![Lyrics](docs/pics/lyrics.png)
 
-The words of the vocal, each with a start and end time. They drive [Wiki layers](#wiki-layer). **Lyrics** in Timeline & Waveform opens the editor as a dropdown over a frosted blur, like the log readout; on phones it is as wide as the modules.
+The words of the vocal, each with a start and end time. They drive [Wiki layers](#wiki-layer). **Lyrics** in Timeline & Waveform opens the editor inside the viewport: docked on its right on computers, filling it on phones. It stays open while you work anywhere else and closes with **Lyrics** or its **Done** button (or Esc).
 
 | # | Control | Use |
 |---|---|---|
 | 1 | Paste | Paste the words, one sung line per line. |
 | 2 | Import | `.txt` (words only), `.lrc` (line times, and word times in `<mm:ss.xx>` tags) or `.srt` (cue times). Words between two known times are spread by syllable count. |
 | 3 | Export .lrc | Saves the lyrics with a time for every word. |
-| 4 | Transcribe | Whisper writes the words with their times from the vocal (see below). Press again to stop. |
-| 5 | Language | **Auto language** (detected from the first piece) or one of 32 languages. |
+| 4 | Transcribe | Writes the words with their times from the vocal (see below). Press again to stop. |
+| 5 | Model / Language | **Whisper base** or, on computers with WebGPU, **Parakeet v3** (more accurate). Whisper: **Auto language** or one of 32 languages. |
 | 6 | Auto-time | Times the words you have from the audio: finds where the vocal is active and where syllables start, spreads the words by syllable count and snaps each to the nearest syllable start. |
 | 7 | Tap | Play the track and tap (or press **T**) as each word starts. Taps start at the selected word. |
 | 8 | Word list | Every word with its start time, by line. The word being sung is marked in the Wiki marker colour as the track plays. Click a word to jump the playhead to it and select it. |
-| 9 | Selected word | Edit the text; nudge the start or end by 0.05 s or set it to the playhead; **Skip** (the previous word stays on screen); **Add after**; **Delete**. |
+| 9 | Selected word | Edit the text. Start and end: type a time (`1:02.37` or `62.37`), click − / + for 0.01 s, or hold them (the step grows from 0.01 s to 0.25 s over 2 s); ↑ / ↓ in the box nudge 0.01 s (Shift: 0.25 s); **At playhead**. **Skip** (the previous word stays on screen), **Add after**, **Delete**. |
 
 - **Source:** Transcribe and Auto-time use the vocal stem when stems are split (much cleaner), otherwise the mix. With a loop range set, they work only inside it.
-- **Saving:** the lyrics are kept in this browser with the track name. Esc or a click outside closes the editor.
+- **Saving:** the lyrics are kept in this browser with the track name.
 
 #### Transcribe
 
+- **Parakeet v3 (computers):** NVIDIA Parakeet TDT 0.6B v3 (CC-BY-4.0), 25 European languages, with punctuation. Much more accurate than Whisper base on sung vocals. About 1.3 GB, downloaded once into the working folder (`models/parakeet-tdt-0.6b-v3`), each file checked against its published SHA-256, and read from there afterwards. Runs on the GPU (WebGPU) in Chrome or Edge; the GPU needs 16-bit shader support. Each word piece is timed by the frame it lands on (80 ms frames). Quiet stems are brought up to a normal level first.
 - **Model:** Whisper base (OpenAI, MIT), the timestamped ONNX export (onnx-community/whisper-base_timestamped, 8-bit): an encoder and a decoder (about 77 MB) and the vocabulary (1 MB). Handled like the Spleeter models: fetched when you transcribe, checked against published checksums, kept in memory for this session only (see [Hosting and model files](#hosting-and-model-files)).
 - **Where it runs:** on this computer, in background workers on the same verified ONNX Runtime as the stem split (up to two workers on desktop, one on phones). The audio never leaves the computer.
 - **Pieces:** the vocal is cut into pieces of up to 30 seconds at its quietest moments. Parts with no singing are skipped. Words appear in the list as each piece finishes.
@@ -651,7 +654,7 @@ A layer source that fills the frame with encyclopedia pages, cutting to a new pa
 
 | # | Control | Use |
 |---|---|---|
-| 1 | Save location | File name. **Browse** picks where to save, in browsers that support it. |
+| 1 | File name / Working folder | The export's name. **Working folder** (computers): where everything the app saves goes; **Choose** / **Change** sets it. |
 | 2 | Format | MP4 (H.264 + audio), MOV (H.264 + PCM, for editors), animated WebP, GIF. |
 | 3 | Aspect ratio / Resolution / Frame rate | 16:9, 9:16, 1:1, 4:3, 4:5, 21:9 · 480p to 1440p · 24, 25, 30, 50, 60 fps. |
 | 4 | Duration | **Loop** matches the loop, or the whole track when no loop is set. Otherwise type a length in seconds. |
@@ -669,7 +672,7 @@ A layer source that fills the frame with encyclopedia pages, cutting to a new pa
   - A WAV copy is written next to the MP4 only when the audio is Opus and **Import to Resolve** is on, because Resolve can't read Opus. If a browser can encode neither, the audio is saved as a WAV.
 - **MOV:** uses PCM audio for compatibility with editing software.
 - **Phones and tablets:** a loaded track exports frame by frame: each frame is drawn on its own clock and reacts to the track's audio at that exact moment (stems and video lanes included), so the file never skips or repeats a frame. A slow phone takes longer than the clip; the track doesn't play while it renders. The preview shows every frame, thinning out only if the phone falls behind. Mic, tab audio and WebM export in real time. The export runs inside the viewport, framed to the output's aspect ratio, with progress and buttons along its bottom. No new tab opens (a background tab stops rendering), the covered live view stops drawing, and the screen stays awake. Video is encoded at about 0.3 bits per pixel per frame (8–30 Mbps), as phones hold the whole video in memory until it is saved. Keep the app in front until it finishes.
-- **Side files stay together:** with Import to Resolve or Stems on and no folder picked, the export asks for one folder and saves the video, the timeline and the stems there under the same name. The timeline links them by name, so Resolve finds them without the folder path. An existing file is never overwritten; the new one gets ` (2)`. Browsers without folder access save everything to Downloads.
+- **Working folder (computers):** asked for the first time something is saved, then remembered in this browser (the browser asks for permission again in a new session). Exports and their side files, stems, lyrics, credits and downloaded models all go there. The video, the Resolve timeline and the stems share a name and sit together, so Resolve finds them by name. An existing file is never overwritten; the new one gets ` (2)`. Phones and browsers without folder access save to Downloads.
 - **Quality:** H.264 is encoded at near-constant quality (quantizer 17) where the browser supports it, otherwise at about 0.5 bits per pixel per frame (12–160 Mbps), so blur and fast motion hold up.
 - **Colour:** encoded in the colour space set in Color Palette Select.
 - **While exporting:** the decorative animations (header, clock, mini game, graphs, timeline) pause, on every device.
@@ -705,6 +708,7 @@ A layer source that fills the frame with encyclopedia pages, cutting to a new pa
 
 - **What is captured:** any settled change in any module, on any layer, plus Release the krack, preset loads and visualizer drags. Up to 80 steps, in memory for this tab only.
 - **Locks:** the lock in each module header keeps that module as it is when you undo or redo; only unlocked modules step back. Locks are remembered in this browser.
+- **One module:** ↶ next to each lock undoes only that module's last change. The global undo can take it back.
 
 **Preset manager**
 
@@ -780,7 +784,7 @@ The rocket button flips to the word RE-LAUNCH on hover. It asks first; then the 
 | Behaviour | Detail |
 |---|---|
 | Hover scaling | The module under the pointer grows and the others in its column shrink, with no gap left. It starts immediately on hover and takes 0.2 s. It is off on touch screens and narrow windows. |
-| Minimize (1, 2) | Click or tap a module's header to roll it up, and again to open it. The other modules in the column take the space. The header's own buttons (lock, layer pages) keep their jobs, and Enter or Space folds it from the keyboard. |
+| Minimize (1, 2) | Click or tap a module's header to roll it up, and again to open it. The other modules in the column take the space. The header's own buttons (undo, lock, layer pages) keep their jobs, and Enter folds it from the keyboard. |
 | Fold Export (3) | Clicking the Export header folds it to the right, so the timeline gets the full width. Click the tab to open it. |
 | Remembering | Minimize and fold states are remembered in this browser. The first visit and Re-launch open with Krack'd Vision, Krack'd FX, Color Palette Select, Krack'd Theme and Export minimized, and on phones Variable Matrix too. |
 | Typed values | Click any number to type a value. On hover the number turns the theme's contrast colour. While typing, a thin box frames it, and the box fades out when the pointer leaves. |
@@ -803,7 +807,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Video | The preview picture is drawn at a maximum of 480 px. |
 | Release the krack | Same module in the visualizer's lower right corner, sized for a thumb. The rocket and blast play inside the visualizer window, so scrolling right after a press moves them with it, and every module shakes; instead of the shockwave (which the pinned visualizer can't take cleanly), one ripple runs up the app from the bottom of the screen. |
 | Re-launch | The rocket, ripple and rumble run from the bottom of the screen up. |
-| Lyrics | The editor is as wide as the modules and opens above or below the button, wherever it fits. Transcribe runs in one worker. |
+| Lyrics | The editor fills the viewport. Transcribe uses Whisper, in one worker. |
 | Timeline zoom | Pinch on any lane to zoom, two fingers to pan. |
 | Hover effects | Hover scaling, the target cursor and the setting highlight are off on touch screens. |
 | Game | Its own **Mini game** module at the bottom of the module stack, appearing with one faint ripple up the app, and a glow on the bottom edge of the screen until you scroll to it. Touch controls: drag to steer, auto-fire while touching. |
@@ -815,10 +819,10 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Measure | Detail |
 |---|---|
 | Local processing | Audio, video and images are read from your computer and never uploaded. |
-| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter and Whisper model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
+| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper and Parakeet model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
-| Model integrity | Each Spleeter and Whisper model must match its published SHA-256 and size, whatever its source (the Whisper vocabulary, its git object id). A changed file is refused. |
-| Models in memory | Model files are kept in memory for the session only. Nothing is written to the browser's storage, and the requests skip the browser's download cache. |
+| Model integrity | Each Spleeter, Whisper and Parakeet model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
+| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet, at 1.3 GB, is saved once in the working folder you chose, and nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
 | Settings | Stored only in this browser (localStorage): settings, lyrics, looked-up Wikipedia words. |
@@ -869,6 +873,7 @@ To host your own copy:
 | KracKill$ Vision | See `LICENSE` (Apache-2.0) |
 | Spleeter models (Deezer) | Apache-2.0 |
 | Whisper base (OpenAI), ONNX export by onnx-community | MIT |
+| Parakeet TDT 0.6B v3 (NVIDIA), ONNX export by istupakov, WebGPU package by striimit | CC-BY-4.0 |
 | Wikipedia article text (only when Wiki › Page text is set to Wikipedia) | CC BY-SA 4.0: credits saved with each export |
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
@@ -891,6 +896,15 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.5
+
+- **Parakeet lyrics transcription** on computers: much more accurate than Whisper on sung vocals; downloaded once into the working folder.
+- **Working folder** for everything the app saves; the old folder settings are gone.
+- **Lyrics editor** docked in the viewport; typed times and press-and-hold − / + (0.01 s, growing to 0.25 s).
+- **Per-module undo**, beside each lock.
+- **Waveforms zoom** with the timeline for exact loop points.
+- **Space** plays and pauses only; Enter activates controls. **Hide** on the mini game.
 
 ### 1.0.4
 
