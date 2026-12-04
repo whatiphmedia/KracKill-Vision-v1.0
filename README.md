@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.0.5
+# KracKill$ Vision v1.0.6
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters, splits stems, transcribes and times lyrics, cuts lyric-driven encyclopedia pages, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.0.5, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.0.6, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -433,7 +433,7 @@ The target cursor and the setting highlight give two levels of feedback: which m
 |---|---|---|
 | 1 | Input | Demo, Mic, Tab audio, or an audio file. The startup mix loads on the first click or key press, unless you pick another input first, and plays once. |
 | 2 | Transport | Play/Pause, Loop, Clear loop. |
-| 3 | Split stems / Model files… | Spleeter 4-stem split (see [Stems](#stems)). Model files… loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. |
+| 3 | Split stems / model / Load stems… / Model files… | Splits the track into 4 stems with the chosen model: **Spleeter**, or on computers with WebGPU **RoFormer + Spleeter** (cleaner). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
 | 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings (exports always use the full mix). |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
 | 6 | Game | Turns the mini game on or off. **Hide** on the strip puts it away until Game is pressed again. |
@@ -497,14 +497,15 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 
 #### Stems
 
-- **Engine:** Spleeter 4-stem (Deezer, Apache-2.0), split into drums, vocals, other and bass.
-- **Where it runs:** on this computer, in background workers, several blocks at once across your CPU cores. A full song takes seconds.
-- **Models:** about 79 MB, fetched when you split and kept in memory for this session only. Nothing is saved in the browser; a second split in the same session reuses them, and the next session fetches them again. Each file is checked against its SHA-256 before use. Copies saved by earlier versions are deleted.
-- **What stems change:** only what drives the visuals. Stems can also be sources in Variable Matrix.
-- **Why Spleeter only:**
-  - HT-Demucs was tried. On the CPU it took about 8 minutes per song, and its GPU path did not work reliably in browsers.
-  - A fast estimate mode was also removed.
-  - Spleeter's accuracy was judged sufficient.
+| Way | What it does |
+|---|---|
+| **Spleeter** (default, every device) | Spleeter 4-stem (Deezer, Apache-2.0): drums, vocals, other and bass, on this computer in background workers across your CPU cores. A song takes seconds. The models (about 79 MB) are fetched when you split and kept in memory for the session only. |
+| **RoFormer + Spleeter** (computers with WebGPU) | The vocal comes from Mel-Band RoFormer (Kimberley Jensen's checkpoint, MIT; ONNX by audiojs), about 12 dB vocal SDR against Spleeter's 7. The rest of the mix (the track minus that vocal) then goes through Spleeter for drums, bass and other, which split far cleaner with the voice already out. The model (464 MB) is downloaded once into the working folder (`models/mel-roformer`) and runs on the GPU in 8 s pieces. A 3-minute song takes about 1–3 minutes on a recent GPU. |
+| **Load stems…** (every device) | Uses stems you made elsewhere (UVR, MVSEP, a DAW). Pick up to four audio files; they're matched by name (vocals, drums, bass, other or instrumental), and unnamed ones fill the rest in order. A missing stem is silent. Each is fitted to the track's length and sample rate, and a length mismatch is reported. |
+
+- **What stems change:** what drives the visuals, the vocal used by Lyrics (Transcribe and Auto-time), and stem exports. Stems can also be sources in Variable Matrix.
+- **Checks:** every model file is checked against its published SHA-256 before use.
+- **HT-Demucs:** tried earlier on the CPU (about 8 minutes per song). It may come back on the GPU.
 
 #### Video lanes
 
@@ -819,10 +820,10 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Measure | Detail |
 |---|---|
 | Local processing | Audio, video and images are read from your computer and never uploaded. |
-| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper and Parakeet model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
+| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet and Mel-Band RoFormer model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
-| Model integrity | Each Spleeter, Whisper and Parakeet model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
-| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet, at 1.3 GB, is saved once in the working folder you chose, and nowhere else. |
+| Model integrity | Each Spleeter, Whisper, Parakeet and RoFormer model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
+| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB) and Mel-Band RoFormer (464 MB) are saved once in the working folder you chose, and nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
 | Settings | Stored only in this browser (localStorage): settings, lyrics, looked-up Wikipedia words. |
@@ -874,6 +875,7 @@ To host your own copy:
 | Spleeter models (Deezer) | Apache-2.0 |
 | Whisper base (OpenAI), ONNX export by onnx-community | MIT |
 | Parakeet TDT 0.6B v3 (NVIDIA), ONNX export by istupakov, WebGPU package by striimit | CC-BY-4.0 |
+| Mel-Band RoFormer vocals (Kimberley Jensen; architecture by ByteDance; code by Phil Wang and ZFTurbo), ONNX by audiojs | MIT |
 | Wikipedia article text (only when Wiki › Page text is set to Wikipedia) | CC BY-SA 4.0: credits saved with each export |
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
@@ -896,6 +898,12 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.6
+
+- **Cleaner stems:** RoFormer + Spleeter on computers (a Mel-Band RoFormer vocal, then Spleeter on the rest), downloaded once into the working folder.
+- **Load stems…:** use stems made in UVR or anywhere else.
+- **Fix:** Transcribe and Auto-time now read the vocal stem (they were reading drums after a split).
 
 ### 1.0.5
 
