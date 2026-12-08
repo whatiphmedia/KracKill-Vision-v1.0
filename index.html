@@ -3187,10 +3187,14 @@ function SC_CORE(scope){const vload=ORTL(scope);let ort=null,ses=null,io=null;co
   if(m.t==='init'){scope.__m={base:m.base,sri:m.sri,mod:'ort.webgpu.bundle.min.mjs',wf:'ort-wasm-simd-threaded.asyncify.wasm'};ort=await vload();ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
    const ad=scope.navigator.gpu&&await scope.navigator.gpu.requestAdapter();
    scope.postMessage({t:'prog',s:'Loading SCNet…'});
-   ses=await ort.InferenceSession.create(new Uint8Array(await m.model.arrayBuffer()),{executionProviders:ad?['webgpu','wasm']:['wasm'],graphOptimizationLevel:'all'});
+   scope.__mb=new Uint8Array(await m.model.arrayBuffer());scope.__gpu=!!ad;
+   ses=await ort.InferenceSession.create(scope.__mb,{executionProviders:ad?['webgpu','wasm']:['wasm'],graphOptimizationLevel:'all'});
    io={i:ses.inputNames[0],o:ses.outputNames[0]};scope.postMessage({t:'ready',gpu:!!ad});return}
   if(m.t==='run'){const spec=new Float32Array(4*NB*NF);stft(m.L,spec,0);stft(m.R,spec,1);
-   const r=await ses.run({[io.i]:new ort.Tensor('float32',spec,[1,4,NB,NF])}),o=r[io.o],d=o.data,v=d instanceof Float32Array?d:Float32Array.from(d);
+   let r;try{r=await ses.run({[io.i]:new ort.Tensor('float32',spec,[1,4,NB,NF])})}catch(x){if(!scope.__gpu)throw x;scope.__gpu=false;
+    scope.postMessage({t:'prog',fb:msg(x).slice(0,160),s:'The GPU couldn\u2019t run SCNet here; continuing on the CPU…'});try{await ses.release()}catch(_){}
+    ses=await ort.InferenceSession.create(scope.__mb,{executionProviders:['wasm'],graphOptimizationLevel:'all'});io={i:ses.inputNames[0],o:ses.outputNames[0]};r=await ses.run({[io.i]:new ort.Tensor('float32',spec,[1,4,NB,NF])})}
+   const o=r[io.o],d=o.data,v=d instanceof Float32Array?d:Float32Array.from(d);
    // 16 channels: source (drums, bass, other, vocals) × channel (L, R) × (re, im); drums and bass are kept, other is what's left
    const ob={t:'out',i:m.i},tr=[],ch=m.voc?[0,1,2,3,6,7]:[0,1,2,3];ch.forEach((c,k)=>{const a=new Float32Array(SEG);istft(v,c,a);ob['s'+k]=a;tr.push(a.buffer)});scope.postMessage(ob,tr)}}
  catch(x){scope.postMessage({t:'err',msg:msg(x)})}}}
@@ -3231,10 +3235,10 @@ async function scSplit(buf,dP,msg,voc){const SR=44100,C=485100,STEP=C/4,FADE=C/1
  const f=await mdlFile(dP,SC_HF,SC_F,'SCNet','models/scnet',msg);if(T.cancel)throw new Error('cancelled');
  const X=[buf.getChannelData(0),buf.getChannelData(buf.numberOfChannels>1?1:0)];
  msg('Starting SCNet…');STX.w={w:new Worker(URL.createObjectURL(new Blob([ORTL.toString()+'\n('+SC_CORE.toString()+')(self);'],{type:'text/javascript'})))};
- STX.w.w.addEventListener('message',e=>{if(e.data&&e.data.t==='prog')msg(e.data.s)});
+ const G={gpu:false};STX.w.w.addEventListener('message',e=>{if(e.data&&e.data.t==='prog'){msg(e.data.s);if(e.data.fb){G.gpu=false;dlog('warn','SCNet: WebGPU failed ('+e.data.fb+'), switched to the CPU')}}});
  const call=(m,tr)=>new Promise((res,rej)=>{const p=STX.w;p.rej=rej;const h=e=>{const d=e.data;if(d.t==='prog')return;off();d.t==='err'?rej(new Error(d.msg)):res(d)},er=e=>{off();rej(new Error(e.message||'the background worker stopped'))},
   off=()=>{p.w.removeEventListener('message',h);p.w.removeEventListener('error',er);p.rej=null};p.w.addEventListener('message',h);p.w.addEventListener('error',er);p.w.postMessage(m,tr||[])});
- const rd=await call({t:'init',base:ORT_BASE,sri:ORT_SRI,model:f});
+ const rd=G;G.gpu=!!(await call({t:'init',base:ORT_BASE,sri:ORT_SRI,model:f})).gpu;
  const B=len>2*(C-STEP)?C-STEP:0,PL=len+2*B,at=(x,i)=>{let j=i-B;if(j<0)j=-j;if(j>=len)j=2*len-2-j;return x[Math.max(0,Math.min(len-1,j))]};
  const mkB=()=>new AudioBuffer({numberOfChannels:2,length:len,sampleRate:SR}),dr=mkB(),ba=mkB(),ot=mkB(),vo=voc?mkB():null;
  const tg=[dr.getChannelData(0),dr.getChannelData(1),ba.getChannelData(0),ba.getChannelData(1)].concat(voc?[vo.getChannelData(0),vo.getChannelData(1)]:[]);

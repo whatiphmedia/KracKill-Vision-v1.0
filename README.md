@@ -501,7 +501,7 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 |---|---|
 | **Spleeter** (default, every device) | Spleeter 4-stem (Deezer, Apache-2.0): drums, vocals, other and bass, on this computer in background workers across your CPU cores. A song takes seconds. The models (about 79 MB) are fetched when you split and kept in memory for the session only. |
 | **RoFormer + Spleeter** (computers with WebGPU) | The vocal comes from Mel-Band RoFormer (Kimberley Jensen's checkpoint, MIT; ONNX by audiojs), about 12 dB vocal SDR against Spleeter's 7. The rest of the mix (the track minus that vocal) then goes through Spleeter for drums, bass and other, which split far cleaner with the voice already out. The model (464 MB) is downloaded once into the working folder (`models/mel-roformer`) and runs on the GPU in 8 s pieces. A 3-minute song takes about 1–3 minutes on a recent GPU. |
-| **SCNet** (every device) | SCNet (Tong et al., MIT; int8 ONNX by audiojs, 13 MB): all four stems, about 9.4 dB drums SDR against Spleeter's 6.7. Runs on the GPU where WebGPU is available, otherwise on the CPU, in 11 s pieces. Saved once (working folder on computers, the browser's own storage on phones). |
+| **SCNet** (every device) | SCNet (Tong et al., MIT; int8 ONNX by audiojs, 13 MB): all four stems, about 9.4 dB drums SDR against Spleeter's 6.7. Runs on the GPU where WebGPU is available, otherwise on the CPU (it also switches to the CPU if the GPU fails, as some phones' GPUs do), in 11 s pieces. Saved once (working folder on computers, the browser's own storage on phones). |
 | **RoFormer + SCNet** (WebGPU, phones included) | The RoFormer vocal, then SCNet on the rest for drums and bass; Other is what's left, so the stems still add up to the track. The cleanest option. On phones both models (about 480 MB) are kept in the browser's storage; a phone needs a lot of memory for RoFormer, so start with a short track. |
 | **Load stems…** (every device) | Uses stems you made elsewhere (UVR, MVSEP, a DAW). Pick up to four audio files; they're matched by name (vocals, drums, bass, other or instrumental), and unnamed ones fill the rest in order. A missing stem is silent. Each is fitted to the track's length and sample rate, and a length mismatch is reported. |
 
@@ -917,6 +917,7 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 - **SCNet stems:** cleaner drums and bass (13 MB, any device); **RoFormer + SCNet** for the best split.
 - **Phones:** SCNet and RoFormer + SCNet (with WebGPU, iOS included), models kept in the browser's storage; Audio input preview.
 - **Stem lanes as drivers:** each stem's level auto-scaled, so stem sources in Variable Matrix swing fully.
+- **Fix:** SCNet switches to the CPU when a phone's GPU can't run it (seen on iOS).
 
 ### 1.0.7
 
