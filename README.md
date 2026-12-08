@@ -657,12 +657,12 @@ A layer source that fills the frame with encyclopedia pages, cutting to a new pa
 |---|---|---|
 | 1 | File name / Working folder | The export's name. **Working folder** (computers): where everything the app saves goes; **Choose** / **Change** sets it. |
 | 2 | Format | MP4 (H.264 + audio), MOV (H.264 + PCM, for editors), animated WebP, GIF. |
-| 3 | Aspect ratio / Resolution / Frame rate | 16:9, 9:16, 1:1, 4:3, 4:5, 21:9 · 480p to 1440p · 24, 25, 30, 50, 60 fps. |
+| 3 | Aspect ratio / Resolution / Frame rate / Quality | 16:9, 9:16, 1:1, 4:3, 4:5, 21:9 · 480p to 1440p · 24, 25, 30, 50, 60 fps · Small, Standard, High (see below). The viewport takes the chosen aspect ratio. |
 | 4 | Duration | **Loop** matches the loop, or the whole track when no loop is set. Otherwise type a length in seconds. |
 | 5 | Include grid | Includes the workspace grid in the render. |
 | 6 | Import to Resolve | Also writes a DaVinci Resolve timeline (.fcpxml) next to an MP4/MOV, with matching frame rate, resolution and length, the audio, beat markers, and split stems on their own tracks. In Resolve, use File › Import › Timeline. |
 | 7 | Stems | Also saves the four split stems as WAV files covering exactly the exported section, named after the video (`name_drums.wav` …). Works with every format. Split the stems first. |
-| 8 | Preview | Opens a preview window that sizes itself to the window. On phones and tablets the viewport becomes the preview instead (see below). |
+| 8 | Preview | Computers: opens the output in its own window (stays on top in Chrome and Edge). The viewport pauses while it is open, so only one view renders; **Bring back** or closing the window resumes it. Not shown on phones: the viewport is the preview. |
 | 9 | Export render | Renders the export. |
 
 - **What is exported:** only the visualizer, with no interface.
@@ -672,9 +672,18 @@ A layer source that fills the frame with encyclopedia pages, cutting to a new pa
   - **Opus** where the browser has no AAC encoder. It plays in Chrome, Edge, Firefox, VLC and the Windows player. The finish message says when Opus was used.
   - A WAV copy is written next to the MP4 only when the audio is Opus and **Import to Resolve** is on, because Resolve can't read Opus. If a browser can encode neither, the audio is saved as a WAV.
 - **MOV:** uses PCM audio for compatibility with editing software.
-- **Phones and tablets:** a loaded track exports frame by frame: each frame is drawn on its own clock and reacts to the track's audio at that exact moment (stems and video lanes included), so the file never skips or repeats a frame. A slow phone takes longer than the clip; the track doesn't play while it renders. The preview shows every frame, thinning out only if the phone falls behind. Mic, tab audio and WebM export in real time. The export runs inside the viewport, framed to the output's aspect ratio, with progress and buttons along its bottom. No new tab opens (a background tab stops rendering), the covered live view stops drawing, and the screen stays awake. Video is encoded at about 0.3 bits per pixel per frame (8–30 Mbps), as phones hold the whole video in memory until it is saved. Keep the app in front until it finishes.
+- **Phones and tablets:** a loaded track exports frame by frame: each frame is drawn on its own clock and reacts to the track's audio at that exact moment (stems and video lanes included), so the file never skips or repeats a frame. A slow phone takes longer than the clip; the track doesn't play while it renders. The preview shows every frame, thinning out only if the phone falls behind. Mic, tab audio and WebM export in real time. The export runs inside the viewport, framed to the output's aspect ratio, with progress and buttons along its bottom. No new tab opens (a background tab stops rendering), the covered live view stops drawing, and the screen stays awake. Phones cap the video at 40 Mbps, as they hold the whole video in memory until it is saved. Keep the app in front until it finishes.
 - **Working folder (computers):** asked for the first time something is saved, then remembered in this browser (the browser asks for permission again in a new session). Exports and their side files, stems, lyrics, credits and downloaded models all go there. The video, the Resolve timeline and the stems share a name and sit together, so Resolve finds them by name. An existing file is never overwritten; the new one gets ` (2)`. Phones and browsers without folder access save to Downloads.
-- **Quality:** H.264 is encoded at near-constant quality (quantizer 17) where the browser supports it, otherwise at about 0.5 bits per pixel per frame (12–160 Mbps), so blur and fast motion hold up.
+- **Framing:** the viewport shows the export's aspect ratio, and effects, overlays and Krack'd Vision are sized against the frame's short side, so 9:16 matches the export and 16:9 is unchanged.
+- **Quality:** average video bitrate (VBR), shown with an estimated file size:
+
+  | Quality | 1080p30 | 1080p60 | 4K60 | Use |
+  |---|---|---|---|---|
+  | Small | 9.6 Mbps | 15 | 54 | sharing |
+  | Standard | 19 | 29 | 109 | uploads (default) |
+  | High | 48 | 73 | 272 | editing master |
+
+  Based on YouTube's upload recommendations and Premiere's H.264 presets; platforms re-encode uploads, so High only helps if the file is edited or graded.
 - **Colour:** encoded in the colour space set in Color Palette Select.
 - **While exporting:** the decorative animations (header, clock, mini game, graphs, timeline) pause, on every device.
 - **Highest resolution:** 1440p. Exports render in real time, and 4K could not be kept clean.
@@ -801,10 +810,11 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 
 | Item | Phone behaviour |
 |---|---|
-| Layout | Modules are stacked in one column. **Session** comes first and **Timeline & Waveform** sits directly under the visualizer, so the input and transport are reachable without scrolling. **Audio Input Calibration** comes next, then the other modules. Variable Matrix and Export start rolled up with the other minimized modules. **Pinned** (inside the visualizer window, top right) keeps the visualizer at the top while the modules scroll. The page never scrolls sideways. |
+| Layout | Modules are stacked in one column. **Session** comes first and **Timeline & Waveform** sits directly under the visualizer, so the input and transport are reachable without scrolling. **Audio Input Calibration** comes next, then the other modules. Variable Matrix and Export start rolled up with the other minimized modules. **Pinned** (inside the visualizer window, top right) keeps the visualizer at the top while the modules scroll. With a portrait export framing (9:16, 4:5) the visualizer unpins, fills the width at that shape and scrolls with the app. The page never scrolls sideways. |
 | Header strips | Each module's animated strip stays locked to its own module. |
 | Stem tools | **Split stems**, **Drive visuals**, **Save stems** and the stem lanes work on phones too, with one Spleeter worker (a 35-second track split in under a minute in testing). The models are fetched for the session and checked, as on desktop. Model files and Audio input preview stay desktop-only. Long tracks need a lot of memory (about 1.4 MB per second of audio for the four stems), so a phone may run out on very long tracks. |
 | OSC | The OSC button is hidden on phones. |
+| iPhone and iPad | **Open file** is its own button (iOS blocks file pickers opened from a menu). Audio starts on the first tap, plays with the silent switch on (Safari 17+), and resumes after a call or app switch. **Tab audio** is off: no iOS or Android browser can capture other tabs or apps; use **Mic**. |
 | Video | The preview picture is drawn at a maximum of 480 px. |
 | Release the krack | Same module in the visualizer's lower right corner, sized for a thumb. The rocket and blast play inside the visualizer window, so scrolling right after a press moves them with it, and every module shakes; instead of the shockwave (which the pinned visualizer can't take cleanly), one ripple runs up the app from the bottom of the screen. |
 | Re-launch | The rocket, ripple and rumble run from the bottom of the screen up. |
@@ -898,6 +908,13 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.7
+
+- **iOS:** Open file works (own button), audio unlock and silent-switch playback, resume after interruptions; tab audio disabled where browsers can't capture it.
+- **Export quality:** Small / Standard / High bitrates with a size estimate, replacing unbounded constant quality (much smaller files).
+- **9:16 framing:** the viewport takes the export aspect ratio; effects, overlays and Krack'd Vision fit portrait.
+- **Preview:** its own always-on-top window on computers (the viewport pauses meanwhile); on phones the viewport is the preview and portrait framing scrolls with the app.
 
 ### 1.0.6
 
