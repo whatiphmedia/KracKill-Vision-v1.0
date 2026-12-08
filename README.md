@@ -319,7 +319,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 
 **Reactivity.** A setting with a source moves by *source × amount × its range* around its base value.
 
-- **Sources:** Level, Beat, Red (bass), Green (mids), Blue (treble), the reactive bands, and the four stems once they are split.
+- **Sources:** Level, Beat, Red (bass), Green (mids), Blue (treble), the reactive bands, and the four stem lanes once they are split (each auto-scaled to its stem; lane volume, mute and solo apply).
 
 **Categories:**
 
@@ -433,7 +433,7 @@ The target cursor and the setting highlight give two levels of feedback: which m
 |---|---|---|
 | 1 | Input | Demo, Mic, Tab audio, or an audio file. The startup mix loads on the first click or key press, unless you pick another input first, and plays once. |
 | 2 | Transport | Play/Pause, Loop, Clear loop. |
-| 3 | Split stems / model / Load stems… / Model files… | Splits the track into 4 stems with the chosen model: **Spleeter**, or on computers with WebGPU **RoFormer + Spleeter** (cleaner). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
+| 3 | Split stems / model / Load stems… / Model files… | Splits the track into 4 stems with the chosen model: **Spleeter**, **SCNet** (cleaner), or with WebGPU **RoFormer + Spleeter** and **RoFormer + SCNet** (best). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
 | 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings (exports always use the full mix). |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
 | 6 | Game | Turns the mini game on or off. **Hide** on the strip puts it away until Game is pressed again. |
@@ -501,9 +501,11 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 |---|---|
 | **Spleeter** (default, every device) | Spleeter 4-stem (Deezer, Apache-2.0): drums, vocals, other and bass, on this computer in background workers across your CPU cores. A song takes seconds. The models (about 79 MB) are fetched when you split and kept in memory for the session only. |
 | **RoFormer + Spleeter** (computers with WebGPU) | The vocal comes from Mel-Band RoFormer (Kimberley Jensen's checkpoint, MIT; ONNX by audiojs), about 12 dB vocal SDR against Spleeter's 7. The rest of the mix (the track minus that vocal) then goes through Spleeter for drums, bass and other, which split far cleaner with the voice already out. The model (464 MB) is downloaded once into the working folder (`models/mel-roformer`) and runs on the GPU in 8 s pieces. A 3-minute song takes about 1–3 minutes on a recent GPU. |
+| **SCNet** (every device) | SCNet (Tong et al., MIT; int8 ONNX by audiojs, 13 MB): all four stems, about 9.4 dB drums SDR against Spleeter's 6.7. Runs on the GPU where WebGPU is available, otherwise on the CPU, in 11 s pieces. Saved once (working folder on computers, the browser's own storage on phones). |
+| **RoFormer + SCNet** (WebGPU, phones included) | The RoFormer vocal, then SCNet on the rest for drums and bass; Other is what's left, so the stems still add up to the track. The cleanest option. On phones both models (about 480 MB) are kept in the browser's storage; a phone needs a lot of memory for RoFormer, so start with a short track. |
 | **Load stems…** (every device) | Uses stems you made elsewhere (UVR, MVSEP, a DAW). Pick up to four audio files; they're matched by name (vocals, drums, bass, other or instrumental), and unnamed ones fill the rest in order. A missing stem is silent. Each is fitted to the track's length and sample rate, and a length mismatch is reported. |
 
-- **What stems change:** what drives the visuals, the vocal used by Lyrics (Transcribe and Auto-time), and stem exports. Stems can also be sources in Variable Matrix.
+- **What stems change:** what drives the visuals, the vocal used by Lyrics (Transcribe and Auto-time), and stem exports. Stems can also be sources in Variable Matrix: each stem lane's level (after its volume, mute and solo) is scaled to that stem's own loud parts, so it swings 0–1 with nothing to set.
 - **Checks:** every model file is checked against its published SHA-256 before use.
 - **HT-Demucs:** tried earlier on the CPU (about 8 minutes per song). It may come back on the GPU.
 
@@ -812,7 +814,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 |---|---|
 | Layout | Modules are stacked in one column. **Session** comes first and **Timeline & Waveform** sits directly under the visualizer, so the input and transport are reachable without scrolling. **Audio Input Calibration** comes next, then the other modules. Variable Matrix and Export start rolled up with the other minimized modules. **Pinned** (inside the visualizer window, top right) keeps the visualizer at the top while the modules scroll. With a portrait export framing (9:16, 4:5) the visualizer unpins, fills the width at that shape and scrolls with the app. The page never scrolls sideways. |
 | Header strips | Each module's animated strip stays locked to its own module. |
-| Stem tools | **Split stems**, **Drive visuals**, **Save stems** and the stem lanes work on phones too, with one Spleeter worker (a 35-second track split in under a minute in testing). The models are fetched for the session and checked, as on desktop. Model files and Audio input preview stay desktop-only. Long tracks need a lot of memory (about 1.4 MB per second of audio for the four stems), so a phone may run out on very long tracks. |
+| Stem tools | **Split stems**, **Drive visuals**, **Save stems** and the stem lanes work on phones too, with Spleeter, SCNet, or RoFormer + SCNet where the phone has WebGPU (iOS 26+, recent Android Chrome). SCNet and RoFormer are downloaded once into the browser's own storage (on iOS through a storage worker, as Safari requires) and checked, as on desktop. **Audio input preview** works on phones too. Model files stays desktop-only. Long tracks need a lot of memory (about 1.4 MB per second of audio for the four stems), so a phone may run out on very long tracks. |
 | OSC | The OSC button is hidden on phones. |
 | iPhone and iPad | **Open file** is its own button (iOS blocks file pickers opened from a menu). Audio starts on the first tap, plays with the silent switch on (Safari 17+), and resumes after a call or app switch. **Tab audio** is off: no iOS or Android browser can capture other tabs or apps; use **Mic**. |
 | Video | The preview picture is drawn at a maximum of 480 px. |
@@ -830,10 +832,10 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Measure | Detail |
 |---|---|
 | Local processing | Audio, video and images are read from your computer and never uploaded. |
-| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet and Mel-Band RoFormer model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
+| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer and SCNet model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
-| Model integrity | Each Spleeter, Whisper, Parakeet and RoFormer model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
-| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB) and Mel-Band RoFormer (464 MB) are saved once in the working folder you chose, and nowhere else. |
+| Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer and SCNet model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
+| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB) and SCNet (13 MB) are saved once in the working folder you chose; on phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
 | Settings | Stored only in this browser (localStorage): settings, lyrics, looked-up Wikipedia words. |
@@ -886,6 +888,7 @@ To host your own copy:
 | Whisper base (OpenAI), ONNX export by onnx-community | MIT |
 | Parakeet TDT 0.6B v3 (NVIDIA), ONNX export by istupakov, WebGPU package by striimit | CC-BY-4.0 |
 | Mel-Band RoFormer vocals (Kimberley Jensen; architecture by ByteDance; code by Phil Wang and ZFTurbo), ONNX by audiojs | MIT |
+| SCNet (Weinan Tong et al.; checkpoint via ZFTurbo's Music-Source-Separation-Training), int8 ONNX by audiojs | MIT |
 | Wikipedia article text (only when Wiki › Page text is set to Wikipedia) | CC BY-SA 4.0: credits saved with each export |
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
@@ -908,6 +911,12 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.8
+
+- **SCNet stems:** cleaner drums and bass (13 MB, any device); **RoFormer + SCNet** for the best split.
+- **Phones:** SCNet and RoFormer + SCNet (with WebGPU, iOS included), models kept in the browser's storage; Audio input preview.
+- **Stem lanes as drivers:** each stem's level auto-scaled, so stem sources in Variable Matrix swing fully.
 
 ### 1.0.7
 

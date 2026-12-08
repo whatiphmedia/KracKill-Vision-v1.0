@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.0.7</title>
+<title>KracKill$ Vision v1.0.8</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -93,7 +93,7 @@ html.still .val,html.still .vale{transition:none}
 .mnb{flex:none;min-height:0;width:1.7em;height:1.5em;padding:0;margin-left:-.4em;font-size:.85em;line-height:1;color:var(--mu)}
 .mod.mn .mb{visibility:hidden}.mod.mn .mh{cursor:pointer}#mExp.mn .sz{visibility:hidden}
 .mnv{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;min-height:0;padding:0;border:0;background:var(--pn);color:var(--p1,var(--fg));font:500 1.15em/1 Rajdhani,sans-serif;letter-spacing:.3em;opacity:var(--mn,0);pointer-events:none}#mExp.mn .mnv{pointer-events:auto}
-@media(max-width:999px){#bModel,#bPrevA,#bOsc,#oscp{display:none!important}.mnv{display:none}#mExp.mn .sz{visibility:visible}#mExp.mn .mb{visibility:hidden}}
+@media(max-width:999px){#bModel,#bOsc,#oscp{display:none!important}.mnv{display:none}#mExp.mn .sz{visibility:visible}#mExp.mn .mb{visibility:hidden}}
 
 #mGame{display:none}#gmw{position:absolute;left:10px;right:10px;bottom:8px;height:0;overflow:hidden;z-index:2}#gmc{display:block;width:100%;height:136px;touch-action:none}#mTime .sz{height:calc((100% - var(--gmh,0px)) / var(--z,1))}.val:focus-visible,.vale:focus-visible{outline:none}.vale::selection{background:var(--p1,var(--ac));color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:.4em;align-items:center}
@@ -228,7 +228,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.0.7</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.0.8</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -292,7 +292,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.0.7');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.0.8');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -592,9 +592,11 @@ function sampleSpec(dt){const ax=axis();bandsOf(sm,ax,BV);
  const rowDt=Math.max(.004,P.tspan/(HR-2));hAcc+=dt;let n=0;while(hAcc>=rowDt&&n<4){hAcc-=rowDt;n++;hist.copyWithin(NS,0,NS*(HR-1));bandH.copyWithin(4,0,4*(HR-1))}if(hAcc>=rowDt)hAcc=0;
  hist.set(specData,0);bandH[0]=BE.c[0]*255;bandH[1]=BE.c[1]*255;bandH[2]=BE.c[2]*255;bandH[3]=clamp(P.glow/2,0,1)*255;U.uPh.value=hAcc/rowDt;
  U.uX1.value=ax.uOf(200);U.uX2.value=ax.uOf(4000)}
+const STR={v:-1,r:[1,1,1,1]};function stRef(i){if(STR.v!==T.ver||STR.st!==T.st){STR.v=T.ver;STR.st=T.st;STR.r=(T.st||[]).map(b=>{if(!b)return 1;const c=[0,1].map(k=>b.getChannelData(Math.min(k,b.numberOfChannels-1))),B=1024,n=Math.floor(b.length/B),a=[];
+  for(let j=0;j<n;j+=2){let s=0;for(let q=j*B;q<(j+1)*B;q+=2){const m=(c[0][q]+c[1][q])*.5;s+=m*m}a.push(Math.sqrt(s/(B/2)))}a.sort((x,y)=>x-y);const p=a.length?a[Math.floor(a.length*.95)]:0;return Math.max(p,1e-3)})}return STR.r[i]||1}
 function updSrc(t){const r={};S.bands.forEach((b,i)=>r['b'+i]=b.on?bandRaw(b):0);r.level=bandRaw({lo:S.lowCut,hi:S.highCut});
  const base=S.bands[0].on?r.b0:r.level;bAvg+=(base-bAvg)*.05;if(base-bAvg>.1){if(beatV<.5)lastBeat=t;beatV=1}else beatV*=.9;r.beat=beatV;r.lo=BE.r;r.mi=BE.g;r.hi=BE.b;
- for(let i=0;i<4;i++){let v=0;if(T.st&&T.on&&SA[i]){SA[i].a.getFloatTimeDomainData(tdb);let s=0;for(let j=0;j<512;j++)s+=tdb[j]*tdb[j];v=clamp(Math.sqrt(s/512)*4,0,1)}r['st'+i]=v}
+ for(let i=0;i<4;i++){let v=0;if(T.st&&T.on&&SA[i]){SA[i].a.getFloatTimeDomainData(tdb);let s=0;for(let j=0;j<512;j++)s+=tdb[j]*tdb[j];v=clamp(Math.sqrt(s/512)/stRef(i),0,1)}r['st'+i]=v}
  if(typeof lfoV==='function'){tmpLive(t);r.lfo0=lfoV(0,t);r.lfo1=lfoV(1,t)}
  Object.keys(SV).forEach(k=>{if(k==='lfo0'||k==='lfo1'){SV[k]=r[k]||0;return}const c=cfg(k),tg=Math.min(1,r[k]*c.g);SV[k]+=(tg-SV[k])*(.04+c.r*.96)})}
 // ================= timeline + stems =================
@@ -1551,7 +1553,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.0.7 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.0.8 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -3107,8 +3109,8 @@ async function rfFile(dP,prog){const d=await dP;if(!d)throw new Error('a working
  const chk=async f=>f&&f.size===size&&await sha256hex(new Uint8Array(await f.arrayBuffer()))===sha;
  if(f&&f.size===size){prog('Checking '+nm+'…');if(await chk(f)){mk[nm]={size:f.size,mod:f.lastModified};await pkMark(d,mk);return f}}
  let r;try{r=await fetch(RF_HF+nm,{referrerPolicy:'no-referrer',cache:'no-store'})}catch(e){throw new Error(nm+' could not be downloaded'+(CSPV?' (blocked by the security policy)':''))}
- if(!r.ok||!r.body)throw new Error(nm+': HTTP '+r.status);const w=await(await d.getFileHandle(nm,{create:true})).createWritable(),rd=r.body.getReader();let n=0;
- try{for(;;){if(T.cancel)throw new Error('cancelled');const{done,value}=await rd.read();if(done)break;await w.write(value);n+=value.length;prog('Downloading Mel-Band RoFormer into '+(E.dir?E.dir.name:'the working folder')+'/models: '+Math.round(n/size*100)+'% of '+Math.round(size/1048576)+' MB (once)')}await w.close()}
+ if(!r.ok||!r.body)throw new Error(nm+': HTTP '+r.status);const w=await fsWriter(d,nm),rd=r.body.getReader();let n=0;
+ try{for(;;){if(T.cancel)throw new Error('cancelled');const{done,value}=await rd.read();if(done)break;await w.write(value);n+=value.length;prog('Downloading Mel-Band RoFormer into '+(E.dir?E.dir.name+'/models':'this browser\u2019s storage')+': '+Math.round(n/size*100)+'% of '+Math.round(size/1048576)+' MB (once)')}await w.close()}
  catch(e){try{await w.abort()}catch(_){}throw e}
  f=await(await d.getFileHandle(nm)).getFile();prog('Checking '+nm+'…');if(!await chk(f))throw new Error(nm+' failed its checksum: delete it from models/mel-roformer in the working folder and try again');
  mk[nm]={size:f.size,mod:f.lastModified};await pkMark(d,mk);dlog('info','Mel-Band RoFormer downloaded and verified');return f}
@@ -3158,6 +3160,124 @@ async function rfRun(){const dP=wfSub(...RF_DIR);// first, while the click still
  sb.after(sel);sel.after(ld,inp);
  const so=sb.onclick;sb.onclick=function(e){if(!T.busy&&rfOn()&&T.buf&&!T.sil)return rfRun();if(T.busy&&STX.w){T.cancel=true;rfKill('cancelled');return}return so.call(this,e)};
  const su=stemUI;stemUI=function(){su.apply(this,arguments);const s=$('splModel'),l=$('bLoadSt');if(s)s.disabled=T.busy;if(l)l.disabled=T.busy}}
+
+// ================= RoFormer + SCNet (test): SCNet splits drums, bass and other from the rest of the mix after the RoFormer vocal =================
+// SCNet (Tong et al., ICASSP 2024; MIT code and weights, redistribution confirmed by the author; ONNX int8 by audiojs, 12.9 MB): ≈9.4 dB drums
+// SDR on MUSDB18 against Spleeter's ≈6.7. Downloaded once into the working folder (models/scnet) and checked against its published SHA-256.
+// The STFT and its inverse run in the worker: n_fft 4096, hop 1024, no window, normalised; 11 s segments every 2.75 s (Music-Source-Separation-Training's demix).
+var SC_HF='https://huggingface.co/audiojs/scnet/resolve/main/',SC_DIR=['models','scnet'],SC_F=['scnet.int8.onnx','98228931494151762a1c4ab1ec7899a894b1f81fd4a509921a9d2f9bacc50845',12900277];
+function SC_CORE(scope){const vload=ORTL(scope);let ort=null,ses=null,io=null;const msg=x=>String(x&&x.message||x);
+ const N=4096,HOP=1024,NB=2049,SEG=485100,PADL=486400,NF=476,K=1/64;// 1/sqrt(4096): torch's normalized STFT
+ const LOG=12,rev=new Uint16Array(N);for(let i=0;i<N;i++){let r=0;for(let b=0;b<LOG;b++)r|=((i>>b)&1)<<(LOG-1-b);rev[i]=r}
+ const cs=new Float32Array(N/2),sn=new Float32Array(N/2);for(let i=0;i<N/2;i++){cs[i]=Math.cos(2*Math.PI*i/N);sn[i]=-Math.sin(2*Math.PI*i/N)}
+ const fft=(re,im,inv)=>{for(let i=0;i<N;i++){const j=rev[i];if(j>i){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let s=2;s<=N;s<<=1){const h=s>>1,st=N/s;for(let i=0;i<N;i+=s)for(let k=0;k<h;k++){const c=cs[k*st],d=inv?-sn[k*st]:sn[k*st],a=i+k,b=a+h,tr=re[b]*c-im[b]*d,ti=re[b]*d+im[b]*c;re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti}}};
+ const re=new Float32Array(N),im=new Float32Array(N);
+ // SCNet pads the segment with zeros to 486400 samples (an odd number of hops), then torch.stft(center=True, reflect) gives 476 frames
+ const stft=(x,spec,c)=>{const P=N/2,L=PADL,v=i=>i<SEG?x[i]:0,at=i=>{i-=P;if(i<0)i=-i;if(i>=L)i=2*L-2-i;return v(i)};
+  for(let t=0;t<NF;t++){const o=t*HOP;for(let i=0;i<N;i++){re[i]=at(o+i);im[i]=0}fft(re,im,false);
+   const R=(2*c)*NB*NF,I=(2*c+1)*NB*NF;for(let f=0;f<NB;f++){spec[R+f*NF+t]=re[f]*K;spec[I+f*NF+t]=im[f]*K}}};
+ // torch.istft(normalized, no window): overlap-add over the frame count, centre padding removed, cut back to the segment
+ const ws=(()=>{const T=(NF-1)*HOP+N,w=new Float32Array(T);for(let t=0;t<NF;t++)for(let i=0;i<N;i++)w[t*HOP+i]+=1;return w})();
+ const istft=(spec,ch,out)=>{const P=N/2,T=(NF-1)*HOP+N,y=new Float32Array(T),R=ch*2*NB*NF,I=(ch*2+1)*NB*NF;
+  for(let t=0;t<NF;t++){for(let f=0;f<NB;f++){re[f]=spec[R+f*NF+t];im[f]=spec[I+f*NF+t]}for(let f=1;f<N/2;f++){re[N-f]=re[f];im[N-f]=-im[f]}im[0]=0;im[N/2]=0;fft(re,im,true);
+   const o=t*HOP;for(let i=0;i<N;i++)y[o+i]+=re[i]/N/K}
+  for(let i=0;i<SEG;i++){const w=ws[i+P];out[i]=w>1e-8?y[i+P]/w:0}};
+ scope.onmessage=async e=>{const m=e.data;try{
+  if(m.t==='init'){scope.__m={base:m.base,sri:m.sri,mod:'ort.webgpu.bundle.min.mjs',wf:'ort-wasm-simd-threaded.asyncify.wasm'};ort=await vload();ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
+   const ad=scope.navigator.gpu&&await scope.navigator.gpu.requestAdapter();
+   scope.postMessage({t:'prog',s:'Loading SCNet…'});
+   ses=await ort.InferenceSession.create(new Uint8Array(await m.model.arrayBuffer()),{executionProviders:ad?['webgpu','wasm']:['wasm'],graphOptimizationLevel:'all'});
+   io={i:ses.inputNames[0],o:ses.outputNames[0]};scope.postMessage({t:'ready',gpu:!!ad});return}
+  if(m.t==='run'){const spec=new Float32Array(4*NB*NF);stft(m.L,spec,0);stft(m.R,spec,1);
+   const r=await ses.run({[io.i]:new ort.Tensor('float32',spec,[1,4,NB,NF])}),o=r[io.o],d=o.data,v=d instanceof Float32Array?d:Float32Array.from(d);
+   // 16 channels: source (drums, bass, other, vocals) × channel (L, R) × (re, im); drums and bass are kept, other is what's left
+   const ob={t:'out',i:m.i},tr=[],ch=m.voc?[0,1,2,3,6,7]:[0,1,2,3];ch.forEach((c,k)=>{const a=new Float32Array(SEG);istft(v,c,a);ob['s'+k]=a;tr.push(a.buffer)});scope.postMessage(ob,tr)}}
+ catch(x){scope.postMessage({t:'err',msg:msg(x)})}}}
+// ---- a model file in the working folder: downloaded and checked once ----
+const MDLMEM={};
+// the browser's private storage (OPFS): Chrome and Android write with createWritable; Safari (iOS) only writes from a worker, through a sync access handle
+const OPFSW=()=>!!(navigator.storage&&navigator.storage.getDirectory&&window.FileSystemFileHandle&&window.Worker);
+async function mdlDir(p){if(wfAble())return wfSub(...p);if(!OPFSW())return null;try{try{await navigator.storage.persist()}catch(e){}let d=await navigator.storage.getDirectory();for(const n of p)d=await d.getDirectoryHandle(n,{create:true});d.kkp=p;return d}catch(e){return null}}
+const OPW='let h=null,off=0;onmessage=async e=>{const m=e.data;try{if(m.t==="open"){let d=await navigator.storage.getDirectory();for(const n of m.p)d=await d.getDirectoryHandle(n,{create:true});const f=await d.getFileHandle(m.n,{create:true});h=await f.createSyncAccessHandle();h.truncate(0);off=0}else if(m.t==="w"){const b=new Uint8Array(m.b);let k=0;while(k<b.length)k+=h.write(b.subarray(k),{at:off+k});off+=b.length}else if(m.t==="c"){h.flush();h.close();h=null}else if(m.t==="a"){if(h){h.close();h=null}}postMessage({ok:1})}catch(x){postMessage({err:String(x&&x.message||x)})}}';
+async function fsWriter(d,nm){const fh=await d.getFileHandle(nm,{create:true});if(fh.createWritable)try{return await fh.createWritable()}catch(e){if(!d.kkp)throw e}
+ if(!d.kkp)throw new Error('this browser can’t save files here');const wk=new Worker(URL.createObjectURL(new Blob([OPW],{type:'text/javascript'})));
+ const call=(m,tr)=>new Promise((res,rej)=>{wk.onmessage=e=>e.data.err?rej(new Error(e.data.err)):res();wk.onerror=e=>rej(new Error(e.message||'storage worker failed'));wk.postMessage(m,tr||[])});
+ await call({t:'open',p:d.kkp,n:nm});
+ return{write:async v=>{const b=typeof v==='string'?new TextEncoder().encode(v):v instanceof Uint8Array?v.slice():new Uint8Array(v);await call({t:'w',b:b.buffer},[b.buffer])},close:async()=>{await call({t:'c'});wk.terminate()},abort:async()=>{try{await call({t:'a'})}catch(e){}wk.terminate()}}}
+pkMark=async function(d,mk){try{const w=await fsWriter(d,'verified.json');await w.write(JSON.stringify(mk));await w.close()}catch(e){}};
+// RoFormer runs where there's WebGPU and somewhere to keep its 464 MB file: the working folder (computers) or the browser's storage (phones, iOS included)
+const rfPh=()=>!!navigator.gpu&&(wfAble()||OPFSW());
+async function mdlMem(base,spec,label,prog){const[nm,sha,size]=spec;if(MDLMEM[nm])return MDLMEM[nm];
+ let r;try{r=await fetch(base+nm,{referrerPolicy:'no-referrer',cache:'no-store'})}catch(e){throw new Error(nm+' could not be downloaded'+(CSPV?' (blocked by the security policy)':''))}
+ if(!r.ok||!r.body)throw new Error(nm+': HTTP '+r.status);const u=new Uint8Array(size);const rd=r.body.getReader();let n=0;
+ for(;;){if(T.cancel)throw new Error('cancelled');const{done,value}=await rd.read();if(done)break;if(n+value.length>size)throw new Error(nm+' is larger than expected');u.set(value,n);n+=value.length;prog('Downloading '+label+' for this session: '+Math.round(n/size*100)+'% of '+Math.max(1,Math.round(size/1048576))+' MB')}
+ prog('Checking '+nm+'…');if(n!==size||await sha256hex(u)!==sha)throw new Error(nm+' failed its checksum');return MDLMEM[nm]=new Blob([u])}
+async function mdlFile(dP,base,spec,label,sub,prog){const d=await dP;if(!d)return mdlMem(base,spec,label,prog);
+ const[nm,sha,size]=spec;let f=null;try{f=await(await d.getFileHandle(nm)).getFile()}catch(e){}
+ let mk={};try{mk=JSON.parse(await(await(await d.getFileHandle('verified.json')).getFile()).text())||{}}catch(e){}
+ if(f&&mk[nm]&&mk[nm].size===f.size&&mk[nm].mod===f.lastModified)return f;
+ const chk=async f=>f&&f.size===size&&await sha256hex(new Uint8Array(await f.arrayBuffer()))===sha;
+ if(f&&f.size===size){prog('Checking '+nm+'…');if(await chk(f)){mk[nm]={size:f.size,mod:f.lastModified};await pkMark(d,mk);return f}}
+ let r;try{r=await fetch(base+nm,{referrerPolicy:'no-referrer',cache:'no-store'})}catch(e){throw new Error(nm+' could not be downloaded'+(CSPV?' (blocked by the security policy)':''))}
+ if(!r.ok||!r.body)throw new Error(nm+': HTTP '+r.status);const w=await fsWriter(d,nm),rd=r.body.getReader();let n=0;
+ try{for(;;){if(T.cancel)throw new Error('cancelled');const{done,value}=await rd.read();if(done)break;await w.write(value);n+=value.length;prog('Downloading '+label+' into '+(E.dir?E.dir.name+'/models':'this browser\u2019s storage')+': '+Math.round(n/size*100)+'% of '+Math.max(1,Math.round(size/1048576))+' MB (once)')}await w.close()}
+ catch(e){try{await w.abort()}catch(_){}throw e}
+ f=await(await d.getFileHandle(nm)).getFile();prog('Checking '+nm+'…');if(!await chk(f))throw new Error(nm+' failed its checksum: delete it from '+sub+' in the working folder and try again');
+ mk[nm]={size:f.size,mod:f.lastModified};await pkMark(d,mk);dlog('info',label+' downloaded and verified');return f}
+// ---- the split: SCNet's drums and bass (and its vocal when asked); other = the input minus those, so the stems still add up ----
+// Results are accumulated straight into the stem buffers and the track is read with reflection on the fly, so memory stays at the stems themselves.
+async function scSplit(buf,dP,msg,voc){const SR=44100,C=485100,STEP=C/4,FADE=C/10,len=buf.length;
+ const f=await mdlFile(dP,SC_HF,SC_F,'SCNet','models/scnet',msg);if(T.cancel)throw new Error('cancelled');
+ const X=[buf.getChannelData(0),buf.getChannelData(buf.numberOfChannels>1?1:0)];
+ msg('Starting SCNet…');STX.w={w:new Worker(URL.createObjectURL(new Blob([ORTL.toString()+'\n('+SC_CORE.toString()+')(self);'],{type:'text/javascript'})))};
+ STX.w.w.addEventListener('message',e=>{if(e.data&&e.data.t==='prog')msg(e.data.s)});
+ const call=(m,tr)=>new Promise((res,rej)=>{const p=STX.w;p.rej=rej;const h=e=>{const d=e.data;if(d.t==='prog')return;off();d.t==='err'?rej(new Error(d.msg)):res(d)},er=e=>{off();rej(new Error(e.message||'the background worker stopped'))},
+  off=()=>{p.w.removeEventListener('message',h);p.w.removeEventListener('error',er);p.rej=null};p.w.addEventListener('message',h);p.w.addEventListener('error',er);p.w.postMessage(m,tr||[])});
+ const rd=await call({t:'init',base:ORT_BASE,sri:ORT_SRI,model:f});
+ const B=len>2*(C-STEP)?C-STEP:0,PL=len+2*B,at=(x,i)=>{let j=i-B;if(j<0)j=-j;if(j>=len)j=2*len-2-j;return x[Math.max(0,Math.min(len-1,j))]};
+ const mkB=()=>new AudioBuffer({numberOfChannels:2,length:len,sampleRate:SR}),dr=mkB(),ba=mkB(),ot=mkB(),vo=voc?mkB():null;
+ const tg=[dr.getChannelData(0),dr.getChannelData(1),ba.getChannelData(0),ba.getChannelData(1)].concat(voc?[vo.getChannelData(0),vo.getChannelData(1)]:[]);
+ const cnt=new Float32Array(len),win=new Float32Array(C);for(let i=0;i<C;i++)win[i]=Math.min(1,i<FADE?i/(FADE-1):1,i>=C-FADE?(C-1-i)/(FADE-1):1);
+ const n=Math.max(1,Math.ceil(PL/STEP));let k=0;const t0=performance.now();
+ for(let i=0;i<PL;i+=STEP,k++){if(T.cancel)throw new Error('cancelled');const ln=Math.min(C,PL-i),L=new Float32Array(C),R=new Float32Array(C);
+  for(let c=0;c<2;c++){const d=c?R:L,s=X[c];for(let j=0;j<C;j++){let q=j;if(q>=ln){if(ln>C/2+1){q=2*ln-2-q;if(q<0)q=0}else{d[j]=0;continue}}d[j]=at(s,i+q)}}
+  const o=await call({t:'run',i:k,L,R,voc:!!voc},[L.buffer,R.buffer]),os=tg.map((_,q)=>o['s'+q]);
+  for(let j=0;j<ln;j++){const p=i+j-B;if(p<0||p>=len)continue;let w=win[j];if(i===0&&j<FADE)w=1;if(i+STEP>=PL&&j>=C-FADE)w=1;for(let q=0;q<tg.length;q++)tg[q][p]+=os[q][j]*w;cnt[p]+=w}
+  const el=(performance.now()-t0)/1000,left=el/(k+1)*(n-k-1);msg((voc?'SCNet':'Drums and bass (SCNet')+(rd.gpu?'':', on the CPU')+(voc?'':')')+': '+Math.round((k+1)/n*100)+'%'+(k>1?' · about '+fmtS(left)+' left':''))}
+ rfKill();const sec=(performance.now()-t0)/1000;dlog('info','SCNet: '+n+' segments in '+sec.toFixed(1)+' s ('+(sec/n).toFixed(2)+' s each, '+(rd.gpu?'WebGPU':'CPU')+')');
+ for(let c=0;c<2;c++){const O=ot.getChannelData(c),x=X[c],D=tg[c],Bs=tg[2+c],V=voc?tg[4+c]:null;
+  for(let i=0;i<len;i++){const w=cnt[i],k2=w>1e-6?1/w:0;D[i]*=k2;Bs[i]*=k2;let o=x[i]-D[i]-Bs[i];if(V){V[i]*=k2;o-=V[i]}O[i]=o}}
+ return voc?[dr,ba,ot,vo]:[dr,ba,ot]}
+// ---- SCNet on its own (any device): all four stems; on computers it's saved once in the working folder, on phones it's fetched for the session ----
+async function scRun(){const dP=mdlDir(SC_DIR);
+ const b=$('bSplit');T.busy=true;T.cancel=false;b.textContent='Cancel split';b.disabled=false;
+ const t0=performance.now();let base='';const msg=m=>{base=m;$('status').textContent=m},hb=setInterval(()=>{if(base)$('status').textContent=base+' · '+fmtS((performance.now()-t0)/1000)},1000);
+ try{const SR=44100,len=Math.ceil(T.buf.duration*SR),oc=new OfflineAudioContext(2,len,SR),sc=oc.createBufferSource();sc.buffer=T.buf;sc.connect(oc.destination);sc.start();const mix=await oc.startRendering();
+  const[dr,ba,ot,vo]=await scSplit(mix,dP,msg,true);if(T.cancel)throw new Error('cancelled');
+  const conf=async x=>x.sampleRate===T.buf.sampleRate&&x.length===T.buf.length?x:stmConform(x);
+  const out=[await conf(dr),await conf(vo),await conf(ot),await conf(ba)];base='';T.busy=false;await stmUse(out,'SCNet',t0)}
+ catch(e){const m=String(e&&e.message||e);base='';$('status').textContent=T.cancel||m==='cancelled'?'Stem split cancelled':'SCNet split failed: '+m;if(m!=='cancelled')dlog('error','scnet · '+m)}
+ finally{rfKill();clearInterval(hb);T.busy=false;T.cancel=false;b.disabled=false;b.textContent='Split stems';stemUI();refreshMod('mVars')}}
+// ---- RoFormer + SCNet: the RoFormer vocal, then SCNet on the rest ----
+async function rfscRun(){const dP=mdlDir(RF_DIR),sP=dP.then(()=>mdlDir(SC_DIR));// first, while the click still counts
+ const b=$('bSplit');T.busy=true;T.cancel=false;b.textContent='Cancel split';b.disabled=false;
+ const t0=performance.now();let base='';const msg=m=>{base=m;$('status').textContent=m},hb=setInterval(()=>{if(base)$('status').textContent=base+' · '+fmtS((performance.now()-t0)/1000)},1000);
+ try{const{voc,ins}=await rfSplit(dP,msg);if(T.cancel)throw new Error('cancelled');const t1=performance.now();
+  const[dr,ba,ot]=await scSplit(ins,sP,msg);if(T.cancel)throw new Error('cancelled');
+  const conf=async x=>x.sampleRate===T.buf.sampleRate&&x.length===T.buf.length?x:stmConform(x);
+  const out=[await conf(dr),await conf(voc),await conf(ot),await conf(ba)];base='';T.busy=false;
+  dlog('info','RoFormer + SCNet: vocal '+fmtS((t1-t0)/1000)+', drums and bass '+fmtS((performance.now()-t1)/1000));
+  await stmUse(out,'Mel-Band RoFormer vocal + SCNet drums and bass',t0)}
+ catch(e){const m=String(e&&e.message||e);base='';$('status').textContent=T.cancel||m==='cancelled'?'Stem split cancelled':'RoFormer + SCNet split failed: '+m;if(m!=='cancelled')dlog('error','roformer+scnet · '+m)}
+ finally{rfKill();clearInterval(hb);T.busy=false;T.cancel=false;b.disabled=false;b.textContent='Split stems';stemUI();refreshMod('mVars')}}
+{const sel=$('splModel'),sb=$('bSplit');if(sel){const big=typeof pkAble==='function'&&pkAble(),ph=!big&&rfPh();
+  const o1=mk('option');o1.value='sc';o1.textContent='SCNet · cleaner, 13 MB';sel.insertBefore(o1,sel.options[1]||null);
+  const o2=mk('option');o2.value='rfsc';o2.textContent=ph?'RoFormer + SCNet · best, 480 MB once':'RoFormer + SCNet · best';sel.appendChild(o2);
+  if(!big)[...sel.options].forEach(o=>{if(o.value==='rf'||(o.value==='rfsc'&&!ph))o.remove()});sel.hidden=false;
+  try{const v=localStorage.getItem('kk-sm');if(v==='sc'||((big||ph)&&v==='rfsc')){STX.m=v;sel.value=v}else if(!big)sel.value=STX.m='spl'}catch(e){}
+  sel.title='Spleeter: smallest, any device. SCNet (13 MB, any device): cleaner stems, especially drums. RoFormer + Spleeter and RoFormer + SCNet (computers with WebGPU): a much cleaner vocal from Mel-Band RoFormer (464 MB, saved once in the working folder), then Spleeter or SCNet for the rest.'}
+ const so=sb.onclick;sb.onclick=function(e){if(!T.busy&&T.buf&&!T.sil){if(STX.m==='sc')return scRun();if(STX.m==='rfsc'&&rfPh())return rfscRun()}return so.call(this,e)}}
 palList();laneBuild();stemUI();pgBoxes();syncAll();updInfo();requestAnimationFrame(frame);
 // ================= mini game: a 2.5D side-scroller at the bottom of the timeline module =================
 // The strip opens while stems are splitting or the track plays and shows GAME START (attract mode: terrain, grid, stars and planets only).
@@ -3598,7 +3718,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.0.7';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.0.8';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */
