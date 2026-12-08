@@ -3185,7 +3185,7 @@ function SC_CORE(scope){const vload=ORTL(scope);let ort=null,ses=null,io=null;co
   for(let i=0;i<SEG;i++){const w=ws[i+P];out[i]=w>1e-8?y[i+P]/w:0}};
  scope.onmessage=async e=>{const m=e.data;try{
   if(m.t==='init'){scope.__m={base:m.base,sri:m.sri,mod:'ort.webgpu.bundle.min.mjs',wf:'ort-wasm-simd-threaded.asyncify.wasm'};ort=await vload();ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
-   const ad=scope.navigator.gpu&&await scope.navigator.gpu.requestAdapter();
+   const ad=!m.cpu&&scope.navigator.gpu&&await scope.navigator.gpu.requestAdapter();
    scope.postMessage({t:'prog',s:'Loading SCNet…'});
    scope.__mb=new Uint8Array(await m.model.arrayBuffer());scope.__gpu=!!ad;
    ses=await ort.InferenceSession.create(scope.__mb,{executionProviders:ad?['webgpu','wasm']:['wasm'],graphOptimizationLevel:'all'});
@@ -3238,7 +3238,7 @@ async function scSplit(buf,dP,msg,voc){const SR=44100,C=485100,STEP=C/4,FADE=C/1
  const G={gpu:false};STX.w.w.addEventListener('message',e=>{if(e.data&&e.data.t==='prog'){msg(e.data.s);if(e.data.fb){G.gpu=false;dlog('warn','SCNet: WebGPU failed ('+e.data.fb+'), switched to the CPU')}}});
  const call=(m,tr)=>new Promise((res,rej)=>{const p=STX.w;p.rej=rej;const h=e=>{const d=e.data;if(d.t==='prog')return;off();d.t==='err'?rej(new Error(d.msg)):res(d)},er=e=>{off();rej(new Error(e.message||'the background worker stopped'))},
   off=()=>{p.w.removeEventListener('message',h);p.w.removeEventListener('error',er);p.rej=null};p.w.addEventListener('message',h);p.w.addEventListener('error',er);p.w.postMessage(m,tr||[])});
- const rd=G;G.gpu=!!(await call({t:'init',base:ORT_BASE,sri:ORT_SRI,model:f})).gpu;
+ const rd=G;G.gpu=!!(await call({t:'init',base:ORT_BASE,sri:ORT_SRI,model:f,cpu:typeof IOS!=='undefined'&&IOS})).gpu;
  const B=len>2*(C-STEP)?C-STEP:0,PL=len+2*B,at=(x,i)=>{let j=i-B;if(j<0)j=-j;if(j>=len)j=2*len-2-j;return x[Math.max(0,Math.min(len-1,j))]};
  const mkB=()=>new AudioBuffer({numberOfChannels:2,length:len,sampleRate:SR}),dr=mkB(),ba=mkB(),ot=mkB(),vo=voc?mkB():null;
  const tg=[dr.getChannelData(0),dr.getChannelData(1),ba.getChannelData(0),ba.getChannelData(1)].concat(voc?[vo.getChannelData(0),vo.getChannelData(1)]:[]);
@@ -4108,7 +4108,8 @@ function clkMask(R,ink){if(CLK.mask&&CLK.mask.ink===ink)return CLK.mask;const w=
  const x=c.getContext('2d',{willReadFrequently:true}),br=$('clk').getBoundingClientRect();x.fillStyle=ink;x.textBaseline='top';
  const dg=[];CLK.cc.forEach(s=>{const b=s.lastChild,r=b.getBoundingClientRect(),cs=getComputedStyle(b);x.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;x.fillText(b.textContent,r.left-br.left-R.l,r.top-br.top-R.t);
   if(/\d/.test(b.textContent))dg.push({i:CLK.cc.indexOf(s),l:r.left-br.left,r:r.right-br.left,t:r.top-br.top,b:r.bottom-br.top})});
- return CLK.mask={w,h,dg,ink,c,a:x.getImageData(0,0,w,h).data}}
+ // iOS can drop a canvas's pixels under memory pressure: skip the particles this frame and try again later
+ let a;try{a=x.getImageData(0,0,w,h).data}catch(e){return{w,h,dg,ink,c,a:new Uint8ClampedArray(w*h*4)}}return CLK.mask={w,h,dg,ink,c,a}}
 // stars: scattered toward the edges (thinning out smoothly toward the middle, so the digits stay clear), each twinkling at its own pace
 // stars: drift slowly left to right and wrap around; they thin out smoothly toward the middle (worked out where each star is now), so the digits stay clear
 const clkWt=(x,y,W,H)=>{const dn=Math.hypot((x-W/2)/(W/2),(y-H/2)/(H/2)),u=Math.min(1,Math.max(0,(dn-.45)/.5));return u*u*(3-2*u)};
@@ -4483,6 +4484,9 @@ if(IOS){document.documentElement.classList.add('ios');
   stopLive=function(){const r=sl.apply(this,arguments);if(!IOS_PEND){IOS_MIC=false;ses('playback')}return r};
   useStream=async function(g,m){IOS_PEND=m==='mic';if(IOS_PEND)ses('play-and-record');try{return await us.apply(this,arguments)}finally{IOS_PEND=false;IOS_MIC=mode==='mic';if(!IOS_MIC)ses('playback')}}}
  dlog('info','iOS: audio unlock on tap, playback through the silent switch, Open file button, tab audio off')}
+
+// the build, so a cached page can be told from a new one
+try{dlog('info','build '+'2026-12-08 18:32 UTC')}catch(e){}
 </script>
 </body>
 </html>
