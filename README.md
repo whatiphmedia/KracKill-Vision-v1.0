@@ -835,7 +835,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer and SCNet model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
 | Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer and SCNet model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
-| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB) and SCNet (13 MB) are saved once in the working folder you chose; on phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
+| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB) and SCNet (13 MB) are saved once in the working folder you chose; on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
 | Settings | Stored only in this browser (localStorage): settings, lyrics, looked-up Wikipedia words. |
