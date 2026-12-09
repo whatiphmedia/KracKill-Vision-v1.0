@@ -4099,7 +4099,9 @@ function clkGeo(W,H,R){const n=CLKO.length,lim=CLKO.map(o=>{const rs=clkR(o,H)*1
   const cy=H/2+o.yo*(i?1:.35)*Math.max(0,Math.min(H*.16,H/2-ey-half));// the innermost orbit stays close to the digits' line so it keeps pulling
   return{o,at:a=>{const u=Math.cos(a)*rx,v=Math.sin(a)*ry;return[W/2+u*ca-v*sa,cy+u*sa+v*ca]}}})}
 // the cached layer: line burst + orbit lines (solid, running behind the digits); rebuilt only when the size, colour or digit box changes
-function clkStatic(W,H,d,ink,R){const key=W+'|'+H+'|'+d+'|'+ink+'|'+(R?[R.l,R.t,R.r,R.b].map(v=>v.toFixed(0)).join(','):'');if(key===CLK.sk&&CLK.sl)return CLK.sl;CLK.sk=key;
+function clkLost(){CLK.sk=null;CLK.mask=null}
+addEventListener('pageshow',clkLost);document.addEventListener('visibilitychange',()=>{if(!document.hidden)clkLost()});
+function clkStatic(W,H,d,ink,R){const key=W+'|'+H+'|'+d+'|'+ink+'|'+(R?[R.l,R.t,R.r,R.b].map(v=>v.toFixed(0)).join(','):''),lx=CLK.sl&&CLK.sl.getContext('2d');if(key===CLK.sk&&CLK.sl&&!(lx&&lx.isContextLost&&lx.isContextLost()))return CLK.sl;CLK.sk=key;
  const c=CLK.sl||mk('canvas');c.width=Math.round(W*d);c.height=Math.round(H*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);x.strokeStyle=ink;
  x.lineWidth=.6;x.globalAlpha=.09;x.beginPath();for(let i=0;i<64;i++){const a=i/64*6.283;x.moveTo(W/2,H/2);x.lineTo(W/2+Math.cos(a)*W,H/2+Math.sin(a)*W)}x.stroke();
  x.globalAlpha=.5;x.lineWidth=1;CLK.geo=clkGeo(W,H,R);
@@ -4111,7 +4113,7 @@ function clkMask(R,ink){if(CLK.mask&&CLK.mask.ink===ink)return CLK.mask;const w=
  const dg=[];CLK.cc.forEach(s=>{const b=s.lastChild,r=b.getBoundingClientRect(),cs=getComputedStyle(b);x.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;x.fillText(b.textContent,r.left-br.left-R.l,r.top-br.top-R.t);
   if(/\d/.test(b.textContent))dg.push({i:CLK.cc.indexOf(s),l:r.left-br.left,r:r.right-br.left,t:r.top-br.top,b:r.bottom-br.top})});
  // iOS can drop a canvas's pixels under memory pressure: skip the particles this frame and try again later
- let a;try{a=x.getImageData(0,0,w,h).data}catch(e){return{w,h,dg,ink,c,a:new Uint8ClampedArray(w*h*4)}}return CLK.mask={w,h,dg,ink,c,a}}
+ let a;try{a=x.getImageData(0,0,w,h).data}catch(e){CLK.sk=null;return{w,h,dg,ink,c,a:new Uint8ClampedArray(w*h*4)}}return CLK.mask={w,h,dg,ink,c,a}}
 // stars: scattered toward the edges (thinning out smoothly toward the middle, so the digits stay clear), each twinkling at its own pace
 // stars: drift slowly left to right and wrap around; they thin out smoothly toward the middle (worked out where each star is now), so the digits stay clear
 const clkWt=(x,y,W,H)=>{const dn=Math.hypot((x-W/2)/(W/2),(y-H/2)/(H/2)),u=Math.min(1,Math.max(0,(dn-.45)/.5));return u*u*(3-2*u)};
@@ -4488,7 +4490,7 @@ if(IOS){document.documentElement.classList.add('ios');
  dlog('info','iOS: audio unlock on tap, playback through the silent switch, Open file button, tab audio off')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-09 02:47 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-09 02:48 UTC')}catch(e){}
 </script>
 </body>
 </html>

@@ -917,7 +917,7 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 - **SCNet stems:** cleaner drums and bass (13 MB, any device); **RoFormer + SCNet** for the best split.
 - **Phones:** SCNet and RoFormer + SCNet on Android (models kept in the browser's storage); Audio input preview on all phones.
 - **Stem lanes as drivers:** each stem's level auto-scaled, so stem sources in Variable Matrix swing fully.
-- **Fix:** SCNet switches to the CPU if the GPU fails. iPhone and iPad keep Spleeter only (SCNet needs more memory than Safari allows a tab). The log shows the build time.
+- **Fix:** SCNet switches to the CPU if the GPU fails. iPhone and iPad keep Spleeter only (SCNet needs more memory than Safari allows a tab). The log shows the build time. The clock redraws its lines and rings if iOS clears them under memory pressure.
 
 ### 1.0.7
 
