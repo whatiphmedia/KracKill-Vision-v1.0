@@ -1,0 +1,47 @@
+# Builds the Head layer's mouth module (tools/mouth) to WebAssembly from CHIMERA's MIT engine at a
+# fixed commit, and commits it with CHIMERA's pronouncing dictionary to mouth/.
+# Only CHIMERA's phonetics and anatomy are compiled in: no airway acoustics, no synthesis.
+name: Build mouth module
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/mouth/**', '.github/workflows/mouth.yml']
+permissions:
+  contents: write
+env:
+  CHIMERA_REPO: https://github.com/jamesondh/chimera-vocal-synth.git
+  CHIMERA_REV: ea1e935c3eda32424215d3104dd6d6cc9c187b93
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CHIMERA at the pinned commit
+        run: |
+          git clone --filter=blob:none "$CHIMERA_REPO" chimera
+          git -C chimera checkout --quiet "$CHIMERA_REV"
+      - name: Rust with the WebAssembly target
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+      - name: Build
+        working-directory: tools/mouth
+        run: cargo build --release --locked --target wasm32-unknown-unknown
+      - name: Collect
+        run: |
+          mkdir -p mouth
+          cp tools/mouth/target/wasm32-unknown-unknown/release/kk_mouth.wasm mouth/kk-mouth.wasm
+          cp chimera/public/data/cmudict.txt.gz mouth/cmudict.txt.gz
+          cp chimera/public/data/CMUDICT-LICENSE.txt mouth/CMUDICT-LICENSE.txt
+          cp chimera/LICENSE mouth/CHIMERA-LICENSE.txt
+          ( cd mouth && sha256sum kk-mouth.wasm cmudict.txt.gz > SHA256SUMS && echo "chimera $CHIMERA_REV" >> SHA256SUMS )
+          ls -la mouth && cat mouth/SHA256SUMS
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add mouth
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "mouth module: built from tools/mouth with CHIMERA ${CHIMERA_REV:0:7}"
+          git push
