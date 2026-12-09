@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.0.6
+# KracKill$ Vision v1.0.9
 
-A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters, splits stems, transcribes and times lyrics, cuts lyric-driven encyclopedia pages, places video clips and camera moves on a timeline and exports video.
+A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters, splits stems, transcribes and times lyrics, cuts lyric-driven encyclopedia pages, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.0.6, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.0.9, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -30,6 +30,7 @@ Audio, video and images are processed on your computer and are never uploaded.
    - [Timeline & Waveform](#timeline--waveform)
    - [Lyrics](#lyrics)
    - [Wiki layer](#wiki-layer)
+   - [Head layer](#head-layer)
    - [Export Module](#export-module)
    - [Header](#header)
 6. [Interface behaviour](#interface-behaviour)
@@ -233,10 +234,10 @@ The module has no header, so the window takes that height.
 
 | # | Control | Use |
 |---|---|---|
-| 1 | Layers panel | Three layers, listed top to bottom. Drag ⠿ (or focus it and press ↑ / ↓) to reorder. Each layer has show/hide, blend mode and opacity. Click its title to fold it to one line; it eases shut and open in 0.24 s. |
+| 1 | Layers panel | Three layers, listed top to bottom, under the fixed **FX** row (the top FX layer, see [Krack'd FX](#krackd-fx)). Drag ⠿ (or focus it and press ↑ / ↓) to reorder. Each layer has show/hide, blend mode and opacity. Click its title to fold it to one line; it eases shut and open in 0.24 s. |
 | 2 | Layer chooser | **a b c** selects the layer every module edits. On phones the **Pin** button sits next to it. On narrow windows the open layer panel reaches under it, so it fades out while the panel is open; the panel's own a/b/c rows choose the layer then. |
 | 3 | Axis gizmo | X amplitude (vertical), Y frequency (horizontal), Z time (depth). |
-| 4 | Waveform / Video / Wiki | What the selected layer shows. **Video** is greyed out until a clip is routed to that layer. **Wiki** shows lyric-driven encyclopedia pages (see [Wiki layer](#wiki-layer)). |
+| 4 | Waveform / Video / Wiki | What the selected layer shows. **Video** is greyed out until a clip is routed to that layer. **Wiki** shows lyric-driven encyclopedia pages (see [Wiki layer](#wiki-layer)). **Head** shows a 3D head singing the lyrics (see [Head layer](#head-layer)). |
 | 5 | Grid | Shows or hides the workspace grid. |
 | 6 | Grid style | Each press moves the selected layer to the next grid style: all dots (three dots), all lines (three stacked lines), then dots and lines (a small dot grid). The icon shows the current style. |
 | 7 | Views | Preset camera views: centre, front, back, top, bottom, both sides. |
@@ -397,6 +398,8 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Tracked regions** follow the Tracking effect's boxes.
 - **Falloff and size** sliders sit in the visualizer's top-right corner. The falloff is smooth so that soft effects have no hard edge.
 - **Video:** a video can also act as the mask (see [Video lanes](#video-lanes)).
+
+**Top FX layer:** the module's **top** page (or **FX** in the layer panel) holds a separate chain applied to the whole composition, after layers A B C are blended. It is always on top and can't be reordered; Krack'd FX is its only setting. Each layer keeps its own chain. It costs nothing while it has no filters on.
 
 **Resolution:** filter sizes are measured against a 720-line picture and scaled to the output, so an effect looks the same in the preview, the viewport and every export size and aspect ratio. The export preview and, on computers, the viewport render at 720 lines at least, so both match the export. The waveform's lines are drawn heavier in larger renders so they keep the same weight (on phones, the weight they have in the viewport).
 
@@ -651,6 +654,19 @@ A layer source that fills the frame with encyclopedia pages, cutting to a new pa
 - **Unreachable:** after three failed lookups in a row they pause and stand-in text is used; pick Wikipedia again to retry.
 - **Credits:** Wikipedia text is licensed CC BY-SA 4.0. Every video export that showed it is saved with a `_wikipedia-credits.txt` file next to it, listing the licence and each article with its link; **Copy credits** gives the same list.
 
+### Head layer
+
+A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.chimera.audio/)) mouthing the timed lyrics, with each word popping out at the mouth. Set a layer's source to **Head** in the visualizer; the settings are in Variable Matrix › Head.
+
+- **Mouth:** the lyrics' words become phonemes (CMU dictionary, spelling rules for the rest), and the jaw, lips and tongue are planned to fill each word's own start and end. Edit the timing in Lyrics and the head follows. The vocal level can open the jaw further (**Jaw from level**). With no lyrics, the mouth follows the vocal level.
+- **Made of:** **Waveform** builds the head from the layer's own volume, so Wave height, Noise, Size by volume, colour modes, Volume and Transform all apply, and **Time runs** sends the spectrum history down, up or out from the mouth. **CHIMERA** uses its own drawing and colours.
+- **Draw:** lines, spheres or both: the visualizer's grid style button.
+- **Face:** **Face hold** and **Face area** keep the face (a little of the forehead down to the top of the neck) from distorting; **X-ray** fades the skin and brightens the insides, or the reverse below 0; **Eyes** wander or look at the camera.
+- **Movement:** sway, nod on beats, spin, **Exaggerate** (jaw, lips and tongue past normal speech), **Mouth echoes** (fading copies of where they just were).
+- **Voice:** male, female or child: the head's size, shape and mouth motion.
+- **Words:** one at a time or the whole line building up; font (CHIMERA's Hershey stroke font among them), colour, size, position, fly-off and glow.
+- **Light:** the mouth module (Rust compiled to WebAssembly, 0.5 MB, from CHIMERA's articulation code, no sound engine) and the dictionary (1 MB) load the first time a layer is set to Head, from this site, and must match their SHA-256. Everything runs on the timeline's clock, so an export mouths exactly like the preview.
+
 ### Export Module
 
 ![Export](docs/pics/export.png)
@@ -837,6 +853,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer and SCNet model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
 | Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB) and SCNet (13 MB) are saved once in the working folder you chose; on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
+| Head layer | The mouth module and dictionary load from this site (or the repository at a fixed commit) and must match their published SHA-256. Built on GitHub Actions from `tools/mouth`. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
 | Settings | Stored only in this browser (localStorage): settings, lyrics, looked-up Wikipedia words. |
 | Presets | Codes and files are checked on load, so unknown keys and out-of-range values are dropped or clamped. |
@@ -890,6 +907,9 @@ To host your own copy:
 | Mel-Band RoFormer vocals (Kimberley Jensen; architecture by ByteDance; code by Phil Wang and ZFTurbo), ONNX by audiojs | MIT |
 | SCNet (Weinan Tong et al.; checkpoint via ZFTurbo's Music-Source-Separation-Training), int8 ONNX by audiojs | MIT |
 | Wikipedia article text (only when Wiki › Page text is set to Wikipedia) | CC BY-SA 4.0: credits saved with each export |
+| CHIMERA (Jameson Hodge): head renderer and articulation, in the Head layer | MIT |
+| CMU Pronouncing Dictionary | BSD-2-Clause |
+| AV Hershey Simplex (Stewart C. Russell, from Allen V. Hershey's strokes) | CC0 1.0 |
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
 | Rajdhani (Indian Type Foundry), Share Tech Mono (Carrois Type Design), via @fontsource | SIL Open Font License 1.1 |
@@ -911,6 +931,13 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.9
+
+- **Head layer:** CHIMERA's 3D head sings the timed lyrics, built from the layer's waveform or in CHIMERA's look, with words at the mouth (word or line), face hold, X-ray, look at camera, exaggerate, mouth echoes and male / female / child voices.
+- **Top FX layer:** a separate Krack'd FX chain over the whole composition, fixed above all layers.
+- **Micrographics:** rulers follow the camera, with a Z depth axis and a camera readout.
+- **CHIMERA palette** added.
 
 ### 1.0.8
 
