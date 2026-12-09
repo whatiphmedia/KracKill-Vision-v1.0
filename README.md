@@ -90,7 +90,7 @@ The visualizer stays in the centre and the modules sit around it.
 
 - **First visit and Re-launch:** Krack'd Vision, Krack'd FX, Color Palette Select, Krack'd Theme and Export open minimized; on phones Variable Matrix too. After that the browser remembers your own layout. Your saved theme and layout show from the first frame, with no jump from the default.
 - **Start-up:** the logo plays over the visualizer, then fades out to the waveform. The splash is part of the page itself, so the very first frame already shows it and nothing behind it flashes up first. It fits inside the visualizer window at any size, phones included. Click or tap to skip it.
-- **No visualizer header:** the visualizer module has no header, so the window gets that height. Its layer chooser (and on phones the Pin button) sits inside the window, top right.
+- **No visualizer header:** the visualizer module has no header, so the window gets that height. Its **Lock** button sits inside the window, top right.
 - **First look:** the Tunnel form in the Front view. Glow, brightness and noise warp start at 0 and follow the music: brightness the Level, glow the Beat, noise warp Band 1. Their amounts are picked at random on each load, between 50% and 100%. Until the first click or key press the picture stays flat, and a slowly bouncing **Tap here to start** button sits in the middle of the visualizer. It stops bouncing when the system asks for reduced motion.
 - **Visualizer controls at start-up:** until the first tap, only the grid and **Tap here to start** show in the visualizer. Then the layers panel and the axis gizmo fade in. About 4 seconds later, the log bar's rocket flies across the visualizer and uncovers the Release the krack module behind it. On this first flight the rocket is as tall as the button.
 - **Startup mix:** an embedded track plays once, from the first click or key press (browsers allow sound only after one). When it ends, a prompt offers **Open audio file…** or **Play the mix again**. Your own tracks end without a prompt.
@@ -205,7 +205,7 @@ The timeline waveform is rendered offline through three filters at these crossov
 
 ## Modules
 
-Each module with layer buttons **a b c** shows that layer's settings. The visualizer's own **a b c** buttons select the layer, and every module follows that selection.
+Each module with layer buttons **a b c** shows that layer's settings. The layer panel's **a b c** buttons select the layer, and every module follows that selection.
 
 ### Session
 
@@ -235,7 +235,7 @@ The module has no header, so the window takes that height.
 | # | Control | Use |
 |---|---|---|
 | 1 | Layers panel | Three layers, listed top to bottom, under the fixed **FX** row (the top FX layer, see [Krack'd FX](#krackd-fx)). Drag ⠿ (or focus it and press ↑ / ↓) to reorder. Each layer has show/hide, blend mode and opacity. Click its title to fold it to one line; it eases shut and open in 0.24 s. |
-| 2 | Layer chooser | **a b c** selects the layer every module edits. On phones the **Pin** button sits next to it. On narrow windows the open layer panel reaches under it, so it fades out while the panel is open; the panel's own a/b/c rows choose the layer then. |
+| 2 | Lock | On computers the viewport keeps its place while a side module grows on hover (it never changes size). On phones it stays pinned at the top while the modules scroll (on by default). Each device remembers its own choice. On narrow windows the open layer panel reaches under it, so it fades out while the panel is open. |
 | 3 | Axis gizmo | X amplitude (vertical), Y frequency (horizontal), Z time (depth). |
 | 4 | Waveform / Video / Wiki | What the selected layer shows. **Video** is greyed out until a clip is routed to that layer. **Wiki** shows lyric-driven encyclopedia pages (see [Wiki layer](#wiki-layer)). **Head** shows a 3D head singing the lyrics (see [Head layer](#head-layer)). |
 | 5 | Grid | Shows or hides the workspace grid. |
@@ -245,7 +245,7 @@ The module has no header, so the window takes that height.
 | 9 | Forms | Volume, Plane, Tunnel, Sphere, Ring, Helix, Spiral, Custom (shaped by an image). Switching between forms morphs the points smoothly; switching to or from Volume, which has its own point layout, changes at once. |
 | 10 | Release the krack | One-press random look for the selected layer. See below. |
 
-- **One row of controls:** source, grid, views and reset camera share one row under the window, and the forms sit centred under it, both with equal margins either side. Color mode and Spectrum display live in Variable Matrix › Look. On phones the margins tighten so both rows fit without scrolling (checked at 360, 390 and 430 px wide).
+- **One row of controls:** source, grid, views and reset camera share one row under the window, and the forms sit centred under it, both with equal margins either side. Color mode lives in Variable Matrix › Look; Spectrum display in Audio Input Calibration. On phones the margins tighten so both rows fit without scrolling (checked at 360, 390 and 430 px wide).
 
 - **Blend modes:** Normal, Add, Screen, Lighten, Darken, Multiply, Overlay, Soft light, Difference, Exclusion, Subtract, Color dodge.
 - **Camera:** drag to orbit, Shift-drag to pan, scroll to change distance. Camera settings in Variable Matrix › Camera can follow the music.
@@ -293,7 +293,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 | # | Control | Use |
 |---|---|---|
 | 1 | Auto-calibrate from file | Sets the input gain so the loaded file peaks at −1 dBFS, then sets the dB ceiling from its loudest band (never above 0 dB). The floor is left alone. |
-| 2 | Spectrum display | Same setting as in the visualizer bar, for the selected layer. |
+| 2 | Spectrum display | How the spectrum is scaled, for the selected layer (see [Spectrum display](#3-spectrum-display)). |
 | 3 | FFT window | Blackman or Hann. |
 | 4 | Spectrum graph | Each dot is a 1/12-octave band showing its loudest FFT bin. The coloured areas are the reactive bands. |
 | 5 | Processing | Input gain, tilt, dB floor and ceiling, peak decay, sensitivity, attack, compress, low and high cut (see [Calibration](#2-calibration)). |
@@ -399,7 +399,7 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Falloff and size** sliders sit in the visualizer's top-right corner. The falloff is smooth so that soft effects have no hard edge.
 - **Video:** a video can also act as the mask (see [Video lanes](#video-lanes)).
 
-**Top FX layer:** the module's **top** page (or **FX** in the layer panel) holds a separate chain applied to the whole composition, after layers A B C are blended. It is always on top and can't be reordered; Krack'd FX is its only setting. Each layer keeps its own chain. It costs nothing while it has no filters on.
+**Top FX layer:** the module's **top** page (or **FX** in the layer panel) holds a separate chain applied to the whole composition, after layers A B C are blended. It is always on top and can't be reordered; Krack'd FX is its only setting, and Variable Matrix's **top** page (FX tab only) makes its filters follow the music. Each layer keeps its own chain. It costs nothing while it has no filters on.
 
 **Resolution:** filter sizes are measured against a 720-line picture and scaled to the output, so an effect looks the same in the preview, the viewport and every export size and aspect ratio. The export preview and, on computers, the viewport render at 720 lines at least, so both match the export. The waveform's lines are drawn heavier in larger renders so they keep the same weight (on phones, the weight they have in the viewport).
 
@@ -935,7 +935,9 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ### 1.0.9
 
 - **Head layer:** CHIMERA's 3D head sings the timed lyrics, built from the layer's waveform or in CHIMERA's look, with words at the mouth (word or line), face hold, X-ray, look at camera, exaggerate, mouth echoes and male / female / child voices.
-- **Top FX layer:** a separate Krack'd FX chain over the whole composition, fixed above all layers.
+- **Top FX layer:** a separate Krack'd FX chain over the whole composition, fixed above all layers; its settings can follow the music (Variable Matrix › top).
+- **Lock:** keeps the viewport in place on computers; on phones it replaces Pin.
+- **Cleanup:** duplicate controls removed (the viewport's a b c chooser, Spectrum display in Variable Matrix); clearer mask labels.
 - **Micrographics:** rulers follow the camera, with a Z depth axis and a camera readout.
 - **CHIMERA palette** added.
 
