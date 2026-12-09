@@ -3278,8 +3278,10 @@ async function rfscRun(){const dP=mdlDir(RF_DIR),sP=dP.then(()=>mdlDir(SC_DIR));
 {const sel=$('splModel'),sb=$('bSplit');if(sel){const big=typeof pkAble==='function'&&pkAble(),ph=!big&&rfPh();
   const o1=mk('option');o1.value='sc';o1.textContent='SCNet · cleaner, 13 MB';sel.insertBefore(o1,sel.options[1]||null);
   const o2=mk('option');o2.value='rfsc';o2.textContent=ph?'RoFormer + SCNet · best, 480 MB once':'RoFormer + SCNet · best';sel.appendChild(o2);
-  if(!big)[...sel.options].forEach(o=>{if(o.value==='rf'||(o.value==='rfsc'&&!ph))o.remove()});sel.hidden=false;
-  try{const v=localStorage.getItem('kk-sm');if(v==='sc'||((big||ph)&&v==='rfsc')){STX.m=v;sel.value=v}else if(!big)sel.value=STX.m='spl'}catch(e){}
+  if(!big)[...sel.options].forEach(o=>{if(o.value==='rf'||(o.value==='rfsc'&&!ph))o.remove()});
+  // iPhone and iPad: SCNet's working memory for an 11 s piece is more than Safari allows a tab, which reloads it, so iOS keeps Spleeter for now
+  const ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios)[...sel.options].forEach(o=>{if(o.value==='sc'||o.value==='rfsc')o.remove()});sel.hidden=false;
+  try{const v=localStorage.getItem('kk-sm');if([...sel.options].some(o=>o.value===v)&&(v==='sc'||v==='rfsc')){STX.m=v;sel.value=v}else if(!big||!sel.querySelector('option[value="'+STX.m+'"]'))sel.value=STX.m='spl'}catch(e){}
   sel.title='Spleeter: smallest, any device. SCNet (13 MB, any device): cleaner stems, especially drums. RoFormer + Spleeter and RoFormer + SCNet (computers with WebGPU): a much cleaner vocal from Mel-Band RoFormer (464 MB, saved once in the working folder), then Spleeter or SCNet for the rest.'}
  const so=sb.onclick;sb.onclick=function(e){if(!T.busy&&T.buf&&!T.sil){if(STX.m==='sc')return scRun();if(STX.m==='rfsc'&&rfPh())return rfscRun()}return so.call(this,e)}}
 palList();laneBuild();stemUI();pgBoxes();syncAll();updInfo();requestAnimationFrame(frame);
@@ -4486,7 +4488,7 @@ if(IOS){document.documentElement.classList.add('ios');
  dlog('info','iOS: audio unlock on tap, playback through the silent switch, Open file button, tab audio off')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-08 18:32 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-09 02:47 UTC')}catch(e){}
 </script>
 </body>
 </html>
