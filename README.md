@@ -1,6 +1,6 @@
 # KracKill$ Vision v1.0.9
 
-A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters, splits stems, transcribes and times lyrics, cuts lyric-driven encyclopedia pages, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
+A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven encyclopedia pages, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
@@ -77,7 +77,7 @@ Viewport renders from **Release the krack**, captured while the startup mix play
 | 2 | Krack'd Vision | Kaleidoscope filter, applied before Krack'd FX. |
 | 3 | Krack'd FX | Post filters, in a stacking order you choose, with masks. |
 | 4 | Session | Session timer with a heads-up every 30 minutes. |
-| 5 | 3D Volumetric Waveform Visualizer | The picture: layers, source (waveform, video or Wiki), colour mode, spectrum display, camera, forms, Release the krack. |
+| 5 | 3D Volumetric Waveform Visualizer | The picture: layers and the top FX layer, source (waveform, video, Wiki or Head), colour mode, camera, forms, viewport Lock, Release the krack. |
 | 6 | Color Palette Select | Colours used when a layer is set to palette colour. |
 | 7 | Krack'd Theme | Interface colours and the reactive interface elements. |
 | 8 | Audio Input Calibration | How the input is measured and scaled before it drives the picture. |
@@ -749,7 +749,7 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 | 3 | Preset codes | Paste a code and **Load code**, or **Copy current** to share the current state. |
 | 4 | Cache file | **Export cache**, **Import cache…**, **Clear**. |
 
-- **Contents:** a preset holds all three layers, plus video-lane keyframes and routing, and the camera path.
+- **Contents:** a preset holds all three layers and the top FX layer, plus video-lane keyframes and routing, and the camera path.
 - **Naming:** presets are numbered by default and can be named.
 - **Codes:** a single preset can be shared as a text code.
 - **Cache file:** the whole set can be exported to a file and imported in a later session. Presets otherwise live only in the current tab.
@@ -893,6 +893,7 @@ To host your own copy:
 - More waveform modes, with settings for each.
 - Lyrics as keyframes on the timeline, and a Lyric reactivity source (a pulse on every sung word).
 - An offline dictionary (Open English WordNet) as a Wiki page text option that never goes online.
+- A desktop app (under consideration): the same app in a native wrapper, adding NDI out, second-screen output, stems on the GPU without browser limits (room for larger models such as Gabox's Mel-Band RoFormer FV4) and FFmpeg export (ProRes, 10-bit HEVC). The web version stays the main one.
 
 ---
 
