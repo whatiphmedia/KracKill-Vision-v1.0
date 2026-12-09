@@ -190,6 +190,18 @@ pub extern "C" fn mouth_frame(jaw_gain: f64) -> u32 {
     put(json!({ "frame": f, "artic": a }))
 }
 
+/// The head's outlines for any articulation (JSON, CHIMERA's HumanArtic): the renderer's rest pose.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn mouth_frame_for(p: *const u8, n: usize) -> u32 {
+    let s = st();
+    let a: HumanArtic = match serde_json::from_str(unsafe { text(p, n) }) {
+        Ok(v) => v,
+        Err(e) => return put(json!({ "error": e.to_string() })),
+    };
+    let f: HumanFrame = s.tract.compute_new(&a);
+    put(json!({ "frame": f }))
+}
+
 /// The neutral articulators and the body, for the renderer's rest pose.
 #[unsafe(no_mangle)]
 pub extern "C" fn mouth_rest() -> u32 {
