@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.0.10
+# KracKill$ Vision v1.0.11
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.0.10, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.0.11, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -423,7 +423,7 @@ These are the colours used by layers set to **Palette colour**. Pick a preset, e
 | 3 | Header animation | The animated strip at the right of every module header, in the theme's colours. |
 | 4 | Target cursor | A dot and four corner brackets that frame the **module** under the pointer. Mouse and trackpad only. The system cursor stays visible by default. |
 | 5 | Setting highlight | Frames the **setting** under the pointer inside a module. The game strip is excluded. |
-| 6 | Log bar | Colours, motion and reactivity of the header log bar. |
+| 6 | Log bar | Effect, colours, motion and reactivity of the header log bar. |
 | 7 | Motion | Module scaling, header strips and logo pulse. By default this follows the system's reduced-motion setting. |
 | 8 | Logo | The header logo reacts to the selected layer's audio: hue steps on each beat, and the glow follows the level. Off by default: the logo stays still until the first tap, reacts while the startup mix is the track, and after that only when switched on here. |
 
@@ -756,6 +756,15 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 **Log bar**
 
 - **New status line:** the game's rocket flies across the header and uncovers a faulty-terminal effect as it goes: a grid of flickering glyphs in the theme colour with scan lines, glitches, a light ghosting and slow trails. Glyphs near the rocket brighten, ripple and scramble faster. The text writes out 20 px behind the uncovered part. Clicking the bar degausses the effect.
+- **Effect** (Theme › Log bar › Effect): what the rocket uncovers. All run on the graphics card, only in the part of the bar that shows, and fall back to the terminal without WebGL2.
+  - **Faulty terminal** (default): as above.
+  - **Holo mosaic:** iridescent metal tiles, three to the bar's height, from the HoloMosaic shader at the auto malign plugin's settings. Tiles flip in behind the rocket; the light and tilt follow the rocket and the pointer; a click flips a wave of tiles.
+  - **Gradient blinds:** slanted blinds in a mirrored pink, violet and cyan gradient, from GradientBlinds at its settings, seen as a strip of the panel it would draw at the bar's width. The blinds swing into place behind the rocket; the spotlight follows the rocket and the pointer; a click sends a ripple.
+  - **Liquid ether:** a fluid in the LiquidEther colours, simulated across the bar in 1.5 px cells. The rocket pushes a wake through it; after a second without input the auto demo stirs it; the pointer stirs it and a click bursts.
+  - **Effect colors:** Original keeps each effect's own colours; Theme colors uses the theme's four colours instead (the mosaic's iridescence, the blinds' gradient, the fluid's palette) and follows theme changes. The terminal takes its colour from Terminal color.
+  - Reactivity raises each effect's brightness with the audio; Effect hold and Motion work the same for all.
+
+  ![Log bar effects](docs/pics/logbar_effects.png)
 - **The rocket lives in the Re-launch button.** Every flight, a new log line, Release the krack, the start-up fly-by or a Re-launch, starts with it leaving the button to the right and ends with it coming back through the log bar and parking in the button. On desktop it flies straight on from the bar's end into the button; on phones it goes out on the right and comes round from the left. On the way in it turns from the log bar's rocket colour to the button's.
 - **Full readout:** click the log bar (it highlights on hover) to drop down the whole log, live: every status line, Release the krack change, error and start-up step as it happens, newest at the bottom. It follows new lines while you are at the bottom and stays put while you read further up. Show all lines, only changes, or only problems; **Copy** puts the shown lines on the clipboard; **Download** saves the debug log file. The readout is 70% opaque over a frosted blur with faint scan lines, and on phones it is as wide as the modules. Click the bar again, click outside, press Esc or × to close it.
 - **Same line updating** (only numbers change, such as timers and percentages): the terminal glows to the right of the text instead of relaunching the rocket. It lingers for 12 seconds after the last line (Theme › Log bar › Effect hold), then fades.
@@ -965,6 +974,11 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.11
+
+- **Log bar effects:** Theme › Log bar › Effect adds Holo mosaic, Gradient blinds and Liquid ether next to the faulty terminal, each in its own colours or the theme's (Effect colors).
+- **Keyframes:** any setting of a lane's layer can be keyframed, with no video loaded.
 
 ### 1.0.10
 

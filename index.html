@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.0.10</title>
+<title>KracKill$ Vision v1.0.11</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -228,7 +228,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.0.10</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.0.11</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -292,7 +292,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.0.10');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.0.11');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -488,7 +488,7 @@ const S={grid:true,pal:['#14004d','#00aaff','#29ffa0','#ffe600','#ff2bd6'],cam:{
 
  ui:{anim:'twilight',n:2,amp:.5,freq:1.8,th:.05,glow:.01,li:3,ps:.25,pw:35,pi:5.5,ca:.05,op:1,dpr:1.5,cur:1,lc:0,pc:1,fade:.35,
   lg:0,lgc:0,lgs:40,lgd:0,lgb:16,lgl:6,lg0:3,lgp:.08,lgr:.88,mo:0,
-  tc:1,tch:0,tcc:0,tct:1,tcs:2,tcd:.2,tcz:12,tcw:3,tcp:.5,tcdot:5,hl:1,hlc:0,hla:1,hlw:1,hld:2,hlg:2,hls:32,hli:1,hlt:.6,hlm:1,lb:1,lbc:-1,lbr:1,lbt:0,lbm:0,lbs:1.2,lbl:160,lbd:70,lbg:1,lbw:.5,lbo:1,lbh:30,lbx:1,lbk:12}};// mo: 0 follow the system's reduce-motion setting, 1 always animate
+  tc:1,tch:0,tcc:0,tct:1,tcs:2,tcd:.2,tcz:12,tcw:3,tcp:.5,tcdot:5,hl:1,hlc:0,hla:1,hlw:1,hld:2,hlg:2,hls:32,hli:1,hlt:.6,hlm:1,lb:1,lbe:0,lbtc:0,lbc:-1,lbr:1,lbt:0,lbm:0,lbs:1.2,lbl:160,lbd:70,lbg:1,lbw:.5,lbo:1,lbh:30,lbx:1,lbk:12}};// mo: 0 follow the system's reduce-motion setting, 1 always animate
 const UIA_DEF=JSON.parse(JSON.stringify(S.ui));
 const LY=['a','b','c'].map((id,i)=>({id,i,st:LST(),rt:null,vp:null,vt:null}));let CUR=LY[0];
 // one camera serves every layer, so the Camera variables are shared; all other variables belong to a layer
@@ -1575,7 +1575,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.0.10 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.0.11 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -4101,7 +4101,7 @@ $('bGame').onclick=()=>{if(GM.on&&GM.hid){GM.hid=0;$('status').textContent='Mini
 // Every status line is a log line. A new line launches the rocket, which uncovers the bar's terminal effect as it flies; the text is revealed 20 px behind
 // the uncovered part, so the effect shows for a moment before the words cover it. Repeat updates of the same line (timers, percentages) ping the galaxy instead,
 // which keeps glowing to the right of the text while work is going on; a percentage in the line fills a thin progress rule underneath.
-// The effect is a faulty terminal (see lbTerm); settings in Krack'd Theme › Log bar.
+// The effect is a faulty terminal (see lbTerm) the Holo mosaic (hm.js) or Gradient blinds (gb.js) or Liquid ether (le.js), picked in Krack'd Theme › Log bar › Effect.
 // the rocket flies even when the system asks for reduced motion, unless Log bar › Motion is set to follow the app's Motion setting
 const lbStill=()=>S.ui.lbm?still():false;
 // ---- frames go where they can be seen: anything that only draws (header strips, graphs, the timeline lanes, the visualizer itself, the clock, the game,
@@ -4143,7 +4143,8 @@ function ftSetup(W,H,d,col){const rows=Math.max(2,Math.round(FT.scale)),ch=H/row
   for(let i=0;i<n;i++)x.fillText(FT.glyphs[i],gw*i+gw/2,gh/2+1);FT.gw=gw;FT.gh=gh;
   const sc=FT.sl||(FT.sl=mk('canvas'));sc.width=1;sc.height=3;const y=sc.getContext('2d');y.clearRect(0,0,1,3);y.fillStyle='#000';y.fillRect(0,0,1,1);FT.slp=null}}
 // draw the terminal into its own layer (with fading trails), then show it between a and b on the bar
-function lbTerm(x,a,b,al,t,u,lv,dt){if(!kkSeen(LB.el))return;if(b-a<4||al<.01)return;const W=LB.W,H=LB.H,d=LB.dpr,col=LB.core;ftSetup(W,H,d,col);
+function lbTerm(x,a,b,al,t,u,lv,dt){if(!kkSeen(LB.el))return;if(b-a<4||al<.01)return;if(u.lbe===1&&lbHolo(x,a,b,al,t,u,lv,dt))return;if(u.lbe===2&&lbBlinds(x,a,b,al,t,u,lv,dt))return;if(u.lbe===3&&lbLiquid(x,a,b,al,t,u,lv,dt))return;// Effect: Holo mosaic (hm.js), Gradient blinds (gb.js), Liquid ether (le.js)
+const W=LB.W,H=LB.H,d=LB.dpr,col=LB.core;ftSetup(W,H,d,col);
  const T=FT.T,y=T.getContext('2d'),tt=t*FT.ts,now=performance.now(),dgu=(now-FT.dg)/900,dga=dgu>=0&&dgu<1?Math.pow(1-dgu,2):0;
  y.setTransform(1,0,0,1,0,0);y.globalCompositeOperation='destination-out';y.globalAlpha=1;y.fillStyle='rgba(0,0,0,'+(1-FT.pers).toFixed(3)+')';y.fillRect(0,0,T.width,T.height);y.globalCompositeOperation='lighter';
  if(now>FT.gb.until&&Math.random()<FT.gl*.012*FT.ts*(1+lv)){FT.gb={r:Math.random()*FT.rows|0,dx:(Math.random()*2-1)*FT.cw*FT.gl*.5,until:now+60+Math.random()*120}}// glitch: a row jumps sideways for a moment
@@ -4162,8 +4163,8 @@ function lbTerm(x,a,b,al,t,u,lv,dt){if(!kkSeen(LB.el))return;if(b-a<4||al<.01)re
  x.globalCompositeOperation='destination-out';x.globalAlpha=Math.min(1,.6+FT.vig*4);x.fillStyle=vg;x.fillRect(a,0,b-a,H);x.restore()}
 $('lbar').addEventListener('click',()=>{FT.dg=performance.now();LB.glow=Math.max(LB.glow,.8);LB.quiet=0;if(!LB.raf){LB.last=0;LB.raf=requestAnimationFrame(lbTick)}});// degauss on click
 function lbTick(now){LB.raf=0;const dt=Math.min(.05,(now-(LB.last||now))/1000);LB.last=now;const u=S.ui,c=LB.cv,w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);
- if(!u.lb){LB.x.clearRect(0,0,c.width,c.height);LB.tx.style.clipPath='';LB.run=null;rkbHome();return}
- if(w!==LB.W||h!==LB.H||d!==LB.dpr){LB.W=w;LB.H=h;LB.dpr=d;c.width=Math.round(w*d);c.height=Math.round(h*d);LB.cc.clear()}lbCols();
+ if(!u.lb){HM.vis=GBL.vis=LQE.vis=0;hmShow();LB.x.clearRect(0,0,c.width,c.height);LB.tx.style.clipPath='';LB.run=null;rkbHome();return}
+ if(w!==LB.W||h!==LB.H||d!==LB.dpr){LB.W=w;LB.H=h;LB.dpr=d;c.width=Math.round(w*d);c.height=Math.round(h*d);LB.cc.clear()}lbCols();HM.vis=GBL.vis=LQE.vis=0;
  const x=LB.x,t=(LB.t+=dt*(lbStill()?0:1)),tw=Math.min(w,LB.tw||0),lv=clamp((SV?SV.level:0)*u.lbx,0,1.5);x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
  LB.pk=Math.max(0,LB.pk-dt*2.2);LB.quiet=(LB.quiet||0)+dt;if(LB.quiet>u.lbk)LB.glow=Math.max(0,LB.glow-dt*.35);LB.ri=Math.max(0,(LB.ri||0)-(LB.run?0:dt*.25));// the effect lingers, and the rocket's pull fades slowly after it has gone
  let more=LB.glow>0||LB.pk>0||(performance.now()-FT.dg)<900;
@@ -4178,14 +4179,16 @@ function lbTick(now){LB.raf=0;const dt=Math.min(.05,(now-(LB.last||now))/1000);L
   if(p>=1){if(!LB.run.home)rkbHome();LB.run=null;LB.tx.style.clipPath=''}more=true}
  else lbTerm(x,Math.min(w,tw+20),w,Math.max(LB.glow*(.45+.55*LB.pk),(performance.now()-FT.dg)<900?.8:0),t,u,lv+LB.pk*.5,dt);// beyond the text the terminal lingers while lines keep coming, then fades
  if(LB.pct>=0){x.globalAlpha=.35;x.fillStyle=CL.ln;x.fillRect(0,h-2,w,2);x.globalAlpha=1;x.fillStyle=LB.rcol;x.fillRect(0,h-2,w*LB.pct,2)}// progress from the line's percentage
- if(more)LB.raf=requestAnimationFrame(lbTick)}
+ hmShow();if(more)LB.raf=requestAnimationFrame(lbTick)}
 // ---- Krack'd Theme › Log bar ----
 function lbUI(){const el=$('lbSet'),b=$('lbOn');if(!el)return;const u=S.ui;uxTog('lbOn',u.lb,'Log bar');el.innerHTML='';if(!u.lb)return;
- const sel=(n,k,opts)=>{const l=mk('label'),q=mk('select');opts.forEach(([v,t])=>{const o=mk('option');o.value=v;o.textContent=t;q.appendChild(o)});q.value=String(u[k]);q.onchange=()=>{u[k]=+q.value;thSave();lbLine()};l.append(n,q);el.appendChild(l)};
- sel('Terminal color','lbc',[[-1,'Theme color'],...UIC.map((t,i)=>[i,t+' · '+uiCol(i)])]);sel('Rocket color','lbr',UIC.map((t,i)=>[i,t+' · '+uiCol(i)]));sel('Text color','lbt',[[0,'Auto · most contrast'],...UIC.map((t,i)=>[i+1,t+' · '+uiCol(i)])]);sel('Motion','lbm',[[0,'Always fly'],[1,'Follow the Motion setting']]);
- LBP.forEach(([k,n,mn,mx,st])=>el.appendChild(sl(u,k,mn,mx,st,n,thSave,true)))}
+ const sel=(n,k,opts)=>{const l=mk('label'),q=mk('select');opts.forEach(([v,t])=>{const o=mk('option');o.value=v;o.textContent=t;q.appendChild(o)});q.value=String(u[k]);q.onchange=()=>{u[k]=+q.value;thSave();lbWarm();lbLine()};l.append(n,q);el.appendChild(l)};
+ sel('Effect','lbe',[[0,'Faulty terminal'],[1,'Holo mosaic'],[2,'Gradient blinds'],[3,'Liquid ether']]);sel('Effect colors','lbtc',[[0,'Original'],[1,'Theme colors']]);sel('Terminal color','lbc',[[-1,'Theme color'],...UIC.map((t,i)=>[i,t+' · '+uiCol(i)])]);sel('Rocket color','lbr',UIC.map((t,i)=>[i,t+' · '+uiCol(i)]));sel('Text color','lbt',[[0,'Auto · most contrast'],...UIC.map((t,i)=>[i+1,t+' · '+uiCol(i)])]);sel('Motion','lbm',[[0,'Always fly'],[1,'Follow the Motion setting']]);
+ LBP.forEach(([k,n,mn,mx,st])=>el.appendChild(sl(u,k,mn,mx,st,n,thSave,true)));lbWarm()}
+// the picked effect's shader is built as soon as it is picked (and at start), so the first flight already shows it
+function lbWarm(){setTimeout(()=>{try{if(S.ui.lb&&S.ui.lbe===1)hmInit();else if(S.ui.lb&&S.ui.lbe===2)gbInit();else if(S.ui.lb&&S.ui.lbe===3)lqInit()}catch(e){}},0)}
 $('lbOn').onclick=()=>{S.ui.lb=S.ui.lb?0:1;thSave();lbUI();lbLine()};
-$('lbRst').onclick=()=>{['lb','lbc','lbr','lbt','lbm',...LBP.map(p=>p[0])].forEach(k=>S.ui[k]=UIA_DEF[k]);thSave();lbUI();$('status').textContent='Log bar settings reset'};
+$('lbRst').onclick=()=>{['lb','lbe','lbtc','lbc','lbr','lbt','lbm',...LBP.map(p=>p[0])].forEach(k=>S.ui[k]=UIA_DEF[k]);thSave();lbUI();$('status').textContent='Log bar settings reset'};
 lbUI();lbLine();
 // while the big Release the krack rocket crosses the visualizer, a new line waits hidden; when the rocket leaves, the header rocket flies and writes it out
 LB.hold=0;LB.pend=false;
@@ -4209,6 +4212,332 @@ function rkbHome(sx,sy,sw,v){const ic=rkbIcon();if(RKB.st!=='away')return;RKB.st
    kf=[{transform:a,fill:col,offset:0,easing:'linear'},{transform:'translate('+(innerWidth+40-cx).toFixed(1)+'px,'+(sy-cy).toFixed(1)+'px) scale('+sc.toFixed(3)+')',fill:col,offset:o},
     {transform:'translate('+(-cx-40).toFixed(1)+'px,0px) scale('+sc.toFixed(3)+')',fill:col,offset:o+.001,easing:ez},{transform:'translate(0px,0px) scale(1)',fill,offset:1}]}}
  const an=RKB.an=ic.animate(kf,{duration:D});an.onfinish=()=>{if(RKB.an===an){RKB.an=null;RKB.st='park'}}}
+
+// ---- Log bar effect 2: Holo mosaic. The HoloMosaic shader from the auto malign plugin, at the plugin's settings, sized so the bar is exactly three
+// tiles tall. What the plugin measures against its panel's height (the swirl, the ripple rings, the light's path and pool, the pointer's reach, the
+// flip waves) is measured here against the panel the plugin would need for tiles this size (600 px for 52 px tiles), so every tile looks and moves as
+// it does there. Theme colors runs the iridescence through the theme's four colours. The bar's 'mouse' is the rocket (and the pointer over the bar); clicking the bar flips a wave of tiles out from the click; on a new
+// line the tiles flip in just behind the rocket (the plugin's intro, swept along with it). Reactivity adds to the intensity. No WebGL2: the terminal.
+const HM={s:{color:[18/255,15/255,23/255],metal:[232/255,235/255,241/255],spec:[400,700,0],gap:.01,round:0,bevel:.66,rot:90*Math.PI/180,scatter:.52,tilt:.35,
+  swirl:1.1,ripple:.45,bands:.7,soft:.21,int:.6,sat:.92,glitter:.85,sheen:.85,grain:0,speed:.5,variation:15,fade:.24,opacity:1,mStr:1.3,mRad:.21},
+ cv:null,gl:null,p:null,u:null,vao:null,bad:false,clock:0,frame:0,waves:[],light:{x:0,y:0,vx:0,vy:0,placed:0},hover:{x:0,y:0,vx:0,vy:0,pres:0,placed:0},
+ ptr:{x:0,y:0,in:false},follow:0,wd:new Float32Array(24)};
+// Effect colors › Theme colors: the theme's four colours (Krack'd Theme) instead of each effect's own
+const lbThemeCols=()=>(TPAL[S.theme]||TPAL.MONO).filter(isHex).slice(0,4),lbThemeKey=()=>S.ui.lbtc?'t|'+S.theme+'|'+lbThemeCols().join(','):'o',
+ lbThemeFlat=()=>{const c=lbThemeCols();while(c.length<4)c.push(c[c.length-1]||'#ffffff');const f=new Float32Array(12);c.forEach((h,i)=>f.set(hexRGB(h).map(v=>v/255),i*3));return f};
+const HM_FS=`#version 300 es
+precision highp float;
+uniform vec2 uRes;uniform float uRefH;uniform vec2 uShift;uniform float uPixel;uniform float uTime;uniform float uClock;uniform float uTile;uniform vec2 uRot;
+uniform float uGap;uniform float uRound;uniform float uBevel;uniform float uScatter;uniform float uTilt;uniform float uSwirl;uniform float uRipple;uniform float uBands;
+uniform float uSoft;uniform float uIntensity;uniform float uSaturation;uniform vec3 uSpectrum;uniform float uGlitter;uniform float uSheen;uniform float uGrain;
+uniform vec3 uColor;uniform vec3 uMetal;uniform vec2 uLight;uniform vec4 uHover;uniform vec4 uWaves[6];uniform vec4 uIntro;uniform float uFade;uniform float uOpacity;
+uniform float uSeed;uniform float uFrame;uniform float uThemeOn;uniform vec3 uTheme[4];
+out vec4 outColor;
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float h31(vec3 p){p=fract(p*vec3(0.1031,0.1030,0.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float vn3(vec3 p){vec3 i=floor(p);vec3 f=fract(p);f=f*f*(3.0-2.0*f);
+ return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+  mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 bump3y(vec3 x,vec3 yo){return clamp(1.0-x*x-yo,0.0,1.0);}
+vec3 themeGrad(float x){x=clamp(x,0.0,1.0)*3.0;int i=int(min(floor(x),2.0));return mix(uTheme[i],uTheme[i+1],x-float(i));}
+vec3 spectral(float w){float x=clamp((w-400.0)/300.0,0.0,1.0);if(uThemeOn>0.5)return themeGrad(x)*(0.35+0.65*sin(x*3.1415927));// Theme colors: the iridescence runs through the theme's colours
+
+ vec3 c1=vec3(3.54585104,2.93225262,2.41593945);vec3 x1=vec3(0.69549072,0.49228336,0.27699880);vec3 y1=vec3(0.02312639,0.15225084,0.52607955);
+ vec3 c2=vec3(3.90307140,3.21182957,3.96587128);vec3 x2=vec3(0.11748627,0.86755042,0.66077860);vec3 y2=vec3(0.84897130,0.88445281,0.73949448);
+ return bump3y(c1*(x-x1),y1)+bump3y(c2*(x-x2),y2);}
+vec3 band(float lam){float window=smoothstep(380.0,425.0,lam)*(1.0-smoothstep(680.0,780.0,lam));if(window<=0.0)return vec3(0.0);
+ return spectral(mix(uSpectrum.x,uSpectrum.y,clamp((lam-380.0)/400.0,0.0,1.0)))*window;}
+float boxDist(vec2 p,float b,float r,out vec2 grad){vec2 q=abs(p)-b+r;vec2 m=max(q,0.0);float outside=length(m);vec2 sg=vec2(p.x<0.0?-1.0:1.0,p.y<0.0?-1.0:1.0);
+ grad=outside>0.0?sg*m/outside:sg*(q.x>q.y?vec2(1.0,0.0):vec2(0.0,1.0));return outside+min(max(q.x,q.y),0.0)-r;}
+vec4 shade(vec2 frag){
+ vec2 c=frag-0.5*uRes;vec2 s=c/uRefH;vec2 cg=c+uShift;
+ vec2 g=vec2(uRot.x*cg.x+uRot.y*cg.y,uRot.x*cg.y-uRot.y*cg.x)/uTile;vec2 id=floor(g);vec2 f=g-id-0.5;vec2 gc=(id+0.5)*uTile;
+ vec2 cell=(vec2(uRot.x*gc.x-uRot.y*gc.y,uRot.y*gc.x+uRot.x*gc.y)-uShift)/uRefH;
+ vec2 seed=vec2(uSeed*17.13,uSeed*31.71);float h1=h21(id+seed);float h2=h21(id+seed+19.7);float h3=h21(id+seed+41.3);
+ float flip=0.0;float presence=1.0;
+ if(uIntro.w>0.0){float k=clamp((uIntro.z-length(cell-uIntro.xy)*0.85-h1*0.22)/0.75,0.0,1.0);float e=k*k*k*(k*(k*6.0-15.0)+10.0);flip=(1.0-e)*1.5707963;presence=e;}
+ for(int i=0;i<6;i++){vec4 w=uWaves[i];if(w.w<=0.0)continue;float k=clamp(((uClock-w.z)*0.95-length(cell-w.xy))/0.2,0.0,1.0);flip+=k*k*(3.0-2.0*k)*3.1415927;}
+ float ca=cos(flip);float sa=sin(flip);float squash=max(abs(ca),0.02);float half_=0.5-0.5*uGap;vec2 grad;
+ float d=boxDist(vec2(f.x/squash,f.y),half_,uRound*half_,grad);float aa=1.2/uTile;float aaD=mix(aa,aa/squash,abs(grad.x));
+ float cover=(1.0-smoothstep(-aaD,aaD,d))*smoothstep(0.02,0.08,abs(ca));float alpha=cover*uOpacity;
+ if(uFade>0.0){vec2 uv=frag/uRes;vec2 m=clamp(min(uv,1.0-uv)/max(uFade*0.5,1e-4),0.0,1.0);m=m*m*m*(m*(m*6.0-15.0)+10.0);alpha*=m.x*m.y;}
+ if(alpha<=0.002)return vec4(0.0);
+ float edge=smoothstep(-0.02-0.07*uBevel,0.0,d)*uBevel;float inner=smoothstep(0.0,-0.09,d);
+ vec3 n=normalize(vec3((vec2(h2,h3)-0.5)*(0.5*uTilt)+grad*edge*0.55,1.0));n=vec3(n.x*ca+n.z*sa,n.y,abs(n.z*ca-n.x*sa));
+ vec3 N=vec3(uRot.x*n.x-uRot.y*n.y,uRot.y*n.x+uRot.x*n.y,n.z);vec2 hv=cell-uHover.xy;float hw=exp(-dot(hv,hv)/(uHover.z*uHover.z))*uHover.w;
+ N=normalize(N+vec3(-hv/uHover.z*hw*1.3,0.0));float turn=abs(sin(flip));
+ float t=uTime;float flow=vn3(vec3(s*(1.4*uSwirl)+seed*0.013,t*0.05));vec2 rc=vec2(0.15+0.22*sin(t*0.07),-0.05+0.16*cos(t*0.053));
+ float rip=sin(length(s-rc)*26.0-t*1.2)*0.5+0.5;float phi=6.2831853*mix(flow,h1,uScatter)+uRipple*0.9*rip;
+ vec3 T=vec3(cos(phi),sin(phi),0.0);T=normalize(T-dot(T,N)*N);vec3 V=normalize(vec3(-s,1.1));vec3 L=normalize(vec3(uLight,1.0));float D=1450.0*uBands;vec3 sh=vec3(0.0);
+ for(int k=0;k<3;k++){float a=float(k)*2.39996+0.7;vec3 Lk=normalize(vec3(uLight+vec2(cos(a),sin(a))*sqrt((float(k)+0.5)/3.0)*uSoft,1.0));float x=abs(dot(Lk+V,T))*D;sh+=band(x)+0.6*band(x*0.5);}
+ sh*=presence*(0.62+0.38*inner)/3.0;float lum=dot(sh,vec3(0.2126,0.7152,0.0722));sh=mix(vec3(lum),sh,uSaturation);sh=mix(sh,vec3(lum*1.15+0.08*presence),uSpectrum.z*0.6);
+ vec3 H=normalize(L+V);float ndh=max(dot(N,H),0.0);float wide=pow(ndh,34.0);float tight=pow(ndh,700.0);vec2 spot=uLight*1.1;
+ float pool=pow(max(1.0-length(s-spot)*2.1,0.0),2.5)*uSheen;
+ float spark=0.0;vec3 sparkColor=vec3(1.0);
+ if(uGlitter>0.0){vec2 gq=frag/(uPixel*6.0);vec2 gid=floor(gq)+seed;float gh=h21(gid+3.7);
+  if(gh<0.05+0.25*uGlitter){vec2 off=vec2(h21(gid+1.3),h21(gid+5.9))-0.5;float r=length(fract(gq)-0.5-off*0.45);
+   vec3 gn=normalize(vec3((vec2(h21(gid+9.1),h21(gid+2.2))-0.5)*0.7+N.xy,1.0));float twinkle=0.55+0.45*sin(t*(2.0+5.0*gh)+gh*70.0);
+   spark=smoothstep(0.991,0.9995,dot(gn,H))*(1.0-smoothstep(0.07,0.24,r))*twinkle*presence*uGlitter;sparkColor=spectral(420.0+260.0*h21(gid+7.7));}}
+ float grainNoise=h31(vec3(floor(frag/uPixel),uFrame))-0.5;
+ vec3 base=uColor+vec3(0.018,0.018,0.024);
+ vec3 col=base+uMetal*(0.025+0.07*wide+1.1*tight+0.2*pool+0.55*turn*turn)*(0.75+0.25*inner);
+ col+=sh*(1.65*uIntensity);col+=mix(sparkColor,vec3(1.0),0.45)*spark*2.4;col=col*(1.0+col/5.0)/(1.0+col*0.55);col+=grainNoise*uGrain*0.24;
+ col=clamp(col,0.0,1.0);return vec4(col*alpha,alpha);}
+void main(){outColor=shade(gl_FragCoord.xy);}`;
+const HM_UN=['uRes','uRefH','uShift','uPixel','uTime','uClock','uTile','uRot','uGap','uRound','uBevel','uScatter','uTilt','uSwirl','uRipple','uBands','uSoft','uIntensity',
+ 'uSaturation','uSpectrum','uGlitter','uSheen','uGrain','uColor','uMetal','uLight','uHover','uWaves','uIntro','uFade','uOpacity','uSeed','uFrame','uThemeOn','uTheme'];
+function hmInit(){if(HM.gl||HM.bad)return!!HM.gl;try{const c=mk('canvas'),gl=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false});
+  if(!gl)throw 0;const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},
+   v=sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}'),f=sh(gl.FRAGMENT_SHADER,HM_FS),p=gl.createProgram();
+  gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){dlog('warn','holo mosaic: '+(gl.getShaderInfoLog(f)||gl.getProgramInfoLog(p)));throw 0}
+  gl.deleteShader(v);gl.deleteShader(f);c.id='lbhm';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden';LB.el.insertBefore(c,LB.cv);HM.u={};HM_UN.forEach(n=>HM.u[n]=gl.getUniformLocation(p,n));HM.vao=gl.createVertexArray();HM.cv=c;HM.gl=gl;HM.p=p;
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();HM.gl=null;HM.bad=true;c.remove();HM.cv=null});return true}catch(e){HM.bad=true;return false}}
+// the bar's own pointer: it steers the light and the hover like the plugin's mouse; a click flips a wave of tiles
+{const el=LB.el,at=e=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,r}};
+ el.addEventListener('pointermove',e=>{const p=at(e);HM.ptr.x=p.x;HM.ptr.y=p.y;HM.ptr.in=true;if(S.ui.lbe>0)LB.glow=Math.max(LB.glow,.6)},{passive:true});
+ el.addEventListener('pointerleave',()=>{HM.ptr.in=false});
+ el.addEventListener('pointerdown',e=>{if(S.ui.lbe!==1||e.button!==0||lbStill())return;const p=at(e),q=hmSurf(p.x,p.y);HM.waves.push({x:q.x,y:q.y,t:HM.clock});while(HM.waves.length>6)HM.waves.shift()})}
+// a point on the bar (css px) in the plugin's units: distance from the centre, over the virtual panel height
+function hmSurf(px,py){const r=LB.H/3*600/52;return{x:(px-LB.W/2)/r,y:(LB.H/2-py)/r}}
+function hmSpring(b,g,k,c,dt){b.vx+=(k*(g.x-b.x)-c*b.vx)*dt;b.vy+=(k*(g.y-b.y)-c*b.vy)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt}
+// draws the mosaic between a and b on the bar; false when WebGL2 is not there (the caller then draws the terminal)
+function lbHolo(x,a,b,al,t,u,lv,dt){if(!hmInit())return false;const s=HM.s,W=LB.W,H=LB.H,d=LB.dpr,c=HM.cv,gl=HM.gl,U=HM.u,cw=Math.round(W*d),ch=Math.round(H*d);
+ if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
+ const still=lbStill(),rH=H/3*600/52,asp=W/rH,time=17+(s.variation%97)*3.1+t*s.speed;
+ if(!still){HM.clock+=dt;HM.frame++}HM.waves=HM.waves.filter(w=>HM.clock-w.t<4);
+ // the light wanders as in the plugin and leans toward the pointer, or the rocket while it flies; the hover follows them
+ const home={x:.46*asp*Math.cos(time*.29+.4),y:.36*Math.sin(time*.41+1.1)},rk=LB.run&&LB.ri>0,
+  tg=HM.ptr.in?hmSurf(HM.ptr.x,HM.ptr.y):rk?hmSurf(LB.rx,H/2):null,L=HM.light,Hv=HM.hover;
+ if(!L.placed){L.x=home.x;L.y=home.y;L.placed=1}
+ HM.follow+=((tg?1:0)-HM.follow)*(1-Math.exp(-dt/(tg?.45:1.2)));const goal=tg?{x:home.x+(tg.x-home.x)*HM.follow,y:home.y+(tg.y-home.y)*HM.follow}:home;
+ if(dt>0)hmSpring(L,goal,38,11,dt);
+ if(tg){if(!Hv.placed){Hv.x=tg.x;Hv.y=tg.y;Hv.vx=Hv.vy=0;Hv.placed=1}if(dt>0)hmSpring(Hv,tg,90,18,dt)}
+ const hg=HM.ptr.in?1:rk?LB.ri:0;Hv.pres+=(hg-Hv.pres)*(1-Math.exp(-dt/(hg>Hv.pres?.3:.6)));if(!tg&&Hv.pres<.001)Hv.placed=0;
+ // new line: the tiles flip in just behind the rocket, from the bar's left end
+ const o=hmSurf(0,H/2),run=LB.run&&!LB.run.back,iz=run?Math.max(0,hmSurf(LB.rx,H/2).x-o.x)*.85:0;
+ HM.wd.fill(0);HM.waves.forEach((w,i)=>{HM.wd.set([w.x,w.y,w.t,1],i*4)});
+ gl.viewport(0,0,cw,ch);gl.enable(gl.SCISSOR_TEST);const sa=Math.max(0,Math.floor(a*d)-1),sb=Math.min(cw,Math.ceil(b*d)+1);gl.scissor(sa,0,Math.max(1,sb-sa),ch);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.BLEND);gl.useProgram(HM.p);gl.bindVertexArray(HM.vao);
+ const tile=ch/3;
+ gl.uniform2f(U.uRes,cw,ch);gl.uniform1f(U.uRefH,rH*d);gl.uniform2f(U.uShift,0,tile*.5);gl.uniform1f(U.uPixel,d*(H/3)/52);gl.uniform1f(U.uTime,time);gl.uniform1f(U.uClock,HM.clock);
+ gl.uniform1f(U.uTile,tile);gl.uniform2f(U.uRot,Math.cos(s.rot),Math.sin(s.rot));gl.uniform1f(U.uGap,s.gap);gl.uniform1f(U.uRound,s.round);gl.uniform1f(U.uBevel,s.bevel);
+ gl.uniform1f(U.uScatter,s.scatter);gl.uniform1f(U.uTilt,s.tilt);gl.uniform1f(U.uSwirl,s.swirl);gl.uniform1f(U.uRipple,s.ripple);gl.uniform1f(U.uBands,s.bands);
+ gl.uniform1f(U.uSoft,.02+.2*s.soft);gl.uniform1f(U.uIntensity,s.int*(1+.6*lv));gl.uniform1f(U.uSaturation,s.sat);gl.uniform3f(U.uSpectrum,...s.spec);
+ gl.uniform1f(U.uGlitter,s.glitter);gl.uniform1f(U.uSheen,s.sheen);gl.uniform1f(U.uGrain,s.grain);const tc=S.ui.lbtc?lbThemeFlat():null;gl.uniform1f(U.uThemeOn,tc?1:0);if(tc)gl.uniform3fv(U.uTheme,tc);// theme: a dark tint of colour 1 for the base, the light colour 3 for the metal
+ gl.uniform3f(U.uColor,...(tc?[tc[0]*.07,tc[1]*.07,tc[2]*.07]:s.color));gl.uniform3f(U.uMetal,...(tc?[tc[6],tc[7],tc[8]]:s.metal));
+ gl.uniform2f(U.uLight,L.x/1.15,L.y/1.15);gl.uniform4f(U.uHover,Hv.x,Hv.y,s.mRad,.8*Hv.pres*s.mStr);gl.uniform4fv(U.uWaves,HM.wd);gl.uniform4f(U.uIntro,o.x,o.y,iz,run?1:0);
+ gl.uniform1f(U.uFade,s.fade);gl.uniform1f(U.uOpacity,s.opacity);gl.uniform1f(U.uSeed,(s.variation%1000)*.618);gl.uniform1f(U.uFrame,HM.frame%613);
+ gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);gl.disable(gl.SCISSOR_TEST);
+ // shown as its own canvas under the bar's (no copy back from the GPU): clipped to a..b and softened at the two ends like the terminal
+ const e=Math.min(.25*(b-a),24),k=a.toFixed(1)+'|'+b.toFixed(1)+'|'+Math.min(1,al).toFixed(3);HM.vis=1;
+ if(k!==HM.sk){HM.sk=k;const st=c.style;st.opacity=Math.min(1,al).toFixed(3);st.clipPath='inset(0 '+Math.max(0,W-b).toFixed(1)+'px 0 '+a.toFixed(1)+'px)';
+  st.webkitMaskImage=st.maskImage='linear-gradient(90deg,transparent '+a.toFixed(1)+'px,#000 '+(a+e).toFixed(1)+'px,#000 '+(b-e).toFixed(1)+'px,transparent '+b.toFixed(1)+'px)'}
+ if(!still&&(HM.waves.length||Hv.pres>.002))LB.glow=Math.max(LB.glow,.05);return true}
+
+function hmShow(){for(const o of[HM,GBL,LQE]){if(!o.cv)continue;const v=o.vis?'':'hidden';if(o.cv.style.visibility!==v)o.cv.style.visibility=v}}
+
+// ---- Log bar effect 3: Gradient blinds (the GradientBlinds shader at its settings). The bar shows a strip through the middle of the 600 px tall
+// panel the component would draw at the bar's width, so the blinds keep their widths (at least 35 px, at most 64 of them), their 20° slant, the
+// light's reach and the ripple as they are there. Its 'mouse' is the rocket (and the pointer over the bar); a click sends the ripple; each new line
+// plays the intro (the blinds swing into place) in a short trail behind the rocket as it uncovers them. Lighten blend over the header, as the component's default. Theme colors makes the gradient the theme's four colours.
+const GBL={s:{cols:['#ff9ffc','#5227ff','#22d3ee'],angle:20,blinds:64,minW:35,spotR:.53,shine:1,relief:1,glow:.4,sway:.99,hoverTilt:1,noise:.3,spotSoft:1,
+  spotOp:.65,flip:0,light:[1,1,1],speed:.9,persp:0,gSpeed:2.15,distort:7,mirror:1,damp:.15},PH:600,
+ cv:null,gl:null,p:null,u:null,vao:null,bad:false,time:0,sway:0,shift:0,intro:1,run:null,hover:0,light:{x:0,y:0,vx:0,vy:0,ready:0},waves:new Float32Array(16),wi:0,cf:null,sk:''};
+const GB_FS=`#version 300 es
+precision highp float;precision highp int;
+uniform vec2 uResolution;uniform vec2 uOff;uniform float uTime;uniform vec2 uMouse;uniform float uAngle;uniform float uNoise;uniform float uBlindCount;uniform float uSpotlightRadius;
+uniform float uSpotlightSoftness;uniform float uSpotlightOpacity;uniform float uMirror;uniform float uDistort;uniform float uShineFlip;uniform vec3 uColors[8];uniform int uColorCount;
+uniform float uShine;uniform float uRelief;uniform float uGlow;uniform float uSway;uniform float uSwayTime;uniform float uHover;uniform vec4 uWaves[4];uniform float uIntro;uniform float uIntroX;uniform float uIntroSpan;
+uniform float uGrainTime;uniform vec3 uLightColor;uniform float uPerspective;uniform float uGradientShift;
+out vec4 outColor;
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*0.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+vec2 rotate2D(vec2 p,float a){float c=cos(a);float s=sin(a);return mat2(c,-s,s,c)*p;}
+vec2 blindSpace(vec2 uv0){float aspect=uResolution.x/uResolution.y;vec2 p=uv0*2.0-1.0;p.x*=aspect;vec2 pr=rotate2D(p,uAngle);pr.x/=aspect;vec2 uv=pr*0.5+0.5;
+ if(abs(uPerspective)>0.001){float k=uPerspective*2.2;uv.x=(exp(k*uv.x)-1.0)/(exp(k)-1.0);}
+ if(uDistort>0.0){float a=uv.y*6.0;float b=uv.x*6.0;float w=0.01*uDistort;uv.x+=sin(a)*w;uv.y+=cos(b)*w;}return uv;}
+vec3 gradientColor(float t){float tt=clamp(t,0.0,1.0);int count=max(uColorCount,2);float scaled=tt*float(count-1);int seg=min(int(floor(scaled)),count-2);float f=scaled-float(seg);
+ if(tt>=1.0)return uColors[count-1];return mix(uColors[seg],uColors[seg+1],f);}
+void main(){
+ vec2 frag=gl_FragCoord.xy+uOff;vec2 uv0=frag/uResolution;vec2 uvMod=blindSpace(uv0);
+ float count=max(uBlindCount,1.0);float stripePhase=uvMod.x*count;float pixel=max(fwidth(stripePhase),1e-5);
+ float t=uvMod.x;if(uGradientShift!=0.0){t=1.0-abs(1.0-fract((t+uGradientShift)*0.5)*2.0);}if(uMirror>0.5){t=1.0-abs(1.0-2.0*fract(t));}vec3 base=gradientColor(t);
+ vec2 offset=uMouse/uResolution;float d=length(uv0-offset);float r=max(uSpotlightRadius,1e-4);float spot=(1.0-2.0*pow(d/r,uSpotlightSoftness))*uSpotlightOpacity;
+ float slat=floor(stripePhase);float s=stripePhase-slat;float stripeAA=clamp(count*1.25/min(uResolution.x,uResolution.y),0.001,0.12);
+ float edgeBlend=1.0-smoothstep(0.0,stripeAA,min(s,1.0-s));float across=mix(s,0.5,edgeBlend);float ramp=uShineFlip>0.5?1.0-across:across;
+ float unit=min(uResolution.x,uResolution.y);float reach=max(uSpotlightRadius,0.05)*unit;vec2 toLight=uMouse-frag;float nearLight=exp(-dot(toLight,toLight)/(reach*reach));
+ float tilt=0.0;float pulse=0.0;
+ if(uSway>0.0){tilt+=uSway*0.5*sin(uSwayTime*0.9+slat*0.55)*(0.6+0.4*sin(uSwayTime*0.37+slat*0.21));}
+ tilt+=uHover*nearLight*0.7;
+ for(int i=0;i<4;i++){vec4 wave=uWaves[i];if(wave.w<=0.0)continue;float age=uTime-wave.z;if(age<0.0||age>1.60)continue;float life=age/1.60;
+  vec2 origin=blindSpace(wave.xy/uResolution);float slats=abs(slat+0.5-origin.x*count);float front=age*max(count,4.0)*0.95;float k=(slats-front)/(0.8+life*1.2);
+  float along=(uvMod.y-origin.y)/max(0.42+life*0.5,0.01);float fade=(1.0-life)*(1.0-life);float ring=exp(-k*k)*exp(-along*along)*fade*smoothstep(0.0,0.2,age);
+  tilt+=ring*0.9;pulse+=ring;}
+ float il=uIntroSpan>0.0?clamp((uIntroX-frag.x)/uIntroSpan,0.0,1.0):uIntro;// with the rocket: the intro runs in a short trail behind it
+ if(il<1.0){float settle=uIntroSpan>0.0?smoothstep(0.0,1.0,il):smoothstep(0.0,1.0,clamp(uIntro*1.5-uv0.x*0.5,0.0,1.0));tilt-=(1.0-settle)*1.2;}
+ float edge=ramp;float calm=1.0-0.6*clamp(spot,0.0,1.0);ramp=pow(clamp(ramp,0.0,1.0),exp(tilt*0.9));ramp*=1.0-0.3*min(pulse,1.0)*calm;
+ float crease=uRelief*0.38*smoothstep(0.62,1.0,ramp);float sheen=uShine*exp(-pow((edge-0.035)/0.07,2.0))*(0.3+0.7*nearLight)*(1.0-edgeBlend);
+ vec3 lit=spot>0.0?uLightColor*spot:vec3(spot);lit+=uLightColor*min(pulse,1.0)*0.35*calm;vec3 revealSignal=lit+base-vec3(ramp+crease);
+ vec3 haze=base*uGlow*0.4*smoothstep(0.0,1.0,spot)*(0.4+0.6*ramp);vec3 col=revealSignal+haze+mix(base,uLightColor,0.45)*sheen*0.7;
+ vec3 over=max(col-0.8,0.0);col=min(col,vec3(0.8))+0.2*(1.0-exp(-over/0.2));float luma=dot(clamp(col,0.0,1.0),vec3(0.2126,0.7152,0.0722));
+ float grain=0.5*(hash(frag+uGrainTime)+hash(frag.yx+uGrainTime*1.7))-0.5;col+=grain*uNoise*(0.45+0.55*smoothstep(0.0,0.5,luma));
+ float presence=smoothstep(0.0,0.65,il);col=col*presence;outColor=vec4(clamp(col,0.0,1.0),1.0);}`;
+function gbInit(){if(GBL.gl||GBL.bad)return!!GBL.gl;try{const c=mk('canvas'),gl=c.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false});
+  if(!gl)throw 0;const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},
+   v=sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}'),f=sh(gl.FRAGMENT_SHADER,GB_FS),p=gl.createProgram();
+  gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){dlog('warn','gradient blinds: '+(gl.getShaderInfoLog(f)||gl.getProgramInfoLog(p)));throw 0}
+  gl.deleteShader(v);gl.deleteShader(f);GBL.u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const q=gl.getActiveUniform(p,i);if(!q)continue;const k=q.name.replace(/\[0\]$/,'');GBL.u[k]=gl.getUniformLocation(p,k)}
+  GBL.vao=gl.createVertexArray();c.id='lbgb';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden;mix-blend-mode:lighten';
+  LB.el.insertBefore(c,LB.cv);GBL.cv=c;GBL.gl=gl;GBL.p=p;
+  GBL.cf=new Float32Array(24);GBL.ck='';
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();GBL.gl=null;GBL.bad=true;c.remove();GBL.cv=null});return true}catch(e){GBL.bad=true;return false}}
+// a click on the bar sends the ripple (in the panel's pixels, from the bottom, as the component does)
+LB.el.addEventListener('pointerdown',e=>{if(S.ui.lbe!==2||e.button!==0||lbStill()||!GBL.gl)return;const r=LB.el.getBoundingClientRect(),d=LB.dpr,y=(GBL.PH-LB.H)/2+(e.clientY-r.top),o=GBL.wi*4;
+ GBL.waves.set([(e.clientX-r.left)*d,(GBL.PH-y)*d,GBL.time,1],o);GBL.wi=(GBL.wi+1)%4});
+function lbBlinds(x,a,b,al,t,u,lv,dt){if(!gbInit())return false;const s=GBL.s,W=LB.W,H=LB.H,d=LB.dpr,c=GBL.cv,gl=GBL.gl,U=GBL.u,cw=Math.round(W*d),ch=Math.round(H*d),PH=GBL.PH,oy=(PH-H)/2;
+ if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
+ const still=lbStill(),ddt=Math.max(.001,Math.min(dt||1/60,.05));GBL.time+=ddt;if(!still){GBL.sway+=ddt*s.speed;GBL.shift=(GBL.shift+ddt*s.gSpeed*.06)%2}
+ const irun=LB.run&&!LB.run.back&&!still;// a new line: the blinds swing into place in a trail behind the rocket, half as long as the gap between the rocket and the text (Effect ahead of text)
+ for(let i=0;i<4;i++)if(GBL.waves[i*4+3]>0&&GBL.time-GBL.waves[i*4+2]>1.6)GBL.waves[i*4+3]=0;
+ // the light: the pointer over the bar, else the rocket while it flies, else the idle drift; followed with the component's damping
+ const P=HM.ptr,rk=LB.run&&LB.ri>0,L=GBL.light,st=GBL.sway;let tx,ty;
+ if(P.in){tx=P.x;ty=oy+P.y}else if(rk){tx=LB.rx;ty=oy+H/2}else{tx=W*(.5+.22*Math.sin(st*.23)+.05*Math.sin(st*.61+1.3));ty=PH*(.5+.16*Math.sin(st*.31+.7)+.04*Math.sin(st*.83))}
+ if(!L.ready){L.ready=1;L.x=W/2;L.y=PH/2}
+ const om=2.4/s.damp,k=om*om,cc=2*om,n=Math.max(1,Math.ceil(ddt/.008)),h=ddt/n;for(let i=0;i<n;i++){L.vx+=(k*(tx-L.x)-cc*L.vx)*h;L.vy+=(k*(ty-L.y)-cc*L.vy)*h;L.x+=L.vx*h;L.y+=L.vy*h}
+ GBL.hover+=((P.in?1:rk?LB.ri:0)-GBL.hover)*(1-Math.exp(-ddt/.35));
+ gl.viewport(0,0,cw,ch);gl.enable(gl.SCISSOR_TEST);const sa=Math.max(0,Math.floor(a*d)-1),sb=Math.min(cw,Math.ceil(b*d)+1);gl.scissor(sa,0,Math.max(1,sb-sa),ch);
+ gl.useProgram(GBL.p);gl.bindVertexArray(GBL.vao);
+ gl.uniform2f(U.uResolution,cw,PH*d);gl.uniform2f(U.uOff,0,oy*d);gl.uniform1f(U.uTime,GBL.time);gl.uniform2f(U.uMouse,L.x*d,(PH-L.y)*d);
+ gl.uniform1f(U.uAngle,s.angle*Math.PI/180);gl.uniform1f(U.uNoise,s.noise);gl.uniform1f(U.uBlindCount,Math.max(1,Math.min(s.blinds,Math.floor(W/s.minW))));
+ gl.uniform1f(U.uSpotlightRadius,s.spotR);gl.uniform1f(U.uSpotlightSoftness,s.spotSoft);gl.uniform1f(U.uSpotlightOpacity,s.spotOp);gl.uniform1f(U.uMirror,s.mirror);
+ gl.uniform1f(U.uDistort,s.distort);gl.uniform1f(U.uShineFlip,s.flip);const tk=lbThemeKey();if(tk!==GBL.ck){GBL.ck=tk;const st=(S.ui.lbtc?lbThemeCols():s.cols).slice(0,8);GBL.cn=st.length;while(st.length<8)st.push(st[st.length-1]);st.forEach((h,i)=>GBL.cf.set(hexRGB(h).map(v=>v/255),i*3))}// own gradient, or the theme's colours
+ gl.uniform3fv(U.uColors,GBL.cf);gl.uniform1i(U.uColorCount,Math.max(2,Math.min(8,GBL.cn)));
+ gl.uniform1f(U.uShine,s.shine);gl.uniform1f(U.uRelief,s.relief);gl.uniform1f(U.uGlow,s.glow*(1+.8*lv));gl.uniform1f(U.uSway,still?0:s.sway);gl.uniform1f(U.uSwayTime,GBL.sway);
+ gl.uniform1f(U.uHover,GBL.hover*s.hoverTilt);gl.uniform4fv(U.uWaves,GBL.waves);gl.uniform1f(U.uIntro,1);gl.uniform1f(U.uIntroX,irun?LB.rx*d:0);gl.uniform1f(U.uIntroSpan,irun?Math.max(30,u.lbl*.5)*d:0);gl.uniform1f(U.uGrainTime,still?0:Math.floor(GBL.time*24)*17.13);
+ gl.uniform3fv(U.uLightColor,s.light);gl.uniform1f(U.uPerspective,s.persp);gl.uniform1f(U.uGradientShift,GBL.shift);
+ gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);gl.disable(gl.SCISSOR_TEST);
+ // its own canvas under the bar's, clipped to a..b and softened at the two ends like the terminal
+ const e=Math.min(.25*(b-a),24),kk=a.toFixed(1)+'|'+b.toFixed(1)+'|'+Math.min(1,al).toFixed(3);GBL.vis=1;
+ if(kk!==GBL.sk){GBL.sk=kk;const q=c.style;q.opacity=Math.min(1,al).toFixed(3);q.clipPath='inset(0 '+Math.max(0,W-b).toFixed(1)+'px 0 '+a.toFixed(1)+'px)';
+  q.webkitMaskImage=q.maskImage='linear-gradient(90deg,transparent '+a.toFixed(1)+'px,#000 '+(a+e).toFixed(1)+'px,#000 '+(b-e).toFixed(1)+'px,transparent '+b.toFixed(1)+'px)'}
+ return true}
+
+// ---- Log bar effect 4: Liquid ether (the LiquidEther fluid, at its settings: colours #5227FF #FF9FFC #B497CF, mouse force 32, persistence .9,
+// viscosity .8, intensity .85, bouncing edges, auto demo at speed 1.5 and intensity 4, click burst; made finer for the bar: 1.5 px cells, a 15 px
+// cursor, and the pointer's, rocket's and click's push at 150%). The fluid fills
+// the bar itself. The rocket is its cursor: it pushes a liquid wake through the bar as it flies, in place of the component's opening sweep. When
+// nothing has moved it for a second the auto demo stirs it; the pointer over the bar stirs it and a click bursts. Reactivity adds to the intensity. Theme colors makes the palette the theme's four colours.
+// Needs WebGL2 with float render targets; without them, the terminal.
+const LQE={s:{colors:['#5227FF','#FF9FFC','#B497CF'],intensity:.85,force:32,radius:15,push:1.5,cell:1.5,persistence:.9,viscosity:.8,resolution:.35,walls:1,clickBurst:1,
+  autoSpeed:1.5,autoIntensity:4,autoResumeDelay:1000,bg:[0,0,0,0]},
+ cv:null,gl:null,bad:false,P:null,vao:null,pal:null,T:{},grid:{w:0,h:0},size:{w:1,h:1},splats:[],puffs:[],auto:{phase:Math.random()*100,x:0,y:0,ready:0,ramp:0},
+ lastInput:-1e9,rk:null,ptr:{x:0,y:0,fx:0,fy:0,dx:0,dy:0,ready:0,moved:0,last:0,in:false},sk:'',vis:0};
+const LQE_V=`#version 300 es
+const vec2 corners[3]=vec2[3](vec2(-1.0,-1.0),vec2(3.0,-1.0),vec2(-1.0,3.0));out vec2 vUv;
+void main(){vUv=corners[gl_VertexID]*0.5+0.5;gl_Position=vec4(corners[gl_VertexID],0.0,1.0);}`;
+const LQE_H=`#version 300 es
+precision highp float;precision highp sampler2D;in vec2 vUv;out vec4 fragColor;uniform vec2 uTexel;
+`;
+const LQE_EDGE=`uniform float uWalls;
+float pressureAt(sampler2D field,vec2 uv){vec2 inside=step(vec2(0.0),uv)*step(uv,vec2(1.0));return texture(field,uv).x*mix(inside.x*inside.y,1.0,uWalls);}
+`;
+const LQE_FS={
+ splat:LQE_H+`uniform sampler2D uVelocity;uniform vec2 uSize;uniform vec4 uSegment;uniform vec2 uForce;uniform float uRadius;
+float segment(vec2 p,vec2 a,vec2 b){vec2 ab=b-a;float t=clamp(dot(p-a,ab)/max(dot(ab,ab),1e-4),0.0,1.0);return length(p-a-ab*t);}
+void main(){float d=segment(vUv*uSize,uSegment.xy,uSegment.zw)/uRadius;vec2 velocity=texture(uVelocity,vUv).xy+uForce*exp(-d*d*6.0);fragColor=vec4(velocity,0.0,1.0);}`,
+ smooth:LQE_H+`uniform sampler2D uVelocity;uniform float uAmount;
+void main(){vec2 center=texture(uVelocity,vUv).xy;vec2 around=texture(uVelocity,vUv-vec2(uTexel.x,0.0)).xy+texture(uVelocity,vUv+vec2(uTexel.x,0.0)).xy+
+ texture(uVelocity,vUv-vec2(0.0,uTexel.y)).xy+texture(uVelocity,vUv+vec2(0.0,uTexel.y)).xy;fragColor=vec4(mix(center,around*0.25,uAmount),0.0,1.0);}`,
+ divergence:LQE_H+`uniform sampler2D uVelocity;uniform float uWalls;
+void main(){vec2 center=texture(uVelocity,vUv).xy;float left=texture(uVelocity,vUv-vec2(uTexel.x,0.0)).x;float right=texture(uVelocity,vUv+vec2(uTexel.x,0.0)).x;
+ float down=texture(uVelocity,vUv-vec2(0.0,uTexel.y)).y;float up=texture(uVelocity,vUv+vec2(0.0,uTexel.y)).y;float edge=uWalls>0.5?-1.0:0.0;
+ if(vUv.x-uTexel.x<0.0)left=edge*center.x;if(vUv.x+uTexel.x>1.0)right=edge*center.x;if(vUv.y-uTexel.y<0.0)down=edge*center.y;if(vUv.y+uTexel.y>1.0)up=edge*center.y;
+ fragColor=vec4(0.5*(right-left+up-down),0.0,0.0,1.0);}`,
+ pressure:LQE_H+`uniform sampler2D uPressure;uniform sampler2D uDivergence;`+LQE_EDGE+`
+void main(){vec2 reach=uTexel*2.0;float sum=pressureAt(uPressure,vUv-vec2(reach.x,0.0))+pressureAt(uPressure,vUv+vec2(reach.x,0.0))+
+ pressureAt(uPressure,vUv-vec2(0.0,reach.y))+pressureAt(uPressure,vUv+vec2(0.0,reach.y));fragColor=vec4(sum*0.25-texture(uDivergence,vUv).x,0.0,0.0,1.0);}`,
+ project:LQE_H+`uniform sampler2D uPressure;uniform sampler2D uVelocity;`+LQE_EDGE+`
+void main(){float left=pressureAt(uPressure,vUv-vec2(uTexel.x,0.0));float right=pressureAt(uPressure,vUv+vec2(uTexel.x,0.0));
+ float down=pressureAt(uPressure,vUv-vec2(0.0,uTexel.y));float up=pressureAt(uPressure,vUv+vec2(0.0,uTexel.y));
+ vec2 velocity=texture(uVelocity,vUv).xy-0.5*vec2(right-left,up-down);fragColor=vec4(velocity,0.0,1.0);}`,
+ advect:LQE_H+`uniform sampler2D uVelocity;uniform vec2 uStep;uniform float uKeep;uniform float uWalls;
+vec2 at(vec2 uv){vec2 outside=max(-uv,uv-1.0)/uTexel;float open=clamp(1.0-max(outside.x,outside.y)/1.5,0.0,1.0);return texture(uVelocity,uv).xy*mix(open,1.0,uWalls);}
+void main(){vec2 start=vUv-at(vUv)*uStep;vec2 back=start+at(start)*uStep;vec2 corrected=vUv-(back-vUv)*0.5;vec2 origin=corrected-at(corrected)*uStep;
+ vec2 a=at(origin+vec2(-0.5,-0.5)*uTexel);vec2 b=at(origin+vec2(0.5,-0.5)*uTexel);vec2 c=at(origin+vec2(-0.5,0.5)*uTexel);vec2 d=at(origin+vec2(0.5,0.5)*uTexel);
+ vec2 velocity=clamp(at(origin),min(min(a,b),min(c,d)),max(max(a,b),max(c,d)));fragColor=vec4(velocity*uKeep,0.0,1.0);}`,
+ display:LQE_H+`uniform sampler2D uVelocity;uniform sampler2D uPalette;uniform vec2 uSimSize;uniform float uSpeedScale;uniform vec4 uBackground;
+vec2 velocityAt(vec2 uv){vec2 st=uv*uSimSize-0.5;vec2 i=floor(st);vec2 f=st-i;vec2 f2=f*f;vec2 f3=f2*f;
+ vec2 w0=(-f3+3.0*f2-3.0*f+1.0)/6.0;vec2 w1=(3.0*f3-6.0*f2+4.0)/6.0;vec2 w2=(-3.0*f3+3.0*f2+3.0*f+1.0)/6.0;vec2 w3=f3/6.0;vec2 g0=w0+w1;vec2 g1=w2+w3;
+ vec2 h0=(i-0.5+w1/g0)/uSimSize;vec2 h1=(i+1.5+w3/g1)/uSimSize;vec2 a=texture(uVelocity,vec2(h0.x,h0.y)).xy;vec2 b=texture(uVelocity,vec2(h1.x,h0.y)).xy;
+ vec2 c=texture(uVelocity,vec2(h0.x,h1.y)).xy;vec2 d=texture(uVelocity,vec2(h1.x,h1.y)).xy;return g0.y*(g0.x*a+g1.x*b)+g1.y*(g0.x*c+g1.x*d);}
+void main(){float speed=length(velocityAt(vUv))*uSpeedScale;float level=speed<0.75?speed:0.75+0.25*tanh((speed-0.75)*4.0);
+ vec3 ink=texture(uPalette,vec2(level,0.5)).rgb;float alpha=level;float hot=1.0-exp(-max(speed-0.75,0.0)*1.2);ink=mix(ink,min(ink*1.8+0.06,vec3(1.0)),hot);
+ vec3 color=ink*alpha+uBackground.rgb*uBackground.a*(1.0-alpha);float coverage=alpha+uBackground.a*(1.0-alpha);
+ float grain=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));color+=(grain-0.5)/255.0*step(0.002,coverage);
+ fragColor=vec4(clamp(color,vec3(0.0),vec3(coverage)),coverage);}`};
+const lqKeep=(p,dt)=>Math.pow(.5,dt/(.35+p*p*12));
+function lqPalette(cols){const lin=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4),v=cols.map(h=>hexRGB(h).map(x=>lin(x/255))),N=256,d=new Uint8Array(N*4);
+ for(let i=0;i<N;i++){const t=clamp(i/(N-1)*v.length-.5,0,v.length-1),f=Math.min(Math.floor(t),Math.max(v.length-2,0)),o=Math.min(f+1,v.length-1),k=t-f,e=k*k*(3-2*k);
+  for(let c=0;c<3;c++)d[i*4+c]=Math.round(clamp(v[f][c]+(v[o][c]-v[f][c])*e,0,1)*255);d[i*4+3]=255}return d}
+function lqInit(){if(LQE.gl||LQE.bad)return!!LQE.gl;try{const c=mk('canvas'),gl=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false});
+  if(!gl||(!gl.getExtension('EXT_color_buffer_float')&&!gl.getExtension('EXT_color_buffer_half_float')))throw 0;
+  const cs=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){dlog('warn','liquid ether: '+gl.getShaderInfoLog(s));throw 0}return s},P={};
+  for(const k in LQE_FS){const v=cs(gl.VERTEX_SHADER,LQE_V),f=cs(gl.FRAGMENT_SHADER,LQE_FS[k]),p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);
+   gl.deleteShader(v);gl.deleteShader(f);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw 0;const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+   for(let i=0;i<n;i++){const q=gl.getActiveUniform(p,i);if(q)u[q.name]=gl.getUniformLocation(p,q.name)}P[k]={program:p,uniforms:u}}
+  const pt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,pt);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
+  LQE.pk='';
+  c.id='lblq';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden';LB.el.insertBefore(c,LB.cv);
+  Object.assign(LQE,{cv:c,gl,P,pal:pt,vao:gl.createVertexArray()});
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();LQE.gl=null;LQE.bad=true;c.remove();LQE.cv=null});return true}catch(e){LQE.bad=true;return false}}
+function lqTarget(w,h,ch){const gl=LQE.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ch===2?gl.RG16F:gl.R16F,w,h,0,ch===2?gl.RG:gl.RED,gl.HALF_FLOAT,null);
+ [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);return{texture:t,framebuffer:fb}}
+// the simulation grid for the bar: square cells of about 1.5 px (finer than the component's resolution rule gives a bar this thin), at most 140,000 cells
+function lqResize(W,H){const s=LQE.s,gl=LQE.gl,T=LQE.T;LQE.size.w=W;LQE.size.h=H;const sc=Math.min(1/s.cell,Math.sqrt(140000/(W*H))),
+  gw=clamp(Math.round(W*sc),16,1024),gh=clamp(Math.round(H*sc),16,1024);if(gw===LQE.grid.w&&gh===LQE.grid.h)return;
+ for(const k in T){gl.deleteTexture(T[k].texture);gl.deleteFramebuffer(T[k].framebuffer);delete T[k]}LQE.grid.w=gw;LQE.grid.h=gh;
+ T.velocity=lqTarget(gw,gh,2);T.velocityNext=lqTarget(gw,gh,2);T.divergence=lqTarget(gw,gh,1);T.pressure=lqTarget(gw,gh,1);T.pressureNext=lqTarget(gw,gh,1);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+function lqRun(e,out,bind){const gl=LQE.gl;gl.useProgram(e.program);gl.uniform2f(e.uniforms.uTexel,1/LQE.grid.w,1/LQE.grid.h);bind(e.uniforms);gl.bindFramebuffer(gl.FRAMEBUFFER,out?out.framebuffer:null);gl.drawArrays(gl.TRIANGLES,0,3)}
+function lqTex(unit,t,loc){const gl=LQE.gl;gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(loc,unit)}
+function lqSwap(a,b){const T=LQE.T,h=T[a];T[a]=T[b];T[b]=h}
+function lqSim(dt){const s=LQE.s,gl=LQE.gl,P=LQE.P,T=LQE.T,w=s.walls;gl.viewport(0,0,LQE.grid.w,LQE.grid.h);
+ LQE.splats.forEach(sp=>{lqRun(P.splat,T.velocityNext,u=>{lqTex(0,T.velocity.texture,u.uVelocity);gl.uniform2f(u.uSize,LQE.size.w,LQE.size.h);gl.uniform4f(u.uSegment,sp.ax,sp.ay,sp.bx,sp.by);
+  gl.uniform2f(u.uForce,sp.vx,sp.vy);gl.uniform1f(u.uRadius,sp.radius)});lqSwap('velocity','velocityNext')});LQE.splats.length=0;
+ const passes=Math.ceil(s.viscosity*4);for(let p=0;p<passes;p++){lqRun(P.smooth,T.velocityNext,u=>{lqTex(0,T.velocity.texture,u.uVelocity);gl.uniform1f(u.uAmount,Math.min(1,s.viscosity*4-p)*.9)});lqSwap('velocity','velocityNext')}
+ lqRun(P.divergence,T.divergence,u=>{lqTex(0,T.velocity.texture,u.uVelocity);gl.uniform1f(u.uWalls,w)});
+ for(let i=0;i<32;i++){lqRun(P.pressure,T.pressureNext,u=>{lqTex(0,T.pressure.texture,u.uPressure);lqTex(1,T.divergence.texture,u.uDivergence);gl.uniform1f(u.uWalls,w)});lqSwap('pressure','pressureNext')}
+ lqRun(P.project,T.velocityNext,u=>{lqTex(0,T.pressure.texture,u.uPressure);lqTex(1,T.velocity.texture,u.uVelocity);gl.uniform1f(u.uWalls,w)});lqSwap('velocity','velocityNext');
+ lqRun(P.advect,T.velocityNext,u=>{lqTex(0,T.velocity.texture,u.uVelocity);gl.uniform2f(u.uStep,dt/LQE.size.w,dt/LQE.size.h);gl.uniform1f(u.uKeep,lqKeep(s.persistence,dt));gl.uniform1f(u.uWalls,w)});lqSwap('velocity','velocityNext')}
+const lqStroke=(f,t,dt,sc,r)=>LQE.splats.push({ax:f[0],ay:f[1],bx:t[0],by:t[1],vx:clamp((t[0]-f[0])/dt*sc,-6000,6000),vy:clamp((t[1]-f[1])/dt*sc,-6000,6000),radius:r});
+// the pointer over the bar (y from the bottom, as the component counts it): moves stir the fluid, a click bursts
+{const el=LB.el,at=e=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:r.bottom-e.clientY}},P=LQE.ptr;
+ el.addEventListener('pointermove',e=>{if(S.ui.lbe!==3)return;const q=at(e),now=performance.now();LQE.lastInput=now;P.in=true;
+  if(!P.ready){P.fx=P.x=q.x;P.fy=P.y=q.y;P.last=now;P.ready=1}const tx=q.x-P.x,ty=q.y-P.y;if(Math.hypot(tx,ty)>.5){P.dx=P.dx*.7+tx*.3;P.dy=P.dy*.7+ty*.3}P.x=q.x;P.y=q.y;P.moved=1},{passive:true});
+ el.addEventListener('pointerleave',()=>{P.in=false;P.ready=0});
+ el.addEventListener('pointerdown',e=>{if(S.ui.lbe!==3||!LQE.gl||lbStill()||e.button!==0)return;const s=LQE.s,q=at(e);LQE.lastInput=performance.now();if(!s.clickBurst)return;
+  const an=Math.hypot(P.dx,P.dy)>1?Math.atan2(P.dy,P.dx):Math.random()*Math.PI*2,dx=Math.cos(an),dy=Math.sin(an),re=s.radius*.5,pu=1400*(s.force/20)*s.push;
+  LQE.puffs.push({ax:q.x-dx*re,ay:q.y-dy*re,bx:q.x+dx*re,by:q.y+dy*re,vx:dx*pu,vy:dy*pu,radius:s.radius*.9});if(LQE.puffs.length>4)LQE.puffs.shift()})}
+function lbLiquid(x,a,b,al,t,u,lv,dt){if(!lqInit())return false;const s=LQE.s,W=LB.W,H=LB.H,d=LB.dpr,c=LQE.cv,gl=LQE.gl,cw=Math.round(W*d),ch=Math.round(H*d);
+ if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}lqResize(W,H);
+ const now=performance.now(),still=lbStill(),dd=still?0:Math.min(dt||0,1/30),pace=Math.min(1,dd*60),P=LQE.ptr,A=LQE.auto;
+ // the rocket is the cursor while it flies: its path is a stroke, as a pointer's would be
+ if(LB.run&&now>=LB.run.t0&&LB.ri>0&&dd>0){const p=[LB.rx,H/2];if(LQE.rk)lqStroke(LQE.rk,p,dd,(s.force/20)*.15*s.push*pace,s.radius);LQE.rk=p;LQE.lastInput=now}else LQE.rk=null;
+ const idle=now-LQE.lastInput>s.autoResumeDelay&&!P.in;
+ if(idle&&dd>0){A.ramp=Math.min(1,A.ramp+dd/.8);A.phase+=dd*s.autoSpeed*1.6;const ph=A.phase,wx=.62*Math.sin(ph*.83+1.3)+.38*Math.sin(ph*1.71+.4),wy=.6*Math.sin(ph*1.07+2.1)+.4*Math.cos(ph*.61+.7),
+   sp=[(.5+.41*wx)*W,(.5+.41*wy)*H];if(A.ready){const g=.3+.7*Math.pow(.5+.5*Math.sin(ph*2.6),2);lqStroke([A.x,A.y],sp,dd,(s.force/20)*.45*s.autoIntensity*A.ramp*A.ramp*g*pace,s.radius)}
+  A.x=sp[0];A.y=sp[1];A.ready=1}else A.ramp=0;
+ if(P.moved&&dd>0){P.moved=0;const span=Math.max(now-P.last,8)/1000;lqStroke([P.fx,P.fy],[P.x,P.y],span,(s.force/20)*.15*s.push*pace,s.radius);P.fx=P.x;P.fy=P.y;P.last=now}
+ const pf=LQE.puffs.shift();if(pf)LQE.splats.push(pf);
+ gl.bindVertexArray(LQE.vao);gl.disable(gl.BLEND);if(dd>0)lqSim(dd);else LQE.splats.length=0;
+ gl.viewport(0,0,cw,ch);gl.enable(gl.SCISSOR_TEST);const sa=Math.max(0,Math.floor(a*d)-1),sb=Math.min(cw,Math.ceil(b*d)+1);gl.scissor(sa,0,Math.max(1,sb-sa),ch);
+ const tk=lbThemeKey();if(tk!==LQE.pk){LQE.pk=tk;gl.bindTexture(gl.TEXTURE_2D,LQE.pal);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,lqPalette(S.ui.lbtc?lbThemeCols():s.colors))}// own colours, or the theme's
+ lqRun(LQE.P.display,null,U=>{lqTex(0,LQE.T.velocity.texture,U.uVelocity);lqTex(1,LQE.pal,U.uPalette);gl.uniform2f(U.uSimSize,LQE.grid.w,LQE.grid.h);
+  gl.uniform1f(U.uSpeedScale,1.25*s.intensity*(1+.6*lv)/(.84*Math.max(W,H)));gl.uniform4f(U.uBackground,...s.bg)});gl.disable(gl.SCISSOR_TEST);gl.bindVertexArray(null);
+ // its own canvas under the bar's, clipped to a..b and softened at the two ends like the terminal
+ const e=Math.min(.25*(b-a),24),kk=a.toFixed(1)+'|'+b.toFixed(1)+'|'+Math.min(1,al).toFixed(3);LQE.vis=1;
+ if(kk!==LQE.sk){LQE.sk=kk;const q=c.style;q.opacity=Math.min(1,al).toFixed(3);q.clipPath='inset(0 '+Math.max(0,W-b).toFixed(1)+'px 0 '+a.toFixed(1)+'px)';
+  q.webkitMaskImage=q.maskImage='linear-gradient(90deg,transparent '+a.toFixed(1)+'px,#000 '+(a+e).toFixed(1)+'px,#000 '+(b-e).toFixed(1)+'px,transparent '+b.toFixed(1)+'px)'}
+ return true}
 // ================= Release the krack: one-press exploration on the selected layer =================
 // Clears the layer's Krack'd FX, then turns on up to four random filters, each with one random setting that reacts to band 1 or band 4; picks a random form
 // (not Custom), grid style (dots, lines or both) and blend mode (never Multiply or Subtract), and a few random Motion, Volume, Look, Noise and Grid settings; sets the camera's auto orbit to a small
@@ -4291,7 +4620,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.0.10';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.0.11';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */
@@ -5265,7 +5594,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 20:13 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 22:51 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
