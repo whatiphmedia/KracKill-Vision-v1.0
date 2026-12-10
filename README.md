@@ -670,7 +670,7 @@ An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung wor
 | Scripture text | **Written**: lines in the King James manner composed around the word. **King James**: real passages that contain the sung word (or a close form, like *-eth* or *-s*), headed with the book and chapter; words the KJV doesn't have use written lines. *Israel* and its forms read *holy land* in both text sources. The text (1.3 MB) is fetched once per session when you pick it, checked against its checksum (see [`scripture/ABOUT.md`](scripture/ABOUT.md)). |
 | Text size, Cut speed | As on the Encyclopedia look (Text size now goes to 3.75 on both looks). Text size sizes the lettering; the page and borders keep their size. |
 | Word size, Word ground | The gold word is set larger than the text (1.7× by default, 1 to 3×) with room made on its line; **Color** sets it on a painted ground with a gold frame, so it holds up under heavy effects. |
-| Border style | **Foliage** (painted roundels), **Crusade** (heraldic arms: a shield with a cross over crossed swords) or **Mixed**. |
+| Variant | **Scripture**: foliage, painted roundels and scenes. **Knight**: a double-rule frame left open at one corner, embossed broad leaves and ferns, a great sword down the middle (text in two columns) or a sword over a kite shield beside the text, mostly heraldic arms, knights and tents; **Rips & burns** tears the edges and scorches the page. **Fantasy**: an open frame, thorn vines and flowers, dragons, peacocks, hares and birds, a few arms. Each variant now and then mixes in the others' pieces, weighted to its own. |
 | Initial size, range | The initial's height in lines (6 ± 1 by default, so 5 to 7). |
 | Color amount | From mostly ink and gold to fully painted. |
 | Border density, Subjects | How packed the vines are; the chance of each roundel and scene. |
@@ -964,7 +964,7 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 
 ### 1.0.10
 
-- **Lyrics layer:** the viewport's Wiki source and Variable Matrix category are now **Lyrics**; **Page look** adds **Scripture** (written lines or real King James passages, a larger gold word on a painted ground, Foliage or Crusade borders), an illuminated manuscript page with the sung word in gold leaf, diamond-patterned initials and bars, vines, painted scenes, gold shimmer, aged paper and ink bleed, all changing together on each cut.
+- **Lyrics layer:** the viewport's Wiki source and Variable Matrix category are now **Lyrics**; **Page look** adds **Scripture** (written lines or real King James passages, a larger gold word on a painted ground, Scripture, Knight and Fantasy variants), an illuminated manuscript page with the sung word in gold leaf, diamond-patterned initials and bars, vines, painted scenes, gold shimmer, aged paper and ink bleed, all changing together on each cut.
 
 ### 1.0.9
 
