@@ -2700,7 +2700,7 @@ function sword(x0,y0,x1,y1,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0
  c.beginPath();c.arc(L*.05,0,bw*.75,0,7);c.fillStyle=gold(L*.02,-bw,L*.08,bw);c.fill();edge(1);c.restore()}
 function shieldPath(x,y,w,h){c.beginPath();c.moveTo(x-w/2,y-h/2);c.lineTo(x+w/2,y-h/2);c.lineTo(x+w/2,y-h*.05);c.quadraticCurveTo(x+w/2,y+h*.32,x,y+h/2);c.quadraticCurveTo(x-w/2,y+h*.32,x-w/2,y-h*.05);c.closePath()}
 function arms(x,y,s){s*=.9;const h=s*S,w=h*.8,L=h*2.05;
- sword(x-L*.36,y+L*.4,x+L*.36,y-L*.42,h*.11/S);sword(x+L*.36,y+L*.4,x-L*.36,y-L*.42,h*.11/S);
+ sword(x-L*.36,y+L*.4,x+L*.36,y-L*.42,h*.16/S);sword(x+L*.36,y+L*.4,x-L*.36,y-L*.42,h*.16/S);
  const k=Math.floor(R()*3),field=[B.white,P.red,P.blue][k],cross=[P.red,B.white,gold(x-w/2,y-h/2,x+w/2,y+h/2)][k];
  shieldPath(x,y,w,h);c.fillStyle=field;c.fill();c.save();shieldPath(x,y,w,h);c.clip();c.fillStyle=cross;const t=w*.2;c.fillRect(x-t/2,y-h/2,t,h);c.fillRect(x-w/2,y-h*.2-t/2,w,t);
  c.fillStyle='rgba(255,255,255,.16)';c.fillRect(x-w/2,y-h/2,w*.45,h);c.restore();
@@ -2737,16 +2737,16 @@ function fern(x,y,a,len,dir,col){let px=x,py=y,an=a;const st=5*S,n=Math.max(6,Ma
 function thorn(x,y,a,s,fill){c.save();c.translate(x,y);c.rotate(a);c.scale(s*S,s*S);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(6,-2,9,-8);c.quadraticCurveTo(11,-3,15,-3.5);
  c.lineTo(23,0);c.lineTo(15,3.5);c.quadraticCurveTo(11,3,9,8);c.quadraticCurveTo(6,2,0,0);c.closePath();c.fillStyle=fill;c.fill();c.lineWidth=1.2/s;c.strokeStyle=ink;c.stroke();c.restore()}
 // a great sword standing upright: crown, pommel, wrapped grip, flared guard, blade with fuller
-function bigSword(x,y0,y1,w,cr){const bw=w*S,len=y1-y0,gy=y0+len*.34,steel=c.createLinearGradient(x-bw,0,x+bw,0);steel.addColorStop(0,'#8e959c');steel.addColorStop(.45,'#f2f3f4');steel.addColorStop(.55,'#cdd1d5');steel.addColorStop(1,'#7c838a');
+function bigSword(x,y0,y1,w,cr){w*=1.6;const bw=w*S,len=y1-y0,gy=y0+len*.34,steel=c.createLinearGradient(x-bw,0,x+bw,0);steel.addColorStop(0,'#8e959c');steel.addColorStop(.45,'#f2f3f4');steel.addColorStop(.55,'#cdd1d5');steel.addColorStop(1,'#7c838a');
  c.beginPath();c.moveTo(x-bw/2,gy);c.lineTo(x+bw/2,gy);c.lineTo(x+bw*.42,y1-bw*1.6);c.lineTo(x,y1);c.lineTo(x-bw*.42,y1-bw*1.6);c.closePath();c.fillStyle=steel;c.fill();edge(1.4);
- c.beginPath();c.moveTo(x,gy+bw*.4);c.lineTo(x,y1-bw*2.2);c.lineWidth=1.4*S;c.strokeStyle='rgba(70,76,84,.8)';c.stroke();
- const gw=bw*5.2,gh=bw*.62,G=gold(x-gw/2,gy-gh,x+gw/2,gy+gh);c.beginPath();c.moveTo(x-gw/2+gh,gy-gh/2);c.lineTo(x+gw/2-gh,gy-gh/2);c.quadraticCurveTo(x+gw/2,gy-gh*1.6,x+gw/2+gh*.4,gy-gh*.2);c.quadraticCurveTo(x+gw/2,gy+gh*1.6,x+gw/2-gh,gy+gh/2);
+ c.beginPath();for(const d of [-.12,.12]){c.moveTo(x+d*bw,gy+bw*.5);c.lineTo(x+d*bw*.8,y1-bw*2.4)}c.lineWidth=1.3*S;c.strokeStyle='rgba(70,76,84,.75)';c.stroke();
+ const gw=bw*3.9,gh=bw*.5,G=gold(x-gw/2,gy-gh,x+gw/2,gy+gh);c.beginPath();c.moveTo(x-gw/2+gh,gy-gh/2);c.lineTo(x+gw/2-gh,gy-gh/2);c.quadraticCurveTo(x+gw/2,gy-gh*1.6,x+gw/2+gh*.4,gy-gh*.2);c.quadraticCurveTo(x+gw/2,gy+gh*1.6,x+gw/2-gh,gy+gh/2);
  c.lineTo(x-gw/2+gh,gy+gh/2);c.quadraticCurveTo(x-gw/2,gy+gh*1.6,x-gw/2-gh*.4,gy-gh*.2);c.quadraticCurveTo(x-gw/2,gy-gh*1.6,x-gw/2+gh,gy-gh/2);c.closePath();c.fillStyle=G;c.fill();edge(1.2);
  c.beginPath();c.moveTo(x,gy);c.lineTo(x+bw*.7,gy+bw*.9);c.lineTo(x,gy+bw*1.9);c.lineTo(x-bw*.7,gy+bw*.9);c.closePath();c.fillStyle=G;c.fill();edge(1);
  const py=y0+len*.1,gr0=gy-gh/2;c.fillStyle=B.brown;c.fillRect(x-bw*.32,py,bw*.64,gr0-py);c.strokeStyle=ink;c.lineWidth=1*S;c.strokeRect(x-bw*.32,py,bw*.64,gr0-py);
  c.beginPath();for(let q=py+bw*.3;q<gr0;q+=bw*.42){c.moveTo(x-bw*.32,q);c.lineTo(x+bw*.32,q+bw*.25)}c.lineWidth=1*S;c.strokeStyle='rgba(0,0,0,.45)';c.stroke();
  c.beginPath();c.arc(x,py-bw*.45,bw*.82,0,7);c.fillStyle=gold(x-bw,py-bw*1.3,x+bw,py+bw*.4);c.fill();edge(1.3);c.beginPath();c.arc(x,py-bw*.45,bw*.36,0,7);c.fillStyle=CL(P.red);c.fill();edge(.8);
- if(cr)crown(x,py-bw*1.15,bw*2.6)}
+ if(cr)crown(x,py-bw*.9,bw*1.9)}
 // kite shield with a charge and a gold rim
 function kite(x,y,w,h){const p=()=>{c.beginPath();c.moveTo(x-w/2,y-h*.42);c.quadraticCurveTo(x,y-h*.56,x+w/2,y-h*.42);c.quadraticCurveTo(x+w*.52,y+h*.05,x,y+h/2);c.quadraticCurveTo(x-w*.52,y+h*.05,x-w/2,y-h*.42);c.closePath()};
  const k=Math.floor(R()*3),field=[P.red,P.blue,B.white][k],ch=[B.white,gold(x-w/2,y-h/2,x+w/2,y+h/2),P.red][k];p();c.fillStyle=field;c.fill();c.save();p();c.clip();c.fillStyle=ch;
@@ -2804,7 +2804,7 @@ function fleur(x,y,s,G){c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x+s*.28
  for(const d of [-1,1]){c.moveTo(x+d*s*.1,y-s*.18);c.quadraticCurveTo(x+d*s*.55,y-s*.62,x+d*s*.42,y-s*.25);c.quadraticCurveTo(x+d*s*.36,y-s*.06,x+d*s*.08,y-s*.05)}c.fillStyle=G;c.fill();edge(1);c.fillRect(x-s*.2,y-s*.2,s*.4,s*.08);c.strokeRect(x-s*.2,y-s*.2,s*.4,s*.08)}
 function pattee(x,y,s,G){c.beginPath();for(let k=0;k<4;k++){const a=k*Math.PI/2-Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),px=-sa,py=ca;c.moveTo(x+ca*s*.12+px*s*.08,y-s*.5+sa*s*.12+py*s*.08);c.lineTo(x+ca*s*.5+px*s*.22,y-s*.5+sa*s*.5+py*s*.22);c.lineTo(x+ca*s*.5-px*s*.22,y-s*.5+sa*s*.5-py*s*.22);c.lineTo(x+ca*s*.12-px*s*.08,y-s*.5+sa*s*.12-py*s*.08)}
  c.fillStyle=G;c.fill();edge(.9);c.beginPath();c.arc(x,y-s*.5,s*.13,0,7);c.fillStyle=G;c.fill();edge(.8)}
-function crown(x,y,w){const bh=w*.2,cv=w*.07,top=y-bh,ah=w*.72,G=gold(x-w/2,y-ah,x+w/2,y),pearl=(px,py,r)=>{c.beginPath();c.arc(px,py,r,0,7);c.fillStyle='#f7f3ea';c.fill();c.lineWidth=.6*S;c.strokeStyle='rgba(60,40,20,.7)';c.stroke()};
+function crownRoyal(x,y,w){const bh=w*.2,cv=w*.07,top=y-bh,ah=w*.72,G=gold(x-w/2,y-ah,x+w/2,y),pearl=(px,py,r)=>{c.beginPath();c.arc(px,py,r,0,7);c.fillStyle='#f7f3ea';c.fill();c.lineWidth=.6*S;c.strokeStyle='rgba(60,40,20,.7)';c.stroke()};
  // velvet cap and arches
  c.beginPath();c.moveTo(x-w*.42,top+cv*.6);c.bezierCurveTo(x-w*.44,top-ah*.85,x+w*.44,top-ah*.85,x+w*.42,top+cv*.6);c.closePath();const V=c.createLinearGradient(x-w/2,0,x+w/2,0);V.addColorStop(0,'#5a0d10');V.addColorStop(.5,'#a3161c');V.addColorStop(1,'#4a0a0c');c.fillStyle=V;c.fill();edge(1);
  for(const sx of [-1,1]){c.beginPath();c.moveTo(x+sx*w*.4,top+cv*.4);c.bezierCurveTo(x+sx*w*.44,top-ah*.62,x+sx*w*.14,top-ah*.86,x,top-ah*.8);c.lineWidth=4.4*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=3*S;c.strokeStyle=G;c.stroke();
@@ -2836,6 +2836,22 @@ function crest(cx,yt,yb,hw,den,seed){crestFoliage(cx,yt,yb,hw,den,seed);
  const nr=24*S,pk=30*S;panelPath(cx,yt,yb,hw,nr,pk);c.fillStyle='rgba(255,250,235,.35)';c.fill();c.lineWidth=7*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=5*S;c.strokeStyle=gold(cx-hw,yt,cx+hw,yb);c.stroke();
  panelPath(cx,yt+12*S,yb-12*S,hw-12*S,nr*.7,pk*.7);c.lineWidth=2*S;c.strokeStyle=B.edge;c.stroke();
  bigSword(cx,yt+26*S,yb+(c.canvas.height-yb)*.55,28,0);crown(cx,yt-pk+6*S,150*S)}
+
+// a fantasy king's crown: a deep band set with large faceted gems, tall gem-tipped spires, gold filigree scrolls between them
+function gem(x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fillStyle=col;c.fill();c.lineWidth=2*S;c.strokeStyle=B.edge;c.stroke();
+ c.beginPath();c.moveTo(x-rx*.55,y);c.lineTo(x,y-ry*.6);c.lineTo(x+rx*.55,y);c.lineTo(x,y+ry*.6);c.closePath();c.fillStyle='rgba(255,255,255,.18)';c.fill();
+ c.beginPath();c.ellipse(x-rx*.35,y-ry*.38,rx*.22,ry*.16,-.5,0,7);c.fillStyle='rgba(255,255,255,.85)';c.fill();c.beginPath();c.arc(x,y,Math.max(rx,ry)*1.18,0,7);c.lineWidth=1.6*S;c.strokeStyle=gold(x-rx,y-ry,x+rx,y+ry);c.stroke()}
+function crownFant(x,y,w){const bh=w*.3,top=y-bh,G=gold(x-w/2,y-w,x+w/2,y),n=7,cv=w*.05;
+ for(let i=-(n-1)/2;i<=(n-1)/2;i++){const px=x+i*w*.15,ht=w*(i===0?.95:Math.abs(i)===1?.62:Math.abs(i)===2?.78:.5),pw=w*.075,by=top+cv*(1-Math.pow(i/3.6,2));
+  c.beginPath();c.moveTo(px-pw,by);c.quadraticCurveTo(px-pw*.35,by-ht*.5,px,by-ht);c.quadraticCurveTo(px+pw*.35,by-ht*.5,px+pw,by);c.closePath();c.fillStyle=G;c.fill();edge(1.2);
+  c.beginPath();c.moveTo(px,by-ht*.2);c.lineTo(px,by-ht*.82);c.lineWidth=1*S;c.strokeStyle='rgba(120,80,20,.6)';c.stroke();
+  gem(px,by-ht-w*.03,w*.028,w*.04,[CL(P.red),CL(P.blue),'#1f7a3a'][(i+9)%3]);if(Math.abs(i)<3)gem(px,by-ht*.42,w*.02,w*.026,[CL(P.blue),CL(P.red),'#6a2a8a'][(i+9)%3])}
+ for(let i=-3;i<3;i++){const px=x+(i+.5)*w*.15,by=top+cv;c.beginPath();for(const d of [-1,1]){c.moveTo(px,by-w*.02);c.bezierCurveTo(px+d*w*.05,by-w*.03,px+d*w*.05,by-w*.13,px+d*w*.015,by-w*.12)}c.lineWidth=2.4*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=1.4*S;c.strokeStyle=B.G[1];c.stroke();bez(px,by-w*.14,2)}
+ c.beginPath();c.moveTo(x-w/2,top);c.quadraticCurveTo(x,top+cv*2,x+w/2,top);c.lineTo(x+w/2,y);c.quadraticCurveTo(x,y+cv*2,x-w/2,y);c.closePath();
+ const BG=c.createLinearGradient(x-w/2,0,x+w/2,0);BG.addColorStop(0,'#7a4d0c');BG.addColorStop(.2,'#e2b43c');BG.addColorStop(.45,'#fff1a8');BG.addColorStop(.62,'#f2cf62');BG.addColorStop(.86,'#b8841f');BG.addColorStop(1,'#6a420a');c.fillStyle=BG;c.fill();edge(1.6);
+ c.beginPath();c.moveTo(x-w/2,top+bh*.18);c.quadraticCurveTo(x,top+bh*.18+cv*2,x+w/2,top+bh*.18);c.moveTo(x-w/2,y-bh*.18);c.quadraticCurveTo(x,y-bh*.18+cv*2,x+w/2,y-bh*.18);c.lineWidth=1.2*S;c.strokeStyle='rgba(110,70,15,.8)';c.stroke();
+ for(let i=-3;i<=3;i++){const gx=x+i*w*.14,gy=y-bh*.5+cv*(1-Math.pow(i/3.6,2))*1.1,big=i%2===0;gem(gx,gy,w*(big?.052:.032),bh*(big?.3:.22),[CL(P.red),'#1f7a3a',CL(P.blue),'#6a2a8a'][(i+12)%4])}}
+function crown(x,y,w,fant){if(fant===undefined)fant=R()<.5;return fant?crownFant(x,y,w*.95):crownRoyal(x,y,w)}
 // one corner cluster of acanthus scrolls (Knight); qx,qy give which way into the page
 function KC(){const r=R();return r<.48?gold(0,-20*S,0,20*S):r<.8?'#1f2f63':'#4a2a6e'}
 function kCorner(x,y,qx,qy,den){const base=Math.atan2(qy,qx),col=KC(),col2=KC(),sg=qx*qy>0?1:-1;
@@ -2875,7 +2891,7 @@ function ornFantasy(W,H,o,g,den,sub){const {mL,mR,top,bot,barW,barX,x1}=g,vine=C
  if(den>.1){acanthus(x1*.5,top*.62,-.2,130,-1,CL(P.rose),16);acanthus(x1*.42,yb,.3,110,1,CL(P.blue),15)}
  // creatures at the open corners
  dragon(barX*.62,H-(H-bot)*.28,190,1);if(R()<.85)peacock(x1+mR*.42,H-(H-bot)*.1,210);if(R()<.8)bird(x1+mR*.45,top*.95,80);if(R()<.6)hare(barX+mL*.95,H-(H-bot)*.08,80);
- const slot=(x,y,r)=>{const q=R();if(q<.65)fRound(x,y,r,THF);else if(q<.82)arms(x,y,r*1.5);else roundel(x,y,r)};
+ const slot=(x,y,r)=>{const q=R();if(q<.65)fRound(x,y,r,THF);else if(q<.82){arms(x,y,r*1.5);if(R()<.5)crown(x,y-r*1.5*.9*S*.5-4*S,r*.95*S,R()<.8)}else roundel(x,y,r)};
  if(R()<sub)slot(barX-mL*.42,top+(bot-top)*.24,mL*.18/S);if(R()<sub)slot(barX-mL*.42,top+(bot-top)*.66,mL*.16/S);
  if(R()<sub)scene(x1*.47,bot+(H-bot)*.18,x1*.36,(H-bot)*.66,THF)}
 
@@ -5236,7 +5252,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 18:49 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 18:50 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
