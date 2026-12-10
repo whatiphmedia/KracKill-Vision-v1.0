@@ -3026,10 +3026,16 @@ function scPage(L,W,H,word,seed,zoom,slot,ex){const o=WKL[L.id],x=o.x,sc=S.wiki.
    if(xx+r.w>col.x1&&cur.length){close();if(done)break;if(!r.big&&r.w>avail()){r.fz=fs*avail()/MW(t,fs)*.98;r.w=MW(t,r.fz);if(hit){r.lw=MW(lead,r.fz);r.bw=MW(bare,r.fz)}}}
    r.x=xx;r.bx=xx+(r.lw||0)+(r.big?pad:0);cur.push(r);xx+=r.w+sp}
   if(cur.length&&!done)close();return runs};
- const lim=yEnd-(WK-1)*fs*1.05-pad*1.5,tx=PW*(.5+(R()-.5)*.36),ty=PH*(.5+(R()-.5)*.3),near=rs=>{let b=null,bd=1e18;for(const r of rs)if(r.hit&&r.y<lim){const d=(r.bx+r.bw/2-tx)**2+(r.y-fs*.3-ty)**2;if(d<bd){bd=d;b=r}}return b};
+ const lim=yEnd-(WK-1)*fs*1.05-pad*1.5,tx=PW*(.5+(R()-.5)*.36),ty=PH*(.5+(R()-.5)*.3),near=(rs,lm)=>{let b=null,bd=1e18;for(const r of rs)if(r.hit&&r.y<lm){const d=(r.bx+r.bw/2-tx)**2+(r.y-fs*.3-ty)**2;if(d<bd){bd=d;b=r}}return b};
  // the word must be in the page: if the text has none of it, a line with the word goes in near the middle and the page is laid out again
- let runs=lay(T.text,-1);if(wd0&&!runs.some(r=>r.hit&&r.y<lim)){const ws=T.text.split(' '),fit=runs.filter(r=>r.y<lim&&r.i!=null),m=fit.length?fit[Math.floor(fit.length*.5)].i+1:Math.floor(ws.length*.3);ws.splice(m,0,'Blessed','be','the',String(word).replace(/[^\p{L}\p{N}'’-]/gu,'')+'.');T.text=ws.join(' ');runs=lay(T.text,-1)}
- let best=near(runs);if(best){const r2=lay(T.text,best.i),b2=r2.find(r=>r.i===best.i);if(b2){runs=r2;best=b2}}
+ // the word must be on the page: if none of the laid-out lines has it, a line with the word goes in among them and the page is laid out again;
+ // any occurrence will do (set large where its line has room, at text size otherwise); last resort, the word takes the token nearest the centre
+ const W0=String(word).replace(/[^\p{L}\p{N}'’-]/gu,'')||'word';let runs=lay(T.text,-1);
+ if(wd0&&!runs.some(r=>r.hit)){const ws=T.text.split(' '),laid=runs.filter(r=>r.i!=null&&r.bare),m=laid.length?laid[Math.floor(laid.length*.5)].i+1:1;ws.splice(m,0,'Blessed','be','the',W0+'.');T.text=ws.join(' ');runs=lay(T.text,-1)}
+ let best=near(runs,lim)||near(runs,1e9);
+ if(!best&&runs.length){let bd=1e18;for(const r of runs)if(r.bare){const d=(r.x+r.w/2-PW/2)**2+(r.y-PH/2)**2;if(d<bd){bd=d;best=r}}
+  if(best){best.t=best.bare=W0;best.lead=best.rest='';best.hit=true;best.c=txt;x.font=best.fz+'px '+font;best.bw=x.measureText(W0).width;if(best.bw>best.w)best.fz*=best.w/best.bw,best.bw=best.w;best.lw=0;best.bx=best.x}}
+ if(best&&best.y<lim){const r2=lay(T.text,best.i),b2=r2.find(r=>r.i===best.i);if(b2){runs=r2;best=b2}}
  const bfs=best?(best.big?best.fb:best.fz):fs;
  const ox=Math.round(W/2-(best?best.bx+best.bw/2:PW/2)),oy=Math.round(H/2-(best?best.y-bfs*.3:PH/2));
  // draw: paper beyond the page, the border set, then the text layer, skipping what is off screen
@@ -5254,7 +5260,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 20:02 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 20:10 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
