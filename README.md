@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.0.9
+# KracKill$ Vision v1.0.10
 
-A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven encyclopedia pages, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
+A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.0.9, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.0.10, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -29,7 +29,8 @@ Audio, video and images are processed on your computer and are never uploaded.
    - [Krack'd Theme](#krackd-theme)
    - [Timeline & Waveform](#timeline--waveform)
    - [Lyrics](#lyrics)
-   - [Wiki layer](#wiki-layer)
+   - [Lyrics layer](#lyrics-layer)
+     - [Scripture look](#scripture-look)
    - [Head layer](#head-layer)
    - [Export Module](#export-module)
    - [Header](#header)
@@ -54,7 +55,7 @@ Audio, video and images are processed on your computer and are never uploaded.
 
 For a random starting point, press **Release the krack** in the visualizer (see [Release the krack](#release-the-krack)).
 
-For lyric-driven pages: split stems, open **Lyrics** and press **Transcribe** (or paste the words), then set a layer's source to **Wiki** (see [Lyrics](#lyrics) and [Wiki layer](#wiki-layer)).
+For lyric-driven pages: split stems, open **Lyrics** and press **Transcribe** (or paste the words), then set a layer's source to **Lyrics** (see [Lyrics](#lyrics) and [Lyrics layer](#lyrics-layer)).
 
 ### Examples
 
@@ -77,7 +78,7 @@ Viewport renders from **Release the krack**, captured while the startup mix play
 | 2 | Krack'd Vision | Kaleidoscope filter, applied before Krack'd FX. |
 | 3 | Krack'd FX | Post filters, in a stacking order you choose, with masks. |
 | 4 | Session | Session timer with a heads-up every 30 minutes. |
-| 5 | 3D Volumetric Waveform Visualizer | The picture: layers and the top FX layer, source (waveform, video, Wiki or Head), colour mode, camera, forms, viewport Lock, Release the krack. |
+| 5 | 3D Volumetric Waveform Visualizer | The picture: layers and the top FX layer, source (waveform, video, Lyrics or Head), colour mode, camera, forms, viewport Lock, Release the krack. |
 | 6 | Color Palette Select | Colours used when a layer is set to palette colour. |
 | 7 | Krack'd Theme | Interface colours and the reactive interface elements. |
 | 8 | Audio Input Calibration | How the input is measured and scaled before it drives the picture. |
@@ -120,7 +121,7 @@ These rules were set for the project and explain most of the choices below.
 - **Clips loop on their own.** A short clip can fill a whole track without touching the track's loop.
 - **Fewer controls.** Module headers fold and open on a click, so the arrow buttons went.
 
-- **Lyrics and the Wiki layer.** Words are part of a track's picture. The Wiki layer turns each sung word into a hard cut to an encyclopedia page with that word marked, so the visual follows the vocal, not only the spectrum. The page is its own full-frame layer, so it blends, filters and exports like any other.
+- **Lyrics and the Lyrics layer.** Words are part of a track's picture. The Lyrics layer turns each sung word into a hard cut to a page with that word marked (an encyclopedia page, or an illuminated manuscript with the word in gold leaf), so the visual follows the vocal, not only the spectrum. The page is its own full-frame layer, so it blends, filters and exports like any other.
 - **Transcription on this computer.** Typing and timing lyrics by hand is the slow part. Whisper writes the words with their times from the vocal stem, without sending audio anywhere. When you already have the right words, it can keep them and take only the timing, because a transcription will mishear some words.
 - **Wikipedia only when asked.** Real article text looks better than stand-in text, but it means going online. It is off by default; when on, only the word is sent, nothing else, and every export that shows it gets a credits file, since the text is CC BY-SA.
 - **Models for the session only.** A stem split or a transcription is usually run once per session, so the models are fetched when needed and kept in memory instead of being stored in the browser. Nothing stays on the computer after the tab closes.
@@ -237,7 +238,7 @@ The module has no header, so the window takes that height.
 | 1 | Layers panel | Three layers, listed top to bottom, under the fixed **FX** row (the top FX layer, see [Krack'd FX](#krackd-fx)). Drag ⠿ (or focus it and press ↑ / ↓) to reorder. Each layer has show/hide, blend mode and opacity. Click its title to fold it to one line; it eases shut and open in 0.24 s. |
 | 2 | Lock | On computers the viewport keeps its place while a side module grows on hover (it never changes size). On phones it stays pinned at the top while the modules scroll (on by default). Each device remembers its own choice. On narrow windows the open layer panel reaches under it, so it fades out while the panel is open. |
 | 3 | Axis gizmo | X amplitude (vertical), Y frequency (horizontal), Z time (depth). |
-| 4 | Waveform / Video / Wiki | What the selected layer shows. **Video** is greyed out until a clip is routed to that layer. **Wiki** shows lyric-driven encyclopedia pages (see [Wiki layer](#wiki-layer)). **Head** shows a 3D head singing the lyrics (see [Head layer](#head-layer)). |
+| 4 | Waveform / Video / Lyrics | What the selected layer shows. **Video** is greyed out until a clip is routed to that layer. **Lyrics** shows lyric-driven pages, encyclopedia or illuminated scripture (see [Lyrics layer](#lyrics-layer)). **Head** shows a 3D head singing the lyrics (see [Head layer](#head-layer)). |
 | 5 | Grid | Shows or hides the workspace grid. |
 | 6 | Grid style | Each press moves the selected layer to the next grid style: all dots (three dots), all lines (three stacked lines), then dots and lines (a small dot grid). The icon shows the current style. |
 | 7 | Views | Preset camera views: centre, front, back, top, bottom, both sides. |
@@ -344,7 +345,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
   - Backdrop shows the image behind the points.
   - Build spectrum drives the layer from the image instead of the audio.
 - **Video:** see [Video lanes](#video-lanes).
-- **Wiki:** see [Wiki layer](#wiki-layer).
+- **Wiki:** settings for the Lyrics layer (see [Lyrics layer](#lyrics-layer)).
 
 Any value can be typed: click the number.
 
@@ -589,7 +590,7 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 
 ![Lyrics](docs/pics/lyrics.png)
 
-The words of the vocal, each with a start and end time. They drive [Wiki layers](#wiki-layer). **Lyrics** in Timeline & Waveform opens the editor inside the viewport: docked on its right on computers, filling it on phones. It stays open while you work anywhere else and closes with **Lyrics** or its **Done** button (or Esc).
+The words of the vocal, each with a start and end time. They drive [Lyrics layers](#lyrics-layer). **Lyrics** in Timeline & Waveform opens the editor inside the viewport: docked on its right on computers, filling it on phones. It stays open while you work anywhere else and closes with **Lyrics** or its **Done** button (or Esc).
 
 | # | Control | Use |
 |---|---|---|
@@ -621,11 +622,11 @@ The words of the vocal, each with a start and end time. They drive [Wiki layers]
 - **Your own words:** with lyrics already in, Transcribe asks: **Keep my words, take the timing** lines your words up with what Whisper heard (exact and close spellings match), gives matched words the heard times and spreads the rest between them; **Replace with the transcription** swaps them for what was heard.
 - **Accuracy:** Whisper base is small and fast. Clear singing transcribes well; heavily processed or chopped vocals will have misheard or missed words. Check by playing and fix in the editor.
 
-### Wiki layer
+### Lyrics layer
 
-![Wiki layer](docs/pics/wikilayer.png)
+![Lyrics layer](docs/pics/wikilayer.png)
 
-A layer source that fills the frame with encyclopedia pages, cutting to a new page on every sung word, with the word marked by a highlighter. Set a layer's source to **Wiki** in the visualizer; the settings are in Variable Matrix › Wiki.
+A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Wiki, where **Page look** picks **Encyclopedia** (below) or **Scripture** (see [Scripture look](#scripture-look)).
 
 ![Wiki tab](docs/pics/wiki.png)
 
@@ -653,6 +654,26 @@ A layer source that fills the frame with encyclopedia pages, cutting to a new pa
 - **Kept:** up to 250 looked-up words in this browser. Re-launch clears them with the other settings.
 - **Unreachable:** after three failed lookups in a row they pause and stand-in text is used; pick Wikipedia again to retry.
 - **Credits:** Wikipedia text is licensed CC BY-SA 4.0. Every video export that showed it is saved with a `_wikipedia-credits.txt` file next to it, listing the licence and each article with its link; **Copy credits** gives the same list.
+
+#### Scripture look
+
+An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung word in gold leaf at the centre: a boxed initial on a diamond-patterned ground, bars, vines, acanthus, roundels and painted scenes of villagers, castles and churches, on aged paper.
+
+| Setting | Use |
+|---|---|
+| Background | Parchment, White, Black or Clear (black that drops out in Normal blend, so only ink, paint and gold show over the layers below). |
+| Colors | Traditional (lapis, rose, vermilion, green), the theme's or the palette's colours. |
+| Scripture text | **Written**: lines in the King James manner composed around the word. **King James** (real verses) comes with the KJV file. |
+| Text size, Cut speed | As on the Encyclopedia look. Text size sizes the lettering; the page and borders keep their size. |
+| Initial size, range | The initial's height in lines (6 ± 1 by default, so 5 to 7). |
+| Color amount | From mostly ink and gold to fully painted. |
+| Border density, Subjects | How packed the vines are; the chance of each roundel and scene. |
+| Gold shimmer, Paper age, Ink bleed | Burnished gold sheen; yellowing, stains, foxing, folds and burnt edges; ink feathering into the paper (never on the gold). |
+| Drift, Shake, Smoothing | As on the Encyclopedia look. |
+
+- **One tick:** every cut brings a new page: text, initial, border, colours and paper change together. With Smoothing off, shake, drift and shimmer step on the same cut; with it on, they all move smoothly together.
+- **Nothing over the text:** only vines and leaves may pass under other border pieces; nothing covers the main text.
+- **Light:** border sets are drawn in a background worker from a small rotating pool, so a cut only redraws the text and the initial (about 2 ms). Shimmer, aging and ink bleed are one shader pass; each switches off fully at 0. Exports draw every page in full, in step.
 
 ### Head layer
 
@@ -706,7 +727,7 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 - **While exporting:** the decorative animations (header, clock, mini game, graphs, timeline) pause, on every device.
 - **Highest resolution:** 1440p. Exports render in real time, and 4K could not be kept clean.
 - **Repeated frames:** if rendering can't keep up with the frame rate, frames are repeated. The finish message says how many, so you know when to lower the resolution or turn off some Krack'd FX.
-- **Wikipedia credits:** a video that showed Wikipedia text is saved with a credits file next to it (see [Wiki layer](#wiki-layer)).
+- **Wikipedia credits:** a video that showed Wikipedia text is saved with a credits file next to it (see [Lyrics layer](#lyrics-layer)).
 - **Folding:** click the header to fold the module to a slim tab on the right, so the timeline gets the full width. Click the tab to open it.
 
 ### Header
@@ -913,6 +934,7 @@ To host your own copy:
 | AV Hershey Simplex (Stewart C. Russell, from Allen V. Hershey's strokes) | CC0 1.0 |
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
+| UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
 | Rajdhani (Indian Type Foundry), Share Tech Mono (Carrois Type Design), via @fontsource | SIL Open Font License 1.1 |
 | DSEG7 Classic Light (keshikan), session clock digits | SIL Open Font License 1.1 |
 
@@ -932,6 +954,10 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.10
+
+- **Lyrics layer:** the viewport's Wiki source is now **Lyrics**; **Page look** adds **Scripture**, an illuminated manuscript page with the sung word in gold leaf, diamond-patterned initials and bars, vines, painted scenes, gold shimmer, aged paper and ink bleed, all changing together on each cut.
 
 ### 1.0.9
 
