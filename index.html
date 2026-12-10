@@ -2769,6 +2769,28 @@ const scRom=n=>{let s='';[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX
 function scGen(word,R){const out=[],w=String(word||'word').toLowerCase().replace(/[^a-z'’-]/g,'')||'word',P=()=>SCPL[Math.floor(R()*SCPL.length)],N=()=>SCN2[Math.floor(R()*SCN2.length)];
  for(let i=0;i<26;i++){const t=R()<.7?SCT[Math.floor(R()*SCT.length)]:SCF[Math.floor(R()*SCF.length)];out.push(t.replace(/\{w\}/g,w).replace(/\{p\}/g,P).replace(/\{n\}/g,N).replace(/\{o\}/g,()=>['first','second','third','fourth','fifth','sixth'][Math.floor(R()*6)]));if(R()<.3)out.push('¶')}
  return{ref:SCBK[Math.floor(R()*SCBK.length)]+' '+scRom(1+Math.floor(R()*150)),text:out.join(' ')}}
+
+// ---- King James text (Scripture text › King James). The whole King James Version (public domain, from eBible.org; 66 books, 31,102 verses,
+// 1.3 MB gzipped) is fetched once per session, only when King James is picked: from this site, or from the KracKill$ repository, checked against
+// its SHA-256. Its words are indexed in small slices between frames. Each sung word then pulls a real passage that contains it. ----
+const KJV_BASE=['scripture/','https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/main/scripture/'],KJV_F=['kjv.txt.gz','3bf30b9228514fe2dcee2ef7900c7d9bf96308906286737af0efd3e16a47589e'];
+const KJ={st:0,err:'',b:null,c:null,t:null,idx:null};// st: 0 idle, 1 fetching, 2 indexing, 3 ready, 4 failed
+const KJB={GEN:'Genesis',EXO:'Exodus',LEV:'Leviticus',NUM:'Numbers',DEU:'Deuteronomy',JOS:'Joshua',JDG:'Judges',RUT:'Ruth','1SA':'I Samuel','2SA':'II Samuel','1KI':'I Kings','2KI':'II Kings','1CH':'I Chronicles','2CH':'II Chronicles',EZR:'Ezra',NEH:'Nehemiah',EST:'Esther',JOB:'Job',PSA:'Psalm',PRO:'Proverbs',ECC:'Ecclesiastes',SOL:'Song of Solomon',ISA:'Isaiah',JER:'Jeremiah',LAM:'Lamentations',EZE:'Ezekiel',DAN:'Daniel',HOS:'Hosea',JOE:'Joel',AMO:'Amos',OBA:'Obadiah',JON:'Jonah',MIC:'Micah',NAH:'Nahum',HAB:'Habakkuk',ZEP:'Zephaniah',HAG:'Haggai',ZEC:'Zechariah',MAL:'Malachi',MAT:'Matthew',MAR:'Mark',LUK:'Luke',JOH:'John',ACT:'Acts',ROM:'Romans','1CO':'I Corinthians','2CO':'II Corinthians',GAL:'Galatians',EPH:'Ephesians',PHI:'Philippians',COL:'Colossians','1TH':'I Thessalonians','2TH':'II Thessalonians','1TI':'I Timothy','2TI':'II Timothy',TIT:'Titus',PHM:'Philemon',HEB:'Hebrews',JAM:'James','1PE':'I Peter','2PE':'II Peter','1JO':'I John','2JO':'II John','3JO':'III John',JUD:'Jude',REV:'Revelation'};
+function scStat(){const e=document.getElementById('scSt');if(!e)return;e.textContent=KJ.st===1?'Fetching the King James text (1.3 MB, once per session)…':KJ.st===2?'Indexing the King James text…':KJ.st===3?'King James text ready: '+KJ.t.length.toLocaleString()+' verses. Words it does not have use written lines.':KJ.st===4?'Could not load the King James text ('+KJ.err+'); written lines are used. Pick King James again to retry.':''}
+async function kjLoad(){if(KJ.st&&KJ.st!==4)return;KJ.st=1;KJ.err='';scStat();try{let u=null,last=null;
+ for(const b of KJV_BASE){try{const r=await fetch(b+KJV_F[0],{cache:'force-cache',referrerPolicy:'no-referrer',credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);const a=new Uint8Array(await r.arrayBuffer());if(await sha256hex(a)!==KJV_F[1])throw new Error('failed its checksum');u=a;break}catch(e){last=e}}
+ if(!u)throw last||new Error('not found');const txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ KJ.b=[];KJ.c=[];KJ.t=[];for(const l of txt.split('\n')){if(!l)continue;const p=l.split('\t');if(p.length<4)continue;KJ.b.push(p[0]);KJ.c.push(+p[1]||1);KJ.t.push(p[3])}
+ KJ.st=2;scStat();const idx=new Map();let i=0;const step=()=>{const e=Math.min(KJ.t.length,i+1200);for(;i<e;i++){const ws=KJ.t[i].toLowerCase().match(/[a-z]+(?:['’][a-z]+)?/g)||[];for(const w of new Set(ws)){let a=idx.get(w);if(!a)idx.set(w,a=[]);a.push(i)}}
+  if(i<KJ.t.length)setTimeout(step,0);else{KJ.idx=idx;KJ.st=3;scStat();dlog('info','King James text: '+KJ.t.length+' verses, '+idx.size+' words indexed');for(const id in WKL)WKL[id].key=''}};step()}
+ catch(e){KJ.st=4;KJ.err=e.message||String(e);scStat();dlog('warn','King James text: '+KJ.err+' (written lines instead)')}}
+// a passage for the word: a random verse that has it (or a close form: -s, -eth, -ed, -ing), then the verses that follow in the same book
+function scKJV(word,R){if(KJ.st!==3){if(!KJ.st)kjLoad();return null}const w=String(word||'').toLowerCase().replace(/[^a-z'’]/g,'').replace(/’/g,"'");if(!w)return null;
+ const forms=[w,w.replace(/in'$/,'ing'),w.replace(/'s$/,''),w.replace(/s$/,''),w.replace(/ing$/,''),w.replace(/ed$/,''),w+'s',w+'eth',w+'ed',w.replace(/e$/,'')+'eth'];
+ let hw=null,ids=null;for(const f of forms){const a=f.length>1&&KJ.idx.get(f);if(a&&a.length){hw=f;ids=a;break}}if(!ids)return null;
+ const id=ids[Math.floor(R()*ids.length)],bk=KJ.b[id];let s0=id;for(let k=Math.floor(R()*3);k>0&&s0>0&&KJ.b[s0-1]===bk;k--)s0--;
+ const out=[];for(let i=s0;i<KJ.t.length&&KJ.b[i]===bk&&out.length<40;i++){const t=KJ.t[i];out.push(out.length?t:t.replace(/^¶\s*/,''))}
+ return{ref:(KJB[bk]||bk)+' '+scRom(KJ.c[s0]),text:out.join(' ').replace(/\s+/g,' ').trim(),hw}}
 function scText(word,R){const k=typeof scKJV==='function'&&S.wiki.sc.src===1?scKJV(word,R):null;return k||scGen(word,R)}
 // colours: Traditional, Theme or Palette, re-rolled every Colour change cuts
 function scPal(roll){const sc=S.wiki.sc,base=sc.col===1?(TPAL[S.theme]||SCPAL[0]):sc.col===2?S.pal:SCPAL[0],R=wkR(((roll+3)*40503)>>>0),a=base.slice(0,6);while(a.length<6)a.push(base[a.length%base.length]);
@@ -2785,7 +2807,7 @@ function scPage(L,W,H,word,seed,zoom,slot,ex){const o=WKL[L.id],x=o.x,sc=S.wiki.
  const g=SCX.geom(PW,PH),Sg=g.S,fs=36*Sg*clamp(zoom,.3,3),lh=fs*1.24,T=scText(word,R),dark=sc.bg>=2,txt=dark?'#ece4cf':'#1e140a',red=dark?'#d9483a':'#b3241a';
  const yEnd=g.bot-fs*.35,il=Math.max(2,Math.min(Math.floor((g.bot-g.top)*.85/lh),Math.round(scV('sc_ini',6)+(R()*2-1)*Math.round(scV('sc_inv',1))))),iy=g.top+Math.max(lh*.45,36*Sg*.5),iz=lh*il-fs*.2;
  // lay the text out (positions only), then pick the occurrence of the word nearest a point near the page's middle
- x.font=fs+'px '+font;const sp=x.measureText(' ').width,lx=n=>n<il?g.mL+iz+12*Sg:g.mL,wd0=String(word).toLowerCase().replace(/[^a-z0-9'’-]/g,'');
+ x.font=fs+'px '+font;const sp=x.measureText(' ').width,lx=n=>n<il?g.mL+iz+12*Sg:g.mL,wd0=String(T.hw||word).toLowerCase().replace(/[^a-z0-9'’-]/g,'');
  const lay=text=>{const words=text.slice(1).split(' '),all=text.split(' '),runs=[];let line=0,y=g.top+Math.max(lh*1.18,36*Sg*.5+fs*.95),xx=lx(0),para=0;
   for(let i=0;i<words.length*3&&y<yEnd;i++){const t=i<words.length?words[i]:all[(i-words.length)%all.length];
    if(t==='¶'){if(xx+fs*.6>g.x1){line++;y+=lh;xx=lx(line);if(y>=yEnd)break}runs.push({t,x:xx,y,c:para++%2?opt.pal[0]:red});xx+=x.measureText('¶ ').width;continue}
@@ -2833,8 +2855,7 @@ void main(){vec2 uv=(vUv-.5)/uZ+.5+uOff;vec3 c=texture2D(tD,uv).rgb;vec2 fc=uv*u
   for(int i=0;i<4;i++){float an=float(i)*1.5708+.6;vec2 d=vec2(cos(an),sin(an));vec2 o=d*px*(.8+1.8*(i<2?fz.g:fz.b));vec3 sm=texture2D(tD,uv+o).rgb;mg=max(mg,gm(sm));dk=uDark>.5?max(dk,sm):min(dk,sm);av+=sm;}
   float f=uBleed*(.25+.75*smoothstep(.3,.75,fz.b))*(1.-mg);c=mix(c,dk,f*.6);c=mix(c,av/5.,uBleed*.14*(1.-mg));}
  if(uShim>0.){float a=(fc.x*.55+fc.y)/uRes.y;float band=pow(.5+.5*sin(a*5.-uT*2.2),14.)+.45*pow(.5+.5*sin(a*11.-uT*3.1+1.7),20.);
- float gl=step(.993,h(floor(fc/3.)+floor(uT*14.)));
- c=mix(c,c*(.9+.2*fz.r),m*.6*uShim);c+=m*uShim*(band*vec3(1.,.92,.65)*.6+gl*fz.b*vec3(1.,.97,.85)*.9);}
+ c=mix(c,c*(.9+.2*fz.r),m*.6*uShim);c+=m*uShim*band*vec3(1.,.92,.65)*.6;}
  if(uAmt>0.){float s=uSeed,A=uAmt;vec2 q=uv*vec2(uRes.x/uRes.y,1.);vec2 o1=vec2(h(vec2(s,1.)),h(vec2(s,2.))),o2=vec2(h(vec2(s,3.)),h(vec2(s,4.)));
  if(h(vec2(s,5.))>.5)q.x=-q.x;if(h(vec2(s,6.))>.5)q.y=-q.y;
  vec4 P=texture2D(tG,q*.62+o1),G=texture2D(tG,fc/1024.+o2);
@@ -2855,7 +2876,8 @@ function scTab(el){const sc=S.wiki.sc;const segRow=(lab,opts,get,set,tip)=>{cons
   opts.forEach(([v,n,dis])=>{const b=mk('button');b.type='button';b.textContent=n;const on=get()===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(dis){b.disabled=true;b.title=dis}b.onclick=()=>{set(v);refreshMod('mVars')};g.appendChild(b)});r.append(h,g);el.appendChild(r)};
  segRow('Background',[[0,'Parchment'],[1,'White'],[2,'Black'],[3,'Clear']],()=>sc.bg,v=>sc.bg=v,'Clear is black that drops out where the layer blends in Normal mode, so only the ink, paint and gold show over the layers below');
  segRow('Colors',[[0,'Traditional'],[1,'Theme'],[2,'Palette']],()=>sc.col,v=>sc.col=v,'Traditional: lapis blue, rose, vermilion and green. Theme and Palette use the app theme’s or your palette’s colors');
- segRow('Scripture text',[[0,'Written'],[1,'King James',typeof scKJV==='function'?'':'Coming with the KJV file']],()=>sc.src,v=>sc.src=v,'Written: lines in the King James manner composed around the sung word. King James: real verses that contain the word');
+ segRow('Scripture text',[[0,'Written'],[1,'King James']],()=>sc.src,v=>{sc.src=v;if(v)kjLoad()},'Written: lines in the King James manner composed around the sung word. King James: real passages (King James Version, public domain) that contain the word; words it does not have use written lines');
+ if(sc.src===1){const st=mk('div','hint');st.id='scSt';el.appendChild(st);scStat()}
  ['wk_zoom','wk_cut','sc_ini','sc_inv','sc_camt','sc_bden','sc_subj','sc_shim','sc_age','sc_bleed'].forEach(k=>el.appendChild(varRow(k)))}
 function scLook(el){const w=S.wiki,r=mk('div','krow'),h=mk('b');h.textContent='Page look';const g=mk('span','seg');
  [[0,'Encyclopedia'],[1,'Scripture']].forEach(([v,n])=>{const b=mk('button');b.type='button';b.textContent=n;const on=(w.lk||0)===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{w.lk=v;if(v)scFont();refreshMod('mVars')};g.appendChild(b)});
@@ -5004,7 +5026,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 16:51 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 16:54 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}

@@ -667,12 +667,12 @@ An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung wor
 |---|---|
 | Background | Parchment, White, Black or Clear (black that drops out in Normal blend, so only ink, paint and gold show over the layers below). |
 | Colors | Traditional (lapis, rose, vermilion, green), the theme's or the palette's colours. |
-| Scripture text | **Written**: lines in the King James manner composed around the word. **King James** (real verses) comes with the KJV file. |
+| Scripture text | **Written**: lines in the King James manner composed around the word. **King James**: real passages that contain the sung word (or a close form, like *-eth* or *-s*), headed with the book and chapter; words the KJV doesn't have use written lines. The text (1.3 MB) is fetched once per session when you pick it, checked against its checksum (see [`scripture/ABOUT.md`](scripture/ABOUT.md)). |
 | Text size, Cut speed | As on the Encyclopedia look. Text size sizes the lettering; the page and borders keep their size. |
 | Initial size, range | The initial's height in lines (6 ± 1 by default, so 5 to 7). |
 | Color amount | From mostly ink and gold to fully painted. |
 | Border density, Subjects | How packed the vines are; the chance of each roundel and scene. |
-| Gold shimmer, Paper age, Ink bleed | Burnished gold sheen; yellowing, stains, foxing, folds and burnt edges; ink feathering into the paper (never on the gold). |
+| Gold shimmer, Paper age, Ink bleed | A burnished sheen sweeping the gold; yellowing, stains, foxing, folds and burnt edges; ink feathering into the paper (never on the gold). |
 | Drift, Shake, Smoothing | As on the Encyclopedia look. |
 
 - **One tick:** every cut brings a new page: text, initial, border, colours and paper change together. With Smoothing off, shake, drift and shimmer step on the same cut; with it on, they all move smoothly together.
@@ -939,6 +939,7 @@ To host your own copy:
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
 | UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
+| King James Version text (eBible.org, CrossWire Bible Society), Scripture look | Public domain |
 | Rajdhani (Indian Type Foundry), Share Tech Mono (Carrois Type Design), via @fontsource | SIL Open Font License 1.1 |
 | DSEG7 Classic Light (keshikan), session clock digits | SIL Open Font License 1.1 |
 
@@ -961,7 +962,7 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 
 ### 1.0.10
 
-- **Lyrics layer:** the viewport's Wiki source is now **Lyrics**; **Page look** adds **Scripture**, an illuminated manuscript page with the sung word in gold leaf, diamond-patterned initials and bars, vines, painted scenes, gold shimmer, aged paper and ink bleed, all changing together on each cut.
+- **Lyrics layer:** the viewport's Wiki source and Variable Matrix category are now **Lyrics**; **Page look** adds **Scripture** (written lines or real King James passages), an illuminated manuscript page with the sung word in gold leaf, diamond-patterned initials and bars, vines, painted scenes, gold shimmer, aged paper and ink bleed, all changing together on each cut.
 
 ### 1.0.9
 
