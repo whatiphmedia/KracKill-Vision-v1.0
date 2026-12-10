@@ -2988,7 +2988,7 @@ function scKJV(word,R){if(KJ.st!==3){if(!KJ.st)kjLoad();return null}const w=Stri
  const forms=[w,w.replace(/in'$/,'ing'),w.replace(/'s$/,''),w.replace(/s$/,''),w.replace(/ing$/,''),w.replace(/ed$/,''),w+'s',w+'eth',w+'ed',w.replace(/e$/,'')+'eth'];
  let hw=null,ids=null;for(const f of forms){const a=f.length>1&&KJ.idx.get(f);if(a&&a.length){hw=f;ids=a;break}}if(!ids)return null;
  const id=ids[Math.floor(R()*ids.length)],bk=KJ.b[id];let s0=id;for(let k=Math.floor(R()*3);k>0&&s0>0&&KJ.b[s0-1]===bk;k--)s0--;
- const out=[];for(let i=s0;i<KJ.t.length&&KJ.b[i]===bk&&out.length<40;i++){const t=KJ.t[i];out.push(out.length?t:t.replace(/^¶\s*/,''))}
+ const out=[];for(let i=s0;i<KJ.t.length&&KJ.b[i]===bk&&out.length<40;i++)out.push(KJ.t[i].replace(/¶\s*/g,''));// paragraph marks dropped: words only
  return{ref:(KJB[bk]||bk)+' '+scRom(KJ.c[s0]),text:out.join(' ').replace(/\s+/g,' ').trim(),hw}}
 function scText(word,R){if(/^israel/i.test(String(word||'')))word='land';// the word is shown as 'holy land' on these pages
 const k=typeof scKJV==='function'&&S.wiki.sc.src===1?scKJV(word,R):null;return k||scGen(word,R)}
@@ -5252,7 +5252,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 19:00 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 19:07 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
