@@ -2261,7 +2261,7 @@ function vlDraw(e,x,w,h,d,p){const l=e.l,col=VLC(l.i);x.clearRect(0,0,w,h);if(e.
   x.font='10px "Share Tech Mono",monospace';x.fillStyle=CL.fg;const lab=l.name+' · '+fmtT(len)+(l.lp?' · loop '+fmtT(vlClip(l))+' ×'+(len/vlClip(l)).toFixed(1):'')+(l.ab&&l.au?'':' · no audio in mix');if(b-Math.max(a,0)>60){x.save();x.beginPath();x.rect(a+5,0,b-a-10,h);x.clip();x.fillText(lab,Math.max(a,0)+6,Math.min(h-4,11));x.restore()}x.globalAlpha=1}
  if(l.ko){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,w,h);const k=l.kk,pts=k&&l.kf[k]||[],[mn,mx]=kfRange(k),pad=5,Y=v=>pad+(1-(v-mn)/Math.max(1e-9,mx-mn))*(h-2*pad);
   x.strokeStyle=CL.ln;x.globalAlpha=.5;for(let i=1;i<4;i++){const y=Math.round(pad+(h-2*pad)*i/4)+.5;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}x.globalAlpha=1;
-  if(l.route<0||!k){x.fillStyle=CL.mu;x.font='10px "Share Tech Mono",monospace';x.fillText(l.route<0?'ROUTE THIS LANE TO A LAYER (A B C) TO KEYFRAME IT':'NOTHING TO KEYFRAME: TURN ON KRACK’D FX OR VISION ON LAYER '+LY[l.route].id.toUpperCase(),8,h/2+3)}
+  if(l.route<0||!k){x.fillStyle=CL.mu;x.font='10px "Share Tech Mono",monospace';x.fillText('ROUTE THIS LANE TO A LAYER (A B C) TO KEYFRAME IT',8,h/2+3)}
   else if(!pts.length&&d){const v=withL(LY[l.route],()=>S.vars[k]?S.vars[k].base:mn);x.setLineDash([4,4]);x.strokeStyle=col;x.beginPath();x.moveTo(0,Y(v));x.lineTo(w,Y(v));x.stroke();x.setLineDash([]);
    x.fillStyle=CL.mu;x.font='10px "Share Tech Mono",monospace';x.fillText('CLICK TO ADD A KEYFRAME · DRAG TO MOVE · DOUBLE-CLICK TO DELETE',8,12)}
   else if(d){x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();for(let px=0;px<=w;px+=2){const y=Y(kfVal(pts,tzT(px,w)));px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke();x.lineWidth=1;
@@ -2297,10 +2297,15 @@ function vlEvents(e0){const cv=e0.c,l=e0.l;let d=null;
   else{const lp0=d.lp;if(T.sil)vlTrack();if(T.on)vaStart(tpos());if(KG==='Video')refreshMod('mVars');if(!!lp0!==!!l.lp)laneBuild()}d=null}}
 function kfDone(){['mFx','mVars'].forEach(refreshMod);laneSel()}
 // ---- lane controls ----
+// every setting of the routed layer can be keyframed, with or without a video: its Krack'd FX and Vision first, then what the layer shows
+// (waveform, Lyrics and Scripture, or Head), then the rest of Variable Matrix. Camera moves have their own path, so they stay off this list.
 function kfOpts(l){const o=[];if(l.route<0)return o;withL(LY[l.route],()=>{FXL.filter(f=>S.fx[f.id]).forEach(f=>f.p.forEach((q,j)=>{const k='fx_'+f.id+'_'+j;if(VD[k])o.push(['Krack’d FX',k,f.n+' · '+q[0]])}));
-  if(S.kv.on)VARS.filter(v=>v[5]==='Vision').forEach(v=>o.push(['Krack’d Vision',v[0],v[1]]));VARS.filter(v=>v[5]==='Video').forEach(v=>o.push(['Video',v[0],v[1]]))});return o}
+  if(S.kv.on)VARS.filter(v=>v[5]==='Vision').forEach(v=>o.push(['Krack’d Vision',v[0],v[1]]));
+  const src=S.vid&&S.vid.src,lab=g=>g==='Wiki'?'Lyrics':g==='Scripture'?'Lyrics › Scripture':g,first=src==='wiki'?['Wiki','Scripture']:src==='head'?['Head']:src==='video'?['Video']:['Motion','Volume','Shape','Look'];
+  const rest=[...new Set(VARS.map(v=>v[5]))].filter(g=>!first.includes(g)&&g!=='Vision'&&g!=='FX'&&g!=='Camera');
+  for(const g of [...first,...rest])VARS.filter(v=>v[5]===g&&!(typeof CAMK!=='undefined'&&CAMK.has(v[0]))).forEach(v=>o.push([lab(g),v[0],v[1]]))});return o}
 function laneSel(){document.querySelectorAll('.lane.vid').forEach(r=>{const l=VL[+r.dataset.v],q=r.querySelector('select');if(!q)return;q.innerHTML='';const op=kfOpts(l);
-  if(!op.length){const o=mk('option');o.textContent=l.route<0?'Route to a layer first':'Turn on an FX or Vision';q.appendChild(o);q.disabled=true;l.kk='';return}q.disabled=false;
+  if(!op.length){const o=mk('option');o.textContent='Route to a layer first';q.appendChild(o);q.disabled=true;l.kk='';return}q.disabled=false;
   if(!op.some(x=>x[1]===l.kk)){const hk=op.find(x=>l.kf[x[1]]&&l.kf[x[1]].length);l.kk=(hk||op[0])[1]}const grp={};
   op.forEach(([g,k,n])=>{if(!grp[g]){grp[g]=mk('optgroup');grp[g].label=g;q.appendChild(grp[g])}const o=mk('option');o.value=k;o.textContent=(l.kf[k]&&l.kf[k].length?'● ':'')+n;grp[g].appendChild(o)});q.value=l.kk})}
 function vlLane(el,l){const r=mk('div','lane vid'+(l.ko?' kf':'')),c=mk('div','lc vlc'),cv=mk('canvas'),rw=mk('div','vrw'),r1=mk('div','vr1'),b=mk('b'),s=mk('input'),au=mk('button','ms'),lo=mk('button','vrb vlo'),ld=mk('button','ms'),kb=mk('button','kfb'),q=mk('select'),rt=mk('div','vrt');
@@ -2313,7 +2318,7 @@ function vlLane(el,l){const r=mk('div','lane vid'+(l.ko?' kf':'')),c=mk('div','l
  lo.title=!l.v?'Load a video first':l.lp?'Looping the clip on its own clock, to the end of its span. Drag the right edge to set the span; click to stop':'Loop this clip to the end of the track, on its own clock (the track’s loop doesn’t affect it). Dragging the right edge past the clip’s end also loops it';
  lo.onclick=()=>{vlLoopTo(l,!l.lp);laneBuild();if(KG==='Video')refreshMod('mVars')};
  ld.textContent=l.v?'×':'⏏';ld.title=l.v?'Remove the video from this lane':'Load a video (MP4 or WebM, up to 1 GB)';ld.setAttribute('aria-label',ld.title);ld.onclick=()=>{if(l.v){vlDrop(l);laneBuild();vizUI();refreshMod('mVars');refreshMod('mFx')}else vlPick(l)};
- kb.textContent='+';kb.title='Keyframes: Krack’d FX and Vision of the layer this lane is routed to';kb.setAttribute('aria-expanded',l.ko?'true':'false');kb.setAttribute('aria-label','Video '+(l.i+1)+' keyframes');
+ kb.textContent='+';kb.title='Keyframes: any setting of the layer this lane is routed to (no video needed)';kb.setAttribute('aria-expanded',l.ko?'true':'false');kb.setAttribute('aria-label','Video '+(l.i+1)+' keyframes');
  kb.onclick=()=>{l.ko=!l.ko;r.classList.toggle('kf',l.ko);kb.setAttribute('aria-expanded',l.ko?'true':'false');laneSel()};
  q.setAttribute('aria-label','Keyframed setting');q.onchange=()=>{l.kk=q.value};
  ['a','b','c'].forEach((id,li)=>{const x=mk('button','vrb'+(l.route===li?' on':''));x.textContent=id.toUpperCase();x.title='Route V'+(l.i+1)+' to layer '+id.toUpperCase()+' (preview and export)';x.setAttribute('aria-pressed',l.route===li?'true':'false');
@@ -5260,7 +5265,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 20:10 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 20:13 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
