@@ -2746,7 +2746,7 @@ function bigSword(x,y0,y1,w,cr){w*=1.6;const bw=w*S,len=y1-y0,gy=y0+len*.34,stee
  const py=y0+len*.1,gr0=gy-gh/2;c.fillStyle=B.brown;c.fillRect(x-bw*.32,py,bw*.64,gr0-py);c.strokeStyle=ink;c.lineWidth=1*S;c.strokeRect(x-bw*.32,py,bw*.64,gr0-py);
  c.beginPath();for(let q=py+bw*.3;q<gr0;q+=bw*.42){c.moveTo(x-bw*.32,q);c.lineTo(x+bw*.32,q+bw*.25)}c.lineWidth=1*S;c.strokeStyle='rgba(0,0,0,.45)';c.stroke();
  c.beginPath();c.arc(x,py-bw*.45,bw*.82,0,7);c.fillStyle=gold(x-bw,py-bw*1.3,x+bw,py+bw*.4);c.fill();edge(1.3);c.beginPath();c.arc(x,py-bw*.45,bw*.36,0,7);c.fillStyle=CL(P.red);c.fill();edge(.8);
- if(cr)crown(x,py-bw*.9,bw*1.9)}
+ if(cr)crown(x,py+bw*.15,bw*2.7)}
 // kite shield with a charge and a gold rim
 function kite(x,y,w,h){const p=()=>{c.beginPath();c.moveTo(x-w/2,y-h*.42);c.quadraticCurveTo(x,y-h*.56,x+w/2,y-h*.42);c.quadraticCurveTo(x+w*.52,y+h*.05,x,y+h/2);c.quadraticCurveTo(x-w*.52,y+h*.05,x-w/2,y-h*.42);c.closePath()};
  const k=Math.floor(R()*3),field=[P.red,P.blue,B.white][k],ch=[B.white,gold(x-w/2,y-h/2,x+w/2,y+h/2),P.red][k];p();c.fillStyle=field;c.fill();c.save();p();c.clip();c.fillStyle=ch;
@@ -2835,7 +2835,7 @@ function crestFoliage(cx,yt,yb,hw,den,seed){const h=yb-yt,keep=R;
 function crest(cx,yt,yb,hw,den,seed){crestFoliage(cx,yt,yb,hw,den,seed);
  const nr=24*S,pk=30*S;panelPath(cx,yt,yb,hw,nr,pk);c.fillStyle='rgba(255,250,235,.35)';c.fill();c.lineWidth=7*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=5*S;c.strokeStyle=gold(cx-hw,yt,cx+hw,yb);c.stroke();
  panelPath(cx,yt+12*S,yb-12*S,hw-12*S,nr*.7,pk*.7);c.lineWidth=2*S;c.strokeStyle=B.edge;c.stroke();
- bigSword(cx,yt+26*S,yb+(c.canvas.height-yb)*.55,28,0);crown(cx,yt-pk+6*S,150*S)}
+ bigSword(cx,yt+26*S,yb+(c.canvas.height-yb)*.55,28,0);crown(cx,yt+44*S,230*S)}
 
 // a fantasy king's crown: a deep band set with large faceted gems, tall gem-tipped spires, gold filigree scrolls between them
 function gem(x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fillStyle=col;c.fill();c.lineWidth=2*S;c.strokeStyle=B.edge;c.stroke();
@@ -5252,7 +5252,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 18:50 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 19:00 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
