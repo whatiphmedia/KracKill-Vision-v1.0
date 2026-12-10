@@ -657,7 +657,11 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 
 #### Scripture look
 
+![Scripture look](docs/pics/scripture.png)
+
 An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung word in gold leaf at the centre: a boxed initial on a diamond-patterned ground, bars, vines, acanthus, roundels and painted scenes of villagers, castles and churches, on aged paper.
+
+![Scripture controls](docs/pics/scripture_tab.png)
 
 | Setting | Use |
 |---|---|
