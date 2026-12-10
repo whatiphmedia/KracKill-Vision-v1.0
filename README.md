@@ -540,6 +540,8 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 
 #### Keyframes
 
+![Keyframes on a lane with no video](docs/pics/keyframes.png)
+
 - **Open:** press **+** at the start of a video lane to open a curve editor on that lane. No video is needed: each lane is routed to layer A, B or C (V1, V2, V3 by default; change it with A / B / C at the lane's top right).
 - **What can be keyframed:** any setting of the layer the lane is routed to. The dropdown under the lane's audio slider lists its Krack'd FX settings that are on and its Krack'd Vision settings (when Vision is on), then the settings for what the layer shows (waveform, Lyrics and Scripture, or Head), then the rest of Variable Matrix. Camera moves use the camera path instead.
 - **Editing:**
@@ -658,6 +660,8 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 #### Scripture look
 
 ![Scripture look](docs/pics/scripture.png)
+
+<table><tr><td width="50%"><img src="docs/pics/knight.png" width="100%" alt="Knight variant"></td><td width="50%"><img src="docs/pics/fantasy.png" width="100%" alt="Fantasy variant"></td></tr><tr><td align="center">Knight</td><td align="center">Fantasy</td></tr></table>
 
 An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung word in gold leaf at the centre: a boxed initial on a diamond-patterned ground, bars, vines, acanthus, roundels and painted scenes of villagers, castles and churches, on aged paper.
 
