@@ -315,7 +315,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 | # | Control | Use |
 |---|---|---|
 | 1 | DNA view | The helix spins and focuses on a strand as you edit settings. |
-| 2 | Category | Motion, Noise, Volume, Shape, Transform, Look, Camera, Vision, FX, Grid, Custom, Video, Wiki. |
+| 2 | Category | Motion, Noise, Volume, Shape, Transform, Look, Camera, Vision, FX, Grid, Custom, Video, Lyrics, Head. |
 | 3 | Reset to default | Resets the settings in the current category. |
 | 4 | Setting | **Base** value, a **source** and an **amount**. |
 
@@ -345,7 +345,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
   - Backdrop shows the image behind the points.
   - Build spectrum drives the layer from the image instead of the audio.
 - **Video:** see [Video lanes](#video-lanes).
-- **Wiki:** settings for the Lyrics layer (see [Lyrics layer](#lyrics-layer)).
+- **Lyrics:** settings for the Lyrics layer (see [Lyrics layer](#lyrics-layer)).
 
 Any value can be typed: click the number.
 
@@ -626,9 +626,9 @@ The words of the vocal, each with a start and end time. They drive [Lyrics layer
 
 ![Lyrics layer](docs/pics/wikilayer.png)
 
-A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Wiki, where **Page look** picks **Encyclopedia** (below) or **Scripture** (see [Scripture look](#scripture-look)).
+A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Lyrics, where **Page look** picks **Encyclopedia** (below) or **Scripture** (see [Scripture look](#scripture-look)).
 
-![Wiki tab](docs/pics/wiki.png)
+![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
 
 | # | Setting | Use |
 |---|---|---|
@@ -873,7 +873,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Measure | Detail |
 |---|---|
 | Local processing | Audio, video and images are read from your computer and never uploaded. |
-| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer and SCNet model folders on Hugging Face, and Wikipedia's API address (used only when Wiki › Page text is set to Wikipedia). |
+| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer and SCNet model folders on Hugging Face, and Wikipedia's API address (used only when Lyrics › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
 | Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer and SCNet model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
 | Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB) and SCNet (13 MB) are saved once in the working folder you chose; on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
@@ -932,7 +932,7 @@ To host your own copy:
 | Parakeet TDT 0.6B v3 (NVIDIA), ONNX export by istupakov, WebGPU package by striimit | CC-BY-4.0 |
 | Mel-Band RoFormer vocals (Kimberley Jensen; architecture by ByteDance; code by Phil Wang and ZFTurbo), ONNX by audiojs | MIT |
 | SCNet (Weinan Tong et al.; checkpoint via ZFTurbo's Music-Source-Separation-Training), int8 ONNX by audiojs | MIT |
-| Wikipedia article text (only when Wiki › Page text is set to Wikipedia) | CC BY-SA 4.0: credits saved with each export |
+| Wikipedia article text (only when Lyrics › Page text is set to Wikipedia) | CC BY-SA 4.0: credits saved with each export |
 | CHIMERA (Jameson Hodge): head renderer and articulation, in the Head layer | MIT |
 | CMU Pronouncing Dictionary | BSD-2-Clause |
 | AV Hershey Simplex (Stewart C. Russell, from Allen V. Hershey's strokes) | CC0 1.0 |
