@@ -474,14 +474,14 @@ const VARS=[['waveH','Wave height (X)',0,1.5,.55,'Motion'],['tspan','Time span (
 ['kv_ox','Center horizontal',-.5,.5,0,'Vision'],['kv_oy','Center vertical',-.5,.5,0,'Vision'],['kv_twist','Twist',-3,3,0,'Vision'],['kv_pat','Pattern mix',0,1,.6,'Vision'],['kv_mix','Effect mix',0,1,1,'Vision'],['kv_trail','Trails',0,.95,0,'Vision'],['kv_tsp','Tunnel speed',0,3,.4,'Vision'],
 ['vd_x','Move horizontal',-1.5,1.5,0,'Video'],['vd_y','Move vertical',-1.5,1.5,0,'Video'],['vd_s','Scale',.1,4,1,'Video'],['vd_rot','Rotate',-180,180,0,'Video'],['vd_op','Opacity',0,1,1,'Video'],['vd_br','Brightness',0,3,1,'Video'],
 ['bendX','Bend X (up / down)',-180,180,0,'Shape'],['bendY','Bend Y (left / right)',-180,180,0,'Shape'],['bendP','Bend position',0,1,.35,'Shape'],['bendF','Bend falloff (curve length)',.02,1,.5,'Shape'],
-['twist','Tunnel twist',-720,720,0,'Shape'],['wig','End wiggle',0,1,0,'Shape'],['wigS','Wiggle speed',0,4,1,'Shape'],['wk_cut','Cut speed (cuts per second)',1,20,7,'Wiki'],['wk_zoom','Text size',.5,2.5,1,'Wiki'],['wk_drift','Drift',0,1,.3,'Wiki'],['wk_shx','Shake X',0,1,0,'Wiki'],['wk_shy','Shake Y',0,1,0,'Wiki'],['wk_shs','Shake speed',.1,20,6,'Wiki'],['sc_ini','Initial size (lines)',2,9,6,'Scripture'],['sc_inv','Initial size range (± lines)',0,3,1,'Scripture'],['sc_camt','Color amount',0,1,.85,'Scripture'],['sc_bden','Border density',0,1,.8,'Scripture'],['sc_subj','Subjects (chance per page)',0,1,.5,'Scripture'],['sc_shim','Gold shimmer',0,1,.7,'Scripture'],['sc_age','Paper age',0,1,.6,'Scripture'],['sc_bleed','Ink bleed',0,1,.6,'Scripture'],['hd_size','Size',.2,3,1,'Head'],['hd_turn','Turn',-1,1,0,'Head'],['hd_tilt','Tilt',-1,1,0,'Head'],['hd_roll','Roll',-1,1,0,'Head'],['hd_rest','Resting glow',0,1,.35,'Head'],['hd_part','Part colors',0,1,.8,'Head'],['hd_sm','Sphere feature mask',0,1,.6,'Head'],['hd_smr','Mask reach',.3,3,1,'Head'],['hd_fh','Face hold',0,1,.7,'Head'],['hd_fr','Face area',.3,2,1,'Head'],['hd_sway','Sway',0,1,.3,'Head'],['hd_nod','Nod on beats',0,1,.3,'Head'],['hd_spin','Spin',-2,2,0,'Head'],['hd_jaw','Jaw from level',0,1,.5,'Head'],['hd_ex','Exaggerate',0,1,0,'Head'],['hd_ec','Mouth echoes',0,1,0,'Head'],['hd_xr','X-ray',-1,1,0,'Head'],['hd_br','Brightness',0,2,1,'Head'],['hd_dot','Sphere size',.1,3,1,'Head'],['hd_fall','Glow falloff',0,1,.4,'Head'],['hd_wsz','Word size',.3,3,1,'Head'],['hd_wx','Word X',-1,1,0,'Head'],['hd_wy','Word Y',-1,1,0,'Head'],['hd_fly','Fly-off speed',.2,4,1,'Head'],['hd_glow','Word glow',0,1,.5,'Head']];
+['twist','Tunnel twist',-720,720,0,'Shape'],['wig','End wiggle',0,1,0,'Shape'],['wigS','Wiggle speed',0,4,1,'Shape'],['wk_cut','Cut speed (cuts per second)',1,20,7,'Wiki'],['wk_zoom','Text size',.5,3.75,1,'Wiki'],['wk_drift','Drift',0,1,.3,'Wiki'],['wk_shx','Shake X',0,1,0,'Wiki'],['wk_shy','Shake Y',0,1,0,'Wiki'],['wk_shs','Shake speed',.1,20,6,'Wiki'],['sc_ini','Initial size (lines)',2,9,6,'Scripture'],['sc_inv','Initial size range (± lines)',0,3,1,'Scripture'],['sc_wsz','Word size',1,3,1.7,'Scripture'],['sc_camt','Color amount',0,1,.85,'Scripture'],['sc_bden','Border density',0,1,.8,'Scripture'],['sc_subj','Subjects (chance per page)',0,1,.5,'Scripture'],['sc_shim','Gold shimmer',0,1,.7,'Scripture'],['sc_age','Paper age',0,1,.6,'Scripture'],['sc_bleed','Ink bleed',0,1,.6,'Scripture'],['hd_size','Size',.2,3,1,'Head'],['hd_turn','Turn',-1,1,0,'Head'],['hd_tilt','Tilt',-1,1,0,'Head'],['hd_roll','Roll',-1,1,0,'Head'],['hd_rest','Resting glow',0,1,.35,'Head'],['hd_part','Part colors',0,1,.8,'Head'],['hd_sm','Sphere feature mask',0,1,.6,'Head'],['hd_smr','Mask reach',.3,3,1,'Head'],['hd_fh','Face hold',0,1,.7,'Head'],['hd_fr','Face area',.3,2,1,'Head'],['hd_sway','Sway',0,1,.3,'Head'],['hd_nod','Nod on beats',0,1,.3,'Head'],['hd_spin','Spin',-2,2,0,'Head'],['hd_jaw','Jaw from level',0,1,.5,'Head'],['hd_ex','Exaggerate',0,1,0,'Head'],['hd_ec','Mouth echoes',0,1,0,'Head'],['hd_xr','X-ray',-1,1,0,'Head'],['hd_br','Brightness',0,2,1,'Head'],['hd_dot','Sphere size',.1,3,1,'Head'],['hd_fall','Glow falloff',0,1,.4,'Head'],['hd_wsz','Word size',.3,3,1,'Head'],['hd_wx','Word X',-1,1,0,'Head'],['hd_wy','Word Y',-1,1,0,'Head'],['hd_fly','Fly-off speed',.2,4,1,'Head'],['hd_glow','Word glow',0,1,.5,'Head']];
 FXL.forEach(f=>f.p.forEach((q,i)=>{if(q[1]==='text')return;if(Array.isArray(q[1]))VARS.push(['fx_'+f.id+'_'+i,q[0],0,q[1].length-1,q[2],'FX',f.id,q[1]]);else VARS.push(['fx_'+f.id+'_'+i,q[0],q[1],q[2],q[3],'FX',f.id])}));
 const VD={},VI={};VARS.forEach((v,i)=>{VD[v[0]]=v;VI[v[0]]=i});
 const VCORE=VARS.filter(v=>v[5]!=='FX').map(v=>v[0]);FXL.forEach(f=>f.vk=f.p.map((q,i)=>'fx_'+f.id+'_'+i).filter(k=>VD[k]));
 // ---- layers a, b, c: everything below in LST is per layer; S keeps app-wide settings and exposes the bound layer's keys ----
 const LST=()=>({lfo:[{sh:0,rt:4,hz:1,ph:0},{sh:1,rt:2,hz:.5,ph:0}],shape:'tunnel',lines:false,dots:1,cmode:0,blend:'screen',blendTo:'pts',nx:120,ny:1,nz:160,lv:10,seam:'mirror',cust:{mode:'float',h:.8,src:'',name:'',spec:0,ss:.1,bg:0},kv:{on:0,geo:0,mode:0,proj:0,loop:0,time:0,speed:2,retro:0},turns:2,gain:0,tilt:0,disp:0,win:'blackman',floor:-150,ceil:-12,decay:.08,sens:1,attack:.9,comp:0,lowCut:20,highCut:20000,
  bands:[{on:1,lo:20,hi:150,c:'#ff4d6d',g:1,r:.5},{on:1,lo:150,hi:600,c:'#ffb703',g:1,r:.5},{on:1,lo:600,hi:3000,c:'#4ade80',g:1,r:.5},{on:1,lo:3000,hi:12000,c:'#38bdf8',g:1,r:.5},{on:0,lo:12000,hi:20000,c:'#a78bfa',g:1,r:.5},{on:0,lo:60,hi:250,c:'#f472b6',g:1,r:.5}],
- link:[1,1,1,1,0],lvl:{g:1,r:.5},bt:{g:1,r:.5},vars:{},fx:{},fxo:[],fxt:{},mask:{mode:0,inv:0,fall:.03,size:1,sh:[]},vid:{src:'wave',fit:0,mk:0,mm:0,inv:0},wiki:{mk:'#fff200',st:[1,1,1,1,1],shr:1,shm:1,lk:0,sc:{bg:0,col:0,src:0}},head:{sty:0,col:0,wd:1,fn:0,dir:0,wcol:'#7dff9a',vb:0,gz:0,ws:0}});
+ link:[1,1,1,1,0],lvl:{g:1,r:.5},bt:{g:1,r:.5},vars:{},fx:{},fxo:[],fxt:{},mask:{mode:0,inv:0,fall:.03,size:1,sh:[]},vid:{src:'wave',fit:0,mk:0,mm:0,inv:0},wiki:{mk:'#fff200',st:[1,1,1,1,1],shr:1,shm:1,lk:0,sc:{bg:0,col:0,src:0,wg:1,bs:0}},head:{sty:0,col:0,wd:1,fn:0,dir:0,wcol:'#7dff9a',vb:0,gz:0,ws:0}});
 const LK=Object.keys(LST());
 const S={grid:true,pal:['#14004d','#00aaff','#29ffa0','#ffe600','#ff2bd6'],cam:{az:0,el:0,dist:4.4,px:0,py:0},theme:'MONO',acc:'',facc:'',fauto:true,outVol:1,
  lay:[{on:1,bl:0,op:1},{on:0,bl:1,op:1},{on:0,bl:2,op:1}],lord:[0,1,2],al:0,// lord: layer stack, top to bottom
@@ -1428,7 +1428,7 @@ const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(esc
 function varsDiff(v){const o={};for(const k in v){const d=DEFV[k];if(!d||JSON.stringify(v[k])!==JSON.stringify(d))o[k]=v[k]}return o}
 function fixSt(s,i){s=s&&typeof s==='object'?s:{};const o=LST(),d=LST(),b=Array.isArray(s.bands)?s.bands:[];
  o.shape=s.shape==='wall'?'plane':SHP.some(x=>x[0]===s.shape)?s.shape:i===1?'sphere':'tunnel';o.lines=!!s.lines;o.dots=s.dots===0&&o.lines?0:1;o.cmode=int(s.cmode,0,2,i===1?1:0);o.blend=BL[s.blend]?s.blend:'screen';o.blendTo=['pts','lns','both'].includes(s.blendTo)?s.blendTo:'pts';
- o.nx=int(s.nx,16,256,d.nx);o.nz=int(s.nz,8,320,d.nz);o.lv=int(s.lv,4,24,d.lv);{const w=s.wiki&&typeof s.wiki==='object'?s.wiki:{};o.wiki={mk:isHex(w.mk)?w.mk:d.wiki.mk,st:Array.isArray(w.st)&&w.st.length===5?w.st.map(v=>v?1:0):d.wiki.st.slice(),shr:[1,2,3,4].includes(w.shr)?w.shr:1,shm:w.shm===0?0:1,lk:w.lk===1?1:0,sc:(q=>({bg:[0,1,2,3].includes(q.bg)?q.bg:0,col:[0,1,2].includes(q.col)?q.col:0,src:q.src===1?1:0}))(w.sc&&typeof w.sc==='object'?w.sc:{})};if(!o.wiki.st.some(v=>v))o.wiki.st[0]=1}
+ o.nx=int(s.nx,16,256,d.nx);o.nz=int(s.nz,8,320,d.nz);o.lv=int(s.lv,4,24,d.lv);{const w=s.wiki&&typeof s.wiki==='object'?s.wiki:{};o.wiki={mk:isHex(w.mk)?w.mk:d.wiki.mk,st:Array.isArray(w.st)&&w.st.length===5?w.st.map(v=>v?1:0):d.wiki.st.slice(),shr:[1,2,3,4].includes(w.shr)?w.shr:1,shm:w.shm===0?0:1,lk:w.lk===1?1:0,sc:(q=>({bg:[0,1,2,3].includes(q.bg)?q.bg:0,col:[0,1,2].includes(q.col)?q.col:0,src:q.src===1?1:0,wg:q.wg===0?0:1,bs:[0,1,2].includes(q.bs)?q.bs:0}))(w.sc&&typeof w.sc==='object'?w.sc:{})};if(!o.wiki.st.some(v=>v))o.wiki.st[0]=1}
 {const h=s.head&&typeof s.head==='object'?s.head:{};o.head={sty:h.sty?1:0,col:h.col?1:0,vb:[0,1,2].includes(h.vb)?h.vb:0,gz:h.gz?1:0,ws:h.ws?1:0,wd:h.wd===0?0:1,fn:Number.isInteger(h.fn)&&h.fn>=0&&h.fn<7?h.fn:0,dir:[0,1,2].includes(h.dir)?h.dir:0,wcol:isHex(h.wcol)?h.wcol:'#7dff9a'}}o.lfo=d.lfo.map((x,i)=>{const q=Array.isArray(s.lfo)&&s.lfo[i]&&typeof s.lfo[i]==='object'?s.lfo[i]:{};return{sh:int(q.sh,0,7,x.sh),rt:int(q.rt,0,9,x.rt),hz:num(q.hz,.01,20,x.hz),ph:num(q.ph,0,1,x.ph)}});o.turns=num(s.turns,.5,8,d.turns);o.seam=s.seam==='blend'?'blend':'mirror';
  Object.assign(o,{gain:num(s.gain,-24,36,0),tilt:num(s.tilt,-6,9,0),disp:int(s.disp,0,2,0),win:s.win==='hann'?'hann':'blackman',floor:num(s.floor,FINF,-20,FINF),ceil:num(s.ceil,-80,0,d.ceil),decay:num(s.decay,.002,.08,d.decay),
   sens:num(s.sens,.3,3,d.sens),attack:num(s.attack,.1,1,d.attack),comp:num(s.comp,0,1,0),lowCut:num(s.lowCut,20,2000,20),highCut:num(s.highCut,2000,20000,20000)});
@@ -2565,7 +2565,7 @@ function wikiPage(L,W,H,word,style,seed,zoom,mark){const R=wkR(seed),o=WKL[L.id]
 function wikiDraw(Wp,Hp,rr){const L=CUR,EXW=rr!==R,cap=rr!==R?1920:MOB.matches?720:1280,/* exports render with their own renderer, at up to 1920 px */k=Math.min(1,cap/Math.max(Wp,Hp)),W=Math.max(2,Math.round(Wp*k)),H=Math.max(2,Math.round(Hp*k));
  let o=WKL[L.id];if(!o){const c=mk('canvas');o=WKL[L.id]={c,x:c.getContext('2d'),tex:new THREE.CanvasTexture(c),key:'',t0:-1e9,idx:null,n:0,dz:1,dx:0,dy:0}}
  if(o.c.width!==W||o.c.height!==H){o.c.width=W;o.c.height=H;o.tex.dispose();o.tex=new THREE.CanvasTexture(o.c);o.key=''}
- const t=T.buf?KT:performance.now()/1000,w=wikiWord(t),rate=clamp(P.wk_cut||7,1,20),z=clamp(P.wk_zoom||1,.3,3),st=(S.wiki&&S.wiki.st)||[1,1,1,1,1],mark=(S.wiki&&S.wiki.mk)||'#fff200';
+ const t=T.buf?KT:performance.now()/1000,w=wikiWord(t),rate=clamp(P.wk_cut||7,1,20),z=clamp(P.wk_zoom||1,.3,3.75),st=(S.wiki&&S.wiki.st)||[1,1,1,1,1],mark=(S.wiki&&S.wiki.mk)||'#fff200';
  const slot=Math.floor(t*rate),key=w.i+'|'+slot+'|'+W+'x'+H+'|'+z.toFixed(2)+'|'+mark+'|'+st.join('')+(scOn()?'|sc'+JSON.stringify(S.wiki.sc)+SCQ.font:'');
  if(key!==o.key){o.key=key;const seed=((w.i+7)*92821+slot*68917)>>>0,R=wkR(seed),on=st.map((v,i)=>v?i:-1).filter(i=>i>=0),style=on[Math.floor(R()*on.length)]??0;
   if(scOn())scPage(L,W,H,w.w,seed,z,slot,EXW);else{wkAhead(w);wikiPage(L,W,H,w.w,style,seed,z,mark)}o.tex.needsUpdate=true;o.ts=slot/rate;o.dz=R()<.5?1:-1;o.dx=(R()-.5)*2;o.dy=(R()-.5)*2}
@@ -2686,6 +2686,23 @@ function bird(x,y,s){s*=S;const col=CL(pick([P.blue,P.red,P.green]));c.beginPath
  c.beginPath();c.moveTo(x-s*.22,y-s*.26);c.lineTo(x-s*.5,y-s*.1);c.lineTo(x-s*.42,y-s*.3);c.closePath();c.fill();edge(1);
  c.beginPath();c.arc(x+s*.24,y-s*.44,s*.1,0,7);c.fill();edge(1);c.beginPath();c.moveTo(x+s*.33,y-s*.46);c.lineTo(x+s*.44,y-s*.42);c.lineTo(x+s*.33,y-s*.4);c.fillStyle=B.G[1];c.fill();
  c.beginPath();c.moveTo(x,y-s*.16);c.lineTo(x,y);c.moveTo(x+s*.08,y-s*.16);c.lineTo(x+s*.08,y);edge(1.2)}
+
+// heraldic arms (Crusade border style): a heater shield charged with a cross, over two crossed swords; s = shield height in design units
+function sword(x0,y0,x1,y1,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);c.save();c.translate(x0,y0);c.rotate(a);const bw=w*S;
+ c.beginPath();c.moveTo(L*.26,-bw*.5);c.lineTo(L*.93,-bw*.42);c.lineTo(L,0);c.lineTo(L*.93,bw*.42);c.lineTo(L*.26,bw*.5);c.closePath();
+ const g=c.createLinearGradient(0,-bw,0,bw);g.addColorStop(0,'#f4f5f6');g.addColorStop(.5,'#c9cdd2');g.addColorStop(1,'#8e959c');c.fillStyle=g;c.fill();edge(1.1);
+ c.beginPath();c.moveTo(L*.3,0);c.lineTo(L*.9,0);c.lineWidth=.8*S;c.strokeStyle='rgba(90,96,104,.8)';c.stroke();
+ c.fillStyle=gold(L*.2,-bw*2.4,L*.26,bw*2.4);c.fillRect(L*.215,-bw*2.3,bw*.9,bw*4.6);c.strokeStyle=ink;c.lineWidth=1*S;c.strokeRect(L*.215,-bw*2.3,bw*.9,bw*4.6);
+ c.fillStyle=B.brown;c.fillRect(L*.07,-bw*.38,L*.145,bw*.76);c.strokeRect(L*.07,-bw*.38,L*.145,bw*.76);
+ c.beginPath();c.arc(L*.05,0,bw*.75,0,7);c.fillStyle=gold(L*.02,-bw,L*.08,bw);c.fill();edge(1);c.restore()}
+function shieldPath(x,y,w,h){c.beginPath();c.moveTo(x-w/2,y-h/2);c.lineTo(x+w/2,y-h/2);c.lineTo(x+w/2,y-h*.05);c.quadraticCurveTo(x+w/2,y+h*.32,x,y+h/2);c.quadraticCurveTo(x-w/2,y+h*.32,x-w/2,y-h*.05);c.closePath()}
+function arms(x,y,s){s*=.9;const h=s*S,w=h*.8,L=h*2.05;
+ sword(x-L*.36,y+L*.4,x+L*.36,y-L*.42,h*.11/S);sword(x+L*.36,y+L*.4,x-L*.36,y-L*.42,h*.11/S);
+ const k=Math.floor(R()*3),field=[B.white,P.red,P.blue][k],cross=[P.red,B.white,gold(x-w/2,y-h/2,x+w/2,y+h/2)][k];
+ shieldPath(x,y,w,h);c.fillStyle=field;c.fill();c.save();shieldPath(x,y,w,h);c.clip();c.fillStyle=cross;const t=w*.2;c.fillRect(x-t/2,y-h/2,t,h);c.fillRect(x-w/2,y-h*.2-t/2,w,t);
+ c.fillStyle='rgba(255,255,255,.16)';c.fillRect(x-w/2,y-h/2,w*.45,h);c.restore();
+ shieldPath(x,y,w,h);c.lineWidth=4.5*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=3*S;c.strokeStyle=gold(x-w/2,y-h/2,x+w/2,y+h/2);c.stroke();
+ for(const [dx,dy] of [[-w/2,-h/2],[w/2,-h/2]])bez(x+dx,y+dy,3.4)}
 const THINGS=[castle,church,chalice,tree,sheep,bird,villager];
 function sky(x,y,w,h,gnd){const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,P.blue);g.addColorStop(1,'#8fa9dc');c.fillStyle=g;c.fillRect(x,y,w,h);
  c.fillStyle=B.G[3];for(let i=0;i<w*h/(260*S*S);i++){c.beginPath();c.arc(x+R()*w,y+R()*h*.5,1.3*S,0,7);c.fill()}
@@ -2709,8 +2726,9 @@ function orn(ctx,seed,W,H,o){const g=setup(ctx,seed,W,H,o),{mL,mR,top,bot,barW,b
  bar(barX,top*.62,barX,yb,barW);bar(barX,top*.62,x1*.72,top*.62,barW*.8);bar(barX,yb,bx2,yb,barW*.8);knot(barX,top*.62,15);knot(barX,yb,15);knot(barX,(top+bot)/2,13);
  if(den>.1){acanthus(barX,top*.62,-Math.PI/2-.3,150,-1,CL(P.blue),24);acanthus(x1*.72,top*.62,-.1,170,-1,CL(P.rose),20);acanthus(barX,(top+bot)/2,Math.PI+.2,100,1,CL(P.rose),20);
   acanthus(barX,yb,Math.PI/2+.4,90,1,CL(P.blue),20);acanthus(bx2,yb,.5,90,1,CL(P.blue),18)}
- if(R()<sub)roundel(barX-mL*.42,top+(bot-top)*.2,mL*.19/S);if(R()<sub)roundel(barX-mL*.42,top+(bot-top)*.84,mL*.17/S);
- if(R()<sub)roundel(x1+mR*.55,top+(bot-top)*(.35+R()*.3),mR*.34/S);if(R()<sub)scene(sx,sy,sw,sh)}
+ const bs=o.bs||0,slot=(x,y,r)=>{if(bs===1||(bs===2&&R()<.5))arms(x,y,r*1.55);else roundel(x,y,r)};
+ if(R()<sub)slot(barX-mL*.42,top+(bot-top)*.2,mL*.19/S);if(R()<sub)slot(barX-mL*.42,top+(bot-top)*.84,mL*.17/S);
+ if(R()<sub)slot(x1+mR*.55,top+(bot-top)*(.35+R()*.3),mR*.34/S);if(R()<sub)scene(sx,sy,sw,sh)}
 // the initial: gold letter on a diamond diaper field (now and then the older quartered field with white filigree)
 function initial(ctx,seed,o,ch,x,y,b,font,S0){c=ctx;R=rng(seed);S=S0;dark=o.bg>=2?1:0;ink=dark?'#d8c08a':'#2c1c0c';camt=o.camt;const p=o.pal;P={blue:p[0],rose:p[1],red:p[2],green:p[3],blue2:p[4],green2:p[5]};cols=[P.blue,P.rose,P.green,P.blue2];
  c.fillStyle=gold(x,y,x+b,y+b);c.fillRect(x,y,b,b);c.strokeStyle=B.edge;c.lineWidth=1.6*S;c.strokeRect(x,y,b,b);
@@ -2754,7 +2772,7 @@ function scFont(){if(!SCQ.font){SCQ.font=1;try{const f=new FontFace('KKMag','url
  return SCQ.font===2?'KKMag, "UnifrakturMaguntia", serif':'Georgia, serif'}
 const scOn=()=>!!(S.wiki&&S.wiki.lk===1);
 // scripture-style text written around the word (original phrasing in the King James manner; real verses come with the KJV source)
-const SCPL=['Zion','Israel','Judah','Jerusalem','Bethel','Gilead','Sharon','the wilderness','Egypt','Jordan','the valley','the mountain','Babylon','the land'];
+const SCPL=['Zion','the holy land','Judah','Jerusalem','Bethel','Gilead','Sharon','the wilderness','Egypt','Jordan','the valley','the mountain','Babylon','the land'];
 const SCN2=['way','house','seed','gate','path','horn','cup','tent','field','vine','heart','hand','name','light'];
 const SCT=['And the {w} was upon the face of {p}, and they knew it not.','Blessed is the man that seeketh the {w}: for he shall not be moved.','Hear, O {p}, the {w} of thy fathers, and turn not from it.',
  'For the {w} endureth unto all generations, and the {n} thereof shall not fail.','And it came to pass in those days, that the {w} went forth into {p}.','Thy {w} is a lamp unto the {n} of thy servant.',
@@ -2773,7 +2791,7 @@ function scGen(word,R){const out=[],w=String(word||'word').toLowerCase().replace
 // ---- King James text (Scripture text › King James). The whole King James Version (public domain, from eBible.org; 66 books, 31,102 verses,
 // 1.3 MB gzipped) is fetched once per session, only when King James is picked: from this site, or from the KracKill$ repository, checked against
 // its SHA-256. Its words are indexed in small slices between frames. Each sung word then pulls a real passage that contains it. ----
-const KJV_BASE=['scripture/','https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/main/scripture/'],KJV_F=['kjv.txt.gz','3bf30b9228514fe2dcee2ef7900c7d9bf96308906286737af0efd3e16a47589e'];
+const KJV_BASE=['scripture/','https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/main/scripture/'],KJV_F=['kjv.txt.gz','8085040fb07c2f4e41356d7d9d9772b59d55d75d9b5f4182e98a9dbbb9582bb0'];
 const KJ={st:0,err:'',b:null,c:null,t:null,idx:null};// st: 0 idle, 1 fetching, 2 indexing, 3 ready, 4 failed
 const KJB={GEN:'Genesis',EXO:'Exodus',LEV:'Leviticus',NUM:'Numbers',DEU:'Deuteronomy',JOS:'Joshua',JDG:'Judges',RUT:'Ruth','1SA':'I Samuel','2SA':'II Samuel','1KI':'I Kings','2KI':'II Kings','1CH':'I Chronicles','2CH':'II Chronicles',EZR:'Ezra',NEH:'Nehemiah',EST:'Esther',JOB:'Job',PSA:'Psalm',PRO:'Proverbs',ECC:'Ecclesiastes',SOL:'Song of Solomon',ISA:'Isaiah',JER:'Jeremiah',LAM:'Lamentations',EZE:'Ezekiel',DAN:'Daniel',HOS:'Hosea',JOE:'Joel',AMO:'Amos',OBA:'Obadiah',JON:'Jonah',MIC:'Micah',NAH:'Nahum',HAB:'Habakkuk',ZEP:'Zephaniah',HAG:'Haggai',ZEC:'Zechariah',MAL:'Malachi',MAT:'Matthew',MAR:'Mark',LUK:'Luke',JOH:'John',ACT:'Acts',ROM:'Romans','1CO':'I Corinthians','2CO':'II Corinthians',GAL:'Galatians',EPH:'Ephesians',PHI:'Philippians',COL:'Colossians','1TH':'I Thessalonians','2TH':'II Thessalonians','1TI':'I Timothy','2TI':'II Timothy',TIT:'Titus',PHM:'Philemon',HEB:'Hebrews',JAM:'James','1PE':'I Peter','2PE':'II Peter','1JO':'I John','2JO':'II John','3JO':'III John',JUD:'Jude',REV:'Revelation'};
 function scStat(){const e=document.getElementById('scSt');if(!e)return;e.textContent=KJ.st===1?'Fetching the King James text (1.3 MB, once per session)…':KJ.st===2?'Indexing the King James text…':KJ.st===3?'King James text ready: '+KJ.t.length.toLocaleString()+' verses. Words it does not have use written lines.':KJ.st===4?'Could not load the King James text ('+KJ.err+'); written lines are used. Pick King James again to retry.':''}
@@ -2791,40 +2809,53 @@ function scKJV(word,R){if(KJ.st!==3){if(!KJ.st)kjLoad();return null}const w=Stri
  const id=ids[Math.floor(R()*ids.length)],bk=KJ.b[id];let s0=id;for(let k=Math.floor(R()*3);k>0&&s0>0&&KJ.b[s0-1]===bk;k--)s0--;
  const out=[];for(let i=s0;i<KJ.t.length&&KJ.b[i]===bk&&out.length<40;i++){const t=KJ.t[i];out.push(out.length?t:t.replace(/^¶\s*/,''))}
  return{ref:(KJB[bk]||bk)+' '+scRom(KJ.c[s0]),text:out.join(' ').replace(/\s+/g,' ').trim(),hw}}
-function scText(word,R){const k=typeof scKJV==='function'&&S.wiki.sc.src===1?scKJV(word,R):null;return k||scGen(word,R)}
+function scText(word,R){if(/^israel/i.test(String(word||'')))word='land';// the word is shown as 'holy land' on these pages
+const k=typeof scKJV==='function'&&S.wiki.sc.src===1?scKJV(word,R):null;return k||scGen(word,R)}
 // colours: Traditional, Theme or Palette, re-rolled every Colour change cuts
 function scPal(roll){const sc=S.wiki.sc,base=sc.col===1?(TPAL[S.theme]||SCPAL[0]):sc.col===2?S.pal:SCPAL[0],R=wkR(((roll+3)*40503)>>>0),a=base.slice(0,6);while(a.length<6)a.push(base[a.length%base.length]);
  if(roll>0)for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function scV(k,d){const v=P[k];return Number.isFinite(v)?v:d}
 // one cut: border set (cached), then text and initial, placed so the gold word sits at the frame's centre
 function scPage(L,W,H,word,seed,zoom,slot,ex){const o=WKL[L.id],x=o.x,sc=S.wiki.sc,R=wkR(seed),font=scFont(),k=1.5,PW=Math.round(W*k),PH=Math.round(H*k),
-  mo=n=>({bg:sc.bg,den:scV('sc_bden',.8),sub:scV('sc_subj',.5),camt:scV('sc_camt',.85),pal:scPal(n)}),cfg=[PW,PH,sc.bg,sc.col,S.theme,(S.pal||[]).join('')].join('|');
+  mo=n=>({bg:sc.bg,bs:sc.bs||0,den:scV('sc_bden',.8),sub:scV('sc_subj',.5),camt:scV('sc_camt',.85),pal:scPal(n)}),cfg=[PW,PH,sc.bg,sc.bs||0,sc.col,S.theme,(S.pal||[]).join('')].join('|');
  let opt,bm=null;o.scs=seed;
  if(!ex&&SCQ.off&&o.lb&&o.lb.cfg===cfg&&slot%4){opt={...mo(0),pal:o.lb.pal};bm=o.lb.bm}// no worker (older browsers): a new set every 4th cut, to stay smooth
  else if(ex||SCQ.off||!scWorker()){opt=mo(seed);const kk=cfg+'@'+seed;bm=scOrn(kk,PW,PH,seed,opt,true);o.lb={bm,pal:opt.pal,cfg}}// exports (and no worker): this page's own set, drawn now
  else{scFill(cfg,PW,PH,mo);const it=scPick(cfg);if(it)o.lb={bm:it.bm,pal:it.pal,cfg};// live: the next ready set; until one exists, the last stays up
   if(o.lb&&o.lb.cfg===cfg)bm=o.lb.bm;opt={...mo(0),pal:o.lb&&o.lb.cfg===cfg?o.lb.pal:scPal(0)}}
- const g=SCX.geom(PW,PH),Sg=g.S,fs=36*Sg*clamp(zoom,.3,3),lh=fs*1.24,T=scText(word,R),dark=sc.bg>=2,txt=dark?'#ece4cf':'#1e140a',red=dark?'#d9483a':'#b3241a';
+ const g=SCX.geom(PW,PH),Sg=g.S,fs=36*Sg*clamp(zoom,.3,3.75),lh=fs*1.24,T=scText(word,R),dark=sc.bg>=2,txt=dark?'#ece4cf':'#1e140a',red=dark?'#d9483a':'#b3241a';
  const yEnd=g.bot-fs*.35,il=Math.max(2,Math.min(Math.floor((g.bot-g.top)*.85/lh),Math.round(scV('sc_ini',6)+(R()*2-1)*Math.round(scV('sc_inv',1))))),iy=g.top+Math.max(lh*.45,36*Sg*.5),iz=lh*il-fs*.2;
- // lay the text out (positions only), then pick the occurrence of the word nearest a point near the page's middle
- x.font=fs+'px '+font;const sp=x.measureText(' ').width,lx=n=>n<il?g.mL+iz+12*Sg:g.mL,wd0=String(T.hw||word).toLowerCase().replace(/[^a-z0-9'’-]/g,'');
- const lay=text=>{const words=text.slice(1).split(' '),all=text.split(' '),runs=[];let line=0,y=g.top+Math.max(lh*1.18,36*Sg*.5+fs*.95),xx=lx(0),para=0;
-  for(let i=0;i<words.length*3&&y<yEnd;i++){const t=i<words.length?words[i]:all[(i-words.length)%all.length];
-   if(t==='¶'){if(xx+fs*.6>g.x1){line++;y+=lh;xx=lx(line);if(y>=yEnd)break}runs.push({t,x:xx,y,c:para++%2?opt.pal[0]:red});xx+=x.measureText('¶ ').width;continue}
-   const w=x.measureText(t).width;if(xx+w>g.x1){line++;y+=lh;xx=lx(line);if(y>=yEnd)break}
-   const bare=t.replace(/[^\w'’-]/g,'');runs.push({t,x:xx,y,w,bare,c:/^LORD/.test(t)?red:txt,hit:!!wd0&&bare.toLowerCase()===wd0});xx+=w+sp}return runs};
+ // lay the text out (positions only), then pick the occurrence of the word nearest a point near the page's middle; that word is then set larger
+ // (Word size), on a coloured ground with a gold frame (Word ground), and the page is laid out again around it, its line given the extra room
+ x.font=fs+'px '+font;const sp=x.measureText(' ').width,lx=n=>n<il?g.mL+iz+12*Sg:g.mL,wd0=String(T.hw||word).toLowerCase().replace(/[^a-z0-9'’-]/g,''),
+  wg=sc.wg!==0,pad=wg?fs*.24:0;let WK=clamp(scV('sc_wsz',1.7),1,3);
+ const lay=(text,big)=>{const words=text.slice(1).split(' '),all=text.split(' '),runs=[];let line=0,xx=lx(0),para=0,cur=[],y=g.top+Math.max(lh*1.18,36*Sg*.5+fs*.95),done=false;
+  const close=()=>{const hb=cur.some(r=>r.big),yb=y+(hb?(WK-1)*fs*.78+pad*.6:0);if(yb>=yEnd){done=true;return}for(const r of cur){r.y=yb;runs.push(r)}y=yb+lh+(hb?(WK-1)*fs*.26+pad*.6:0);cur=[];line++;xx=lx(line)};
+  for(let i=0;i<words.length*3&&!done;i++){const t=i<words.length?words[i]:all[(i-words.length)%all.length];
+   if(t==='¶'){x.font=fs+'px '+font;if(xx+fs*.6>g.x1){close();if(done)break}cur.push({t,x:xx,c:para++%2?opt.pal[0]:red,i});xx+=x.measureText('¶ ').width;continue}
+   const bare=t.replace(/[^\w'’-]/g,''),bg=i===big;let w,wr=0,rest='';
+   if(bg){rest=t.slice(t.indexOf(bare)+bare.length);x.font=(fs*WK)+'px '+font;w=x.measureText(bare).width;x.font=fs+'px '+font;wr=x.measureText(rest).width}else{x.font=fs+'px '+font;w=x.measureText(t).width}
+   const tot=w+wr+(bg?pad*2:0);if(xx+tot>g.x1&&cur.length){close();if(done)break}
+   cur.push({t,x:xx+(bg?pad:0),w,bare,rest,wr,big:bg,i,c:/^LORD/.test(t)?red:txt,hit:!!wd0&&bare.toLowerCase()===wd0});xx+=tot+sp}
+  if(cur.length&&!done)close();return runs};
+ const lim=yEnd-(WK-1)*fs*1.05-pad*1.5,tx=PW*(.5+(R()-.5)*.36),ty=PH*(.5+(R()-.5)*.3),near=rs=>{let b=null,bd=1e18;for(const r of rs)if(r.hit&&r.y<lim){const d=(r.x+r.w/2-tx)**2+(r.y-fs*.3-ty)**2;if(d<bd){bd=d;b=r}}return b};
  // the word must be in the page: if the text has none of it, a line with the word goes in near the middle and the page is laid out again
- let runs=lay(T.text);if(wd0&&!runs.some(r=>r.hit)){const ws=T.text.split(' '),m=Math.floor(ws.length*.3);ws.splice(m,0,'Blessed','be','the',String(word).replace(/[^\w'’-]/g,'')+'.');T.text=ws.join(' ');runs=lay(T.text)}
- const tx=PW*(.5+(R()-.5)*.36),ty=PH*(.5+(R()-.5)*.3);let best=null,bd=1e18;for(const r of runs)if(r.hit){const d=(r.x+r.w/2-tx)**2+(r.y-fs*.3-ty)**2;if(d<bd){bd=d;best=r}}
- const ox=Math.round(W/2-(best?best.x+best.w/2:PW/2)),oy=Math.round(H/2-(best?best.y-fs*.3:PH/2));
+ let runs=lay(T.text,-1);if(wd0&&!runs.some(r=>r.hit&&r.y<lim)){const ws=T.text.split(' '),fit=runs.filter(r=>r.y<lim&&r.i!=null),m=fit.length?fit[Math.floor(fit.length*.5)].i+1:Math.floor(ws.length*.3);ws.splice(m,0,'Blessed','be','the',String(word).replace(/[^\w'’-]/g,'')+'.');T.text=ws.join(' ');runs=lay(T.text,-1)}
+ let best=near(runs);if(best){x.font=fs+'px '+font;WK=Math.max(1,Math.min(WK,(g.x1-g.mL-pad*2)*.92/Math.max(1,x.measureText(best.bare).width)));const r2=lay(T.text,best.i),b2=r2.find(r=>r.i===best.i);if(b2){runs=r2;best=b2}}
+ const bfs=best&&best.big?fs*WK:fs;
+ const ox=Math.round(W/2-(best?best.x+best.w/2:PW/2)),oy=Math.round(H/2-(best?best.y-bfs*.3:PH/2));
  // draw: paper beyond the page, the border set, then the text layer, skipping what is off screen
  x.setTransform(1,0,0,1,0,0);x.fillStyle=sc.bg===0?'#e3cc9b':sc.bg===1?'#fbf8f1':'#000';x.fillRect(0,0,W,H);if(bm)x.drawImage(bm,ox,oy,PW,PH);
  x.translate(ox,oy);x.textBaseline='alphabetic';
  if(g.top+lh*.45<H-oy&&iy+iz>-oy)SCX.initial(x,seed^0x5bd1,opt,T.text.charAt(0).toUpperCase(),g.mL,iy,iz,font,Sg);
  const rf=36*Sg;x.font=rf+'px '+font;x.fillStyle=red;x.fillText(T.ref,g.mL,g.top+rf*.15);
- for(const r of runs){if(r.y<-oy-lh||r.y-lh>H-oy||r.x>W-ox||r.x+(r.w||fs)<-ox)continue;x.font=fs+'px '+font;
-  if(r===best)SCX.goldWord(x,r.bare,r.x,r.y,fs,Sg),r.t.length>r.bare.length&&(x.fillStyle=txt,x.fillText(r.t.slice(r.bare.length),r.x+x.measureText(r.bare).width,r.y));else{x.fillStyle=r.c;x.fillText(r.t,r.x,r.y)}}
- const lr=runs[runs.length-1];if(lr&&lr.y<g.bot&&lr.x+(lr.w||0)<g.x1-40*Sg)SCX.band(x,lr.x+(lr.w||0)+8*Sg,g.x1,lr.y-fs*.62,fs*.4,Sg,seed^77,opt);
+ for(const r of runs){if(r.y<-oy-lh*WK||r.y-lh*WK>H-oy||r.x>W-ox||r.x+(r.w||fs)+(r.wr||0)<-ox)continue;x.font=fs+'px '+font;
+  if(r===best){if(r.big){if(wg){const a=bfs*.8,d=bfs*.28,gx=r.x-pad,gy=r.y-a-pad*.5,gw=r.w+pad*2,gh=a+d+pad;x.fillStyle=opt.pal[0];x.fillRect(gx,gy,gw,gh);
+    const G=x.createLinearGradient(gx,gy,gx+gw,gy+gh);G.addColorStop(0,'#fff1a8');G.addColorStop(.3,'#e2b43c');G.addColorStop(.55,'#f7dc79');G.addColorStop(1,'#a8721a');x.lineWidth=Math.max(2,fs*.07);x.strokeStyle=G;x.strokeRect(gx,gy,gw,gh);x.lineWidth=Math.max(1,fs*.02);x.strokeStyle='#4a2e08';x.strokeRect(gx-x.lineWidth*2,gy-x.lineWidth*2,gw+x.lineWidth*4,gh+x.lineWidth*4)}
+    x.font=bfs+'px '+font;SCX.goldWord(x,r.bare,r.x,r.y,bfs,Sg);x.font=fs+'px '+font;if(r.rest){x.fillStyle=txt;x.fillText(r.rest,r.x+r.w+pad,r.y)}}
+   else{SCX.goldWord(x,r.bare,r.x,r.y,fs,Sg);if(r.t.length>r.bare.length){x.fillStyle=txt;x.fillText(r.t.slice(r.bare.length),r.x+x.measureText(r.bare).width,r.y)}}}
+  else{x.fillStyle=r.c;x.fillText(r.t,r.x,r.y)}}
+ const lr=runs[runs.length-1],le=lr?lr.x+(lr.w||0)+(lr.big?pad+(lr.wr||0):0)+8*Sg+(lr.big?pad:0):0;if(lr&&lr.y<g.bot&&le<g.x1-40*Sg)SCX.band(x,le,g.x1,lr.y-fs*.62,fs*.4,Sg,seed^77,opt);
  x.setTransform(1,0,0,1,0,0)}
 // the finishing pass: zoom/drift/shake like the Wiki page, then gold shimmer, ink bleed (never on gold) and aged paper reseeded every frame.
 // The paper (folds, grain and fibres, stains, mottling and foxing) is baked once into a tiling texture per renderer; each frame reads it at a new
@@ -2878,7 +2909,9 @@ function scTab(el){const sc=S.wiki.sc;const segRow=(lab,opts,get,set,tip)=>{cons
  segRow('Colors',[[0,'Traditional'],[1,'Theme'],[2,'Palette']],()=>sc.col,v=>sc.col=v,'Traditional: lapis blue, rose, vermilion and green. Theme and Palette use the app theme’s or your palette’s colors');
  segRow('Scripture text',[[0,'Written'],[1,'King James']],()=>sc.src,v=>{sc.src=v;if(v)kjLoad()},'Written: lines in the King James manner composed around the sung word. King James: real passages (King James Version, public domain) that contain the word; words it does not have use written lines');
  if(sc.src===1){const st=mk('div','hint');st.id='scSt';el.appendChild(st);scStat()}
- ['wk_zoom','wk_cut','sc_ini','sc_inv','sc_camt','sc_bden','sc_subj','sc_shim','sc_age','sc_bleed'].forEach(k=>el.appendChild(varRow(k)))}
+ segRow('Border style',[[0,'Foliage'],[1,'Crusade'],[2,'Mixed']],()=>sc.bs||0,v=>sc.bs=v,'Crusade sets heraldic arms (a shield with a cross over crossed swords) in the border medallion places; Mixed uses both');
+ segRow('Word ground',[[1,'Color'],[0,'None']],()=>sc.wg===0?0:1,v=>sc.wg=v,'Color sets the gold word on a painted ground with a gold frame, so it holds up under heavy effects');
+ ['wk_zoom','sc_wsz','wk_cut','sc_ini','sc_inv','sc_camt','sc_bden','sc_subj','sc_shim','sc_age','sc_bleed'].forEach(k=>el.appendChild(varRow(k)))}
 function scLook(el){const w=S.wiki,r=mk('div','krow'),h=mk('b');h.textContent='Page look';const g=mk('span','seg');
  [[0,'Encyclopedia'],[1,'Scripture']].forEach(([v,n])=>{const b=mk('button');b.type='button';b.textContent=n;const on=(w.lk||0)===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{w.lk=v;if(v)scFont();refreshMod('mVars')};g.appendChild(b)});
  r.title='Encyclopedia: Wikipedia-style pages with the word marked. Scripture: an illuminated manuscript page with the word in gold leaf';r.append(h,g);el.appendChild(r)}
@@ -5026,7 +5059,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 16:54 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 18:17 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
