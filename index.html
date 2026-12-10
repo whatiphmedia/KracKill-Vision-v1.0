@@ -2598,7 +2598,7 @@ const CL=k=>R()<camt?k:(R()<.5?gold(0,0,40*S,40*S):(dark?'#2a2218':'#eadcbc'));
 function edge(w){c.lineWidth=w*S;c.strokeStyle=ink;c.stroke()}
 function lyOf(seed,v){return v===1?((seed>>>5)&1):0}
 function geom(W,H,v,ly){const S=Math.min(W/1400,H/800);v=v||0;ly=ly||0;let g={S,mL:280*S,mR:140*S,top:120*S,bot:H-168*S,barW:28,barX:240*S,x1:W-140*S,W,H,v,ly};
- if(v===1){g.cols=ly===0?[{x0:175*S,x1:W/2-80*S},{x0:W/2+80*S,x1:W-175*S}]:[{x0:175*S,x1:W-440*S}];g.top=ly===0?250*S:175*S;g.bot=H-(ly===0?150:160)*S;g.mL=g.cols[0].x0;g.x1=g.cols[0].x1}
+ if(v===1){g.cols=ly===0?[{x0:175*S,x1:W/2-225*S},{x0:W/2+225*S,x1:W-175*S}]:[{x0:175*S,x1:W-440*S}];g.top=175*S;g.bot=H-(ly===0?150:215)*S;g.mL=g.cols[0].x0;g.x1=g.cols[0].x1}
  else g.cols=[{x0:g.mL,x1:g.x1}];return g}
 function setup(ctx,seed,W,H,o){c=ctx;R=rng(seed);LF=leaf;const g=geom(W,H,o.v,o.ly);S=g.S;dark=o.bg>=2?1:0;ink=dark?'#d8c08a':'#2c1c0c';camt=o.camt;
  const p=o.pal;P={blue:p[0],rose:p[1],red:p[2],green:p[3],blue2:p[4],green2:p[5]};cols=[P.blue,P.rose,P.green,P.blue2];return g}
@@ -2737,17 +2737,16 @@ function fern(x,y,a,len,dir,col){let px=x,py=y,an=a;const st=5*S,n=Math.max(6,Ma
 function thorn(x,y,a,s,fill){c.save();c.translate(x,y);c.rotate(a);c.scale(s*S,s*S);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(6,-2,9,-8);c.quadraticCurveTo(11,-3,15,-3.5);
  c.lineTo(23,0);c.lineTo(15,3.5);c.quadraticCurveTo(11,3,9,8);c.quadraticCurveTo(6,2,0,0);c.closePath();c.fillStyle=fill;c.fill();c.lineWidth=1.2/s;c.strokeStyle=ink;c.stroke();c.restore()}
 // a great sword standing upright: crown, pommel, wrapped grip, flared guard, blade with fuller
-function bigSword(x,y0,y1,w,crown){const bw=w*S,len=y1-y0,gy=y0+len*.2,steel=c.createLinearGradient(x-bw,0,x+bw,0);steel.addColorStop(0,'#8e959c');steel.addColorStop(.45,'#f2f3f4');steel.addColorStop(.55,'#cdd1d5');steel.addColorStop(1,'#7c838a');
+function bigSword(x,y0,y1,w,cr){const bw=w*S,len=y1-y0,gy=y0+len*.34,steel=c.createLinearGradient(x-bw,0,x+bw,0);steel.addColorStop(0,'#8e959c');steel.addColorStop(.45,'#f2f3f4');steel.addColorStop(.55,'#cdd1d5');steel.addColorStop(1,'#7c838a');
  c.beginPath();c.moveTo(x-bw/2,gy);c.lineTo(x+bw/2,gy);c.lineTo(x+bw*.42,y1-bw*1.6);c.lineTo(x,y1);c.lineTo(x-bw*.42,y1-bw*1.6);c.closePath();c.fillStyle=steel;c.fill();edge(1.4);
  c.beginPath();c.moveTo(x,gy+bw*.4);c.lineTo(x,y1-bw*2.2);c.lineWidth=1.4*S;c.strokeStyle='rgba(70,76,84,.8)';c.stroke();
- const gw=bw*4.2,gh=bw*.55,G=gold(x-gw/2,gy-gh,x+gw/2,gy+gh);c.beginPath();c.moveTo(x-gw/2+gh,gy-gh/2);c.lineTo(x+gw/2-gh,gy-gh/2);c.quadraticCurveTo(x+gw/2,gy-gh*1.6,x+gw/2+gh*.4,gy-gh*.2);c.quadraticCurveTo(x+gw/2,gy+gh*1.6,x+gw/2-gh,gy+gh/2);
+ const gw=bw*5.2,gh=bw*.62,G=gold(x-gw/2,gy-gh,x+gw/2,gy+gh);c.beginPath();c.moveTo(x-gw/2+gh,gy-gh/2);c.lineTo(x+gw/2-gh,gy-gh/2);c.quadraticCurveTo(x+gw/2,gy-gh*1.6,x+gw/2+gh*.4,gy-gh*.2);c.quadraticCurveTo(x+gw/2,gy+gh*1.6,x+gw/2-gh,gy+gh/2);
  c.lineTo(x-gw/2+gh,gy+gh/2);c.quadraticCurveTo(x-gw/2,gy+gh*1.6,x-gw/2-gh*.4,gy-gh*.2);c.quadraticCurveTo(x-gw/2,gy-gh*1.6,x-gw/2+gh,gy-gh/2);c.closePath();c.fillStyle=G;c.fill();edge(1.2);
  c.beginPath();c.moveTo(x,gy);c.lineTo(x+bw*.7,gy+bw*.9);c.lineTo(x,gy+bw*1.9);c.lineTo(x-bw*.7,gy+bw*.9);c.closePath();c.fillStyle=G;c.fill();edge(1);
- const py=y0+len*.06,gr0=gy-gh/2;c.fillStyle=B.brown;c.fillRect(x-bw*.32,py,bw*.64,gr0-py);c.strokeStyle=ink;c.lineWidth=1*S;c.strokeRect(x-bw*.32,py,bw*.64,gr0-py);
+ const py=y0+len*.1,gr0=gy-gh/2;c.fillStyle=B.brown;c.fillRect(x-bw*.32,py,bw*.64,gr0-py);c.strokeStyle=ink;c.lineWidth=1*S;c.strokeRect(x-bw*.32,py,bw*.64,gr0-py);
  c.beginPath();for(let q=py+bw*.3;q<gr0;q+=bw*.42){c.moveTo(x-bw*.32,q);c.lineTo(x+bw*.32,q+bw*.25)}c.lineWidth=1*S;c.strokeStyle='rgba(0,0,0,.45)';c.stroke();
- c.beginPath();c.arc(x,py-bw*.35,bw*.62,0,7);c.fillStyle=gold(x-bw,py-bw,x+bw,py+bw);c.fill();edge(1.2);c.beginPath();c.arc(x,py-bw*.35,bw*.25,0,7);c.fillStyle=CL(P.red);c.fill();
- if(crown){const cy=py-bw*1.05,cw=bw*1.9;c.beginPath();c.moveTo(x-cw/2,cy);c.lineTo(x+cw/2,cy);c.lineTo(x+cw/2,cy-bw*.6);for(let i=2;i>=-2;i--){c.lineTo(x+i*cw/4,cy-bw*(i%2?1.05:1.45));c.lineTo(x+(i-.5)*cw/4,cy-bw*.75)}
-  c.lineTo(x-cw/2,cy-bw*.6);c.closePath();c.fillStyle=gold(x-cw/2,cy-bw*1.5,x+cw/2,cy);c.fill();edge(1.2);for(let i=-2;i<=2;i+=2)bez(x+i*cw/4,cy-bw*(i%2?1.05:1.45),2.2)}}
+ c.beginPath();c.arc(x,py-bw*.45,bw*.82,0,7);c.fillStyle=gold(x-bw,py-bw*1.3,x+bw,py+bw*.4);c.fill();edge(1.3);c.beginPath();c.arc(x,py-bw*.45,bw*.36,0,7);c.fillStyle=CL(P.red);c.fill();edge(.8);
+ if(cr)crown(x,py-bw*1.15,bw*2.6)}
 // kite shield with a charge and a gold rim
 function kite(x,y,w,h){const p=()=>{c.beginPath();c.moveTo(x-w/2,y-h*.42);c.quadraticCurveTo(x,y-h*.56,x+w/2,y-h*.42);c.quadraticCurveTo(x+w*.52,y+h*.05,x,y+h/2);c.quadraticCurveTo(x-w*.52,y+h*.05,x-w/2,y-h*.42);c.closePath()};
  const k=Math.floor(R()*3),field=[P.red,P.blue,B.white][k],ch=[B.white,gold(x-w/2,y-h/2,x+w/2,y+h/2),P.red][k];p();c.fillStyle=field;c.fill();c.save();p();c.clip();c.fillStyle=ch;
@@ -2785,31 +2784,85 @@ function hare(x,y,s){s*=S;const d=R()<.5?-1:1,col='#8a6a46';c.beginPath();c.elli
  for(const k of [0,1]){c.beginPath();c.ellipse(x-d*(s*.2+k*s*.06),y-s*.56,s*.03,s*.14,d*(.2+k*.25),0,7);c.fillStyle=col;c.fill();edge(.9)}c.beginPath();c.arc(x+d*s*.24,y-s*.24,s*.05,0,7);c.fillStyle=B.white;c.fill();edge(.8);
  c.beginPath();c.arc(x-d*s*.26,y-s*.36,s*.014,0,7);c.fillStyle='#111';c.fill()}
 const THK=[knightFig,tent,castle,knightFig,tent],THF=[dragon,castle,tree,hare,bird,peacock];
-// one corner cluster of embossed broad leaves and a fern (Knight); qx,qy give which way into the page
-function kCorner(x,y,qx,qy,den){const base=Math.atan2(qy,qx),col=CL(pick([P.green,P.green2,'#6b7a3a'])),col2=CL(pick([P.green,'#7a6a3a',P.green2]));
- fern(x+qx*8*S,y+qy*30*S,Math.atan2(qy,0)+qx*qy*.25,150,qx*qy>0?-1:1,col2);fern(x+qx*30*S,y+qy*8*S,Math.atan2(0,qx)-qx*qy*.25,150,qx*qy>0?1:-1,col2);
- broad(x,y,Math.atan2(0,qx)+qy*qx*.18,2.7,col);broad(x,y,Math.atan2(qy,0)-qy*qx*.18,2.7,col2);broad(x,y,base,2.3,col);if(den>.3){broad(x+qx*20*S,y+qy*20*S,base+.5,1.7,col2);broad(x+qx*20*S,y+qy*20*S,base-.5,1.7,col)}
- c.beginPath();c.arc(x,y,11*S,0,7);c.fillStyle=gold(x-11*S,y-11*S,x+11*S,y+11*S);c.fill();c.lineWidth=2*S;c.strokeStyle=B.edge;c.stroke();c.beginPath();c.arc(x,y,5*S,0,7);c.fillStyle=CL(P.red);c.fill()}
+
+// heraldic acanthus (Knight): a serrated, lobed leaflet, and a scrolling stem full of them that curls into a volute
+function acLeaf(x,y,a,s,col){c.save();c.translate(x,y);c.rotate(a);c.scale(s*S,s*S);c.beginPath();c.moveTo(0,0);
+ c.bezierCurveTo(2,-6,6,-9.5,11,-9);c.quadraticCurveTo(13.5,-8.2,14.5,-9.6);c.bezierCurveTo(17,-13,22,-12.5,25,-9.8);c.quadraticCurveTo(27,-8.6,28.5,-9.4);
+ c.bezierCurveTo(33,-10.5,38,-7,38.5,-3.2);c.bezierCurveTo(38.8,-.6,36.5,.8,34.5,-.4);c.bezierCurveTo(28,3.2,18,4.2,10,3.2);c.quadraticCurveTo(4,2.4,0,0);c.closePath();
+ c.fillStyle=col;c.fill();c.lineJoin='round';c.lineWidth=1.2/s;c.strokeStyle=ink;c.stroke();
+ c.beginPath();c.moveTo(1.5,0);c.bezierCurveTo(12,-2.5,26,-3.5,35.5,-2.6);c.moveTo(11,-1.4);c.quadraticCurveTo(12,-4.5,12.5,-7.2);c.moveTo(20,-2.6);c.quadraticCurveTo(21.5,-6,22,-9.4);c.moveTo(29,-2.9);c.quadraticCurveTo(30.5,-5.2,31,-7.4);
+ c.lineWidth=.85/s;c.strokeStyle='rgba(0,0,0,.4)';c.stroke();c.beginPath();c.moveTo(3,-1);c.bezierCurveTo(13,-4.6,26,-5.2,35,-4);c.lineWidth=.8/s;c.strokeStyle='rgba(255,250,230,.55)';c.stroke();c.restore()}
+function acScroll(x,y,a,len,dir,col,col2){let px=x,py=y,an=a;const st=4*S,n=Math.max(8,Math.floor(len*S/st)),pts=[];
+ for(let i=0;i<n;i++){const t=i/n;an+=dir*(.006+t*t*t*.42);px+=Math.cos(an)*st;py+=Math.sin(an)*st;pts.push([px,py,an,t])}
+ c.beginPath();c.moveTo(x,y);pts.forEach(p=>c.lineTo(p[0],p[1]));c.lineCap='round';c.lineWidth=6*S;c.strokeStyle=ink;c.stroke();c.lineWidth=3.4*S;c.strokeStyle=col2||col;c.stroke();
+ c.beginPath();c.moveTo(x,y);pts.forEach(p=>c.lineTo(p[0]-1*S,p[1]-1*S));c.lineWidth=1*S;c.strokeStyle='rgba(255,250,230,.5)';c.stroke();
+ for(let i=2,k=0;i<pts.length-4;i+=5,k++){const p=pts[i],sz=(1-p[3])*1.7+.6,o=-dir;acLeaf(p[0],p[1],p[2]+o*(.78+.2*Math.sin(k*1.7)),sz,col);if(k%2)acLeaf(p[0],p[1],p[2]+dir*1.0,sz*.65,col2||col)}
+ const e=pts[pts.length-1];acLeaf(e[0],e[1],e[2]+dir*.4,.55,col);bez(e[0],e[1],3)}
+// a royal crown: velvet cap under pearled arches, an orb and cross; a curved band with pearl rims and cabochon gems; fleurs-de-lis and crosses pattée
+// along its top. y is the bottom of the band at the front, w its width
+function fleur(x,y,s,G){c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x+s*.28,y-s*.55,x+s*.12,y-s*.2);c.lineTo(x+s*.08,y);c.lineTo(x-s*.08,y);c.lineTo(x-s*.12,y-s*.2);c.quadraticCurveTo(x-s*.28,y-s*.55,x,y-s);c.closePath();
+ for(const d of [-1,1]){c.moveTo(x+d*s*.1,y-s*.18);c.quadraticCurveTo(x+d*s*.55,y-s*.62,x+d*s*.42,y-s*.25);c.quadraticCurveTo(x+d*s*.36,y-s*.06,x+d*s*.08,y-s*.05)}c.fillStyle=G;c.fill();edge(1);c.fillRect(x-s*.2,y-s*.2,s*.4,s*.08);c.strokeRect(x-s*.2,y-s*.2,s*.4,s*.08)}
+function pattee(x,y,s,G){c.beginPath();for(let k=0;k<4;k++){const a=k*Math.PI/2-Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),px=-sa,py=ca;c.moveTo(x+ca*s*.12+px*s*.08,y-s*.5+sa*s*.12+py*s*.08);c.lineTo(x+ca*s*.5+px*s*.22,y-s*.5+sa*s*.5+py*s*.22);c.lineTo(x+ca*s*.5-px*s*.22,y-s*.5+sa*s*.5-py*s*.22);c.lineTo(x+ca*s*.12-px*s*.08,y-s*.5+sa*s*.12-py*s*.08)}
+ c.fillStyle=G;c.fill();edge(.9);c.beginPath();c.arc(x,y-s*.5,s*.13,0,7);c.fillStyle=G;c.fill();edge(.8)}
+function crown(x,y,w){const bh=w*.2,cv=w*.07,top=y-bh,ah=w*.72,G=gold(x-w/2,y-ah,x+w/2,y),pearl=(px,py,r)=>{c.beginPath();c.arc(px,py,r,0,7);c.fillStyle='#f7f3ea';c.fill();c.lineWidth=.6*S;c.strokeStyle='rgba(60,40,20,.7)';c.stroke()};
+ // velvet cap and arches
+ c.beginPath();c.moveTo(x-w*.42,top+cv*.6);c.bezierCurveTo(x-w*.44,top-ah*.85,x+w*.44,top-ah*.85,x+w*.42,top+cv*.6);c.closePath();const V=c.createLinearGradient(x-w/2,0,x+w/2,0);V.addColorStop(0,'#5a0d10');V.addColorStop(.5,'#a3161c');V.addColorStop(1,'#4a0a0c');c.fillStyle=V;c.fill();edge(1);
+ for(const sx of [-1,1]){c.beginPath();c.moveTo(x+sx*w*.4,top+cv*.4);c.bezierCurveTo(x+sx*w*.44,top-ah*.62,x+sx*w*.14,top-ah*.86,x,top-ah*.8);c.lineWidth=4.4*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=3*S;c.strokeStyle=G;c.stroke();
+  for(let t=.12;t<.95;t+=.11){const u=1-t,bx=u*u*u*(x+sx*w*.4)+3*u*u*t*(x+sx*w*.44)+3*u*t*t*(x+sx*w*.14)+t*t*t*x,by=u*u*u*(top+cv*.4)+3*u*u*t*(top-ah*.62)+3*u*t*t*(top-ah*.86)+t*t*t*(top-ah*.8);pearl(bx,by,w*.022)}}
+ c.beginPath();c.moveTo(x,top+cv*.2);c.lineTo(x,top-ah*.8);c.lineWidth=3*S;c.strokeStyle=G;c.stroke();
+ // orb and cross
+ const oy=top-ah*.8-w*.06;c.beginPath();c.arc(x,oy,w*.075,0,7);c.fillStyle=G;c.fill();edge(1);c.beginPath();c.moveTo(x-w*.075,oy);c.lineTo(x+w*.075,oy);c.lineWidth=1.4*S;c.strokeStyle=B.edge;c.stroke();pattee(x,oy-w*.07,w*.16,G);
+ // points: fleurs-de-lis and crosses pattée along the band top
+ for(let i=-2;i<=2;i++){const px=x+i*w*.21,py=top+cv*(1-Math.pow(i/2.4,2))*.9;if(i%2)pattee(px,py,w*.17,G);else fleur(px,py,w*.2,G)}
+ // the band, curved toward the viewer, with pearl rims and gems
+ c.beginPath();c.moveTo(x-w/2,top);c.quadraticCurveTo(x,top+cv*2,x+w/2,top);c.lineTo(x+w/2,y);c.quadraticCurveTo(x,y+cv*2,x-w/2,y);c.closePath();const BG=c.createLinearGradient(x-w/2,0,x+w/2,0);
+ BG.addColorStop(0,'#8a5a10');BG.addColorStop(.18,'#e2b43c');BG.addColorStop(.42,'#fff1a8');BG.addColorStop(.6,'#f2cf62');BG.addColorStop(.85,'#b8841f');BG.addColorStop(1,'#7a4d0c');c.fillStyle=BG;c.fill();edge(1.4);
+ for(let t=-.47;t<=.47;t+=.047){const k=1-Math.pow(t/.5,2);pearl(x+t*w,top+cv*k*1.0+w*.012,w*.016);pearl(x+t*w,y+cv*k*1.0-w*.014,w*.014)}
+ for(let i=-2;i<=2;i++){const gx=x+i*w*.2,gy=y-bh*.5+cv*(1-Math.pow(i/2.5,2))*.95,col=[CL(P.red),CL(P.blue),'#1f7a3a'][(i+3)%3];c.beginPath();c.ellipse(gx,gy,w*(i%2?.035:.05),bh*.26,0,0,7);c.fillStyle=col;c.fill();c.lineWidth=1.6*S;c.strokeStyle=B.edge;c.stroke();
+  c.beginPath();c.arc(gx-w*.012,gy-bh*.08,w*.009,0,7);c.fillStyle='rgba(255,255,255,.85)';c.fill()}}
+
+// the crest (Knight, centre layout): a tall panel with notched corners and an arched top, a crown on its peak, the sword running down through it,
+// and mirrored acanthus flowing out along both sides and sweeping out at the foot
+function panelPath(cx,yt,yb,hw,nr,pk){c.beginPath();c.moveTo(cx-hw+nr,yt);c.lineTo(cx-pk*1.2,yt);c.quadraticCurveTo(cx-pk*.4,yt,cx,yt-pk);c.quadraticCurveTo(cx+pk*.4,yt,cx+pk*1.2,yt);c.lineTo(cx+hw-nr,yt);
+ c.arc(cx+hw,yt,nr,Math.PI,Math.PI/2,true);c.lineTo(cx+hw-nr*0,yb-nr);c.arc(cx+hw,yb,nr,-Math.PI/2,-Math.PI,true);c.lineTo(cx-hw+nr,yb);c.arc(cx-hw,yb,nr,0,-Math.PI/2,true);c.lineTo(cx-hw,yt+nr);c.arc(cx-hw,yt,nr,Math.PI/2,0,true);c.closePath()}
+function crestFoliage(cx,yt,yb,hw,den,seed){const h=yb-yt,keep=R;
+ for(const sx of [-1,1]){R=rng(seed);const A=a=>sx>0?a:Math.PI-a,D=d=>sx>0?d:-d,X=dx=>cx+sx*(hw+dx);
+  const sp=[[0,0,-1.05,150,-1],[4,.22,-.35,165,-1],[4,.46,.05,150,1],[4,.7,.35,170,1],[0,1,.85,190,1]];
+  for(const [dx,ty,a,len,d] of sp){const c1=KC(),c2=KC();acScroll(X(dx*S),yt+h*ty,A(a),len*(.85+den*.25),D(d),c1,c2)}
+  for(let t=.08;t<.95;t+=.11){const c1=KC();acLeaf(X(2*S),yt+h*t,A((R()-.5)*.9),1.3+R()*.5,c1)}
+  const c1=KC(),c2=KC();acScroll(cx+sx*18*S,yb+16*S,A(.55),200*(.85+den*.25),D(1),c1,c2);acScroll(cx+sx*10*S,yb+30*S,A(1.25),140,D(1),c2,c1)}
+ R=keep}
+function crest(cx,yt,yb,hw,den,seed){crestFoliage(cx,yt,yb,hw,den,seed);
+ const nr=24*S,pk=30*S;panelPath(cx,yt,yb,hw,nr,pk);c.fillStyle='rgba(255,250,235,.35)';c.fill();c.lineWidth=7*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=5*S;c.strokeStyle=gold(cx-hw,yt,cx+hw,yb);c.stroke();
+ panelPath(cx,yt+12*S,yb-12*S,hw-12*S,nr*.7,pk*.7);c.lineWidth=2*S;c.strokeStyle=B.edge;c.stroke();
+ bigSword(cx,yt+26*S,yb+(c.canvas.height-yb)*.55,28,0);crown(cx,yt-pk+6*S,150*S)}
+// one corner cluster of acanthus scrolls (Knight); qx,qy give which way into the page
+function KC(){const r=R();return r<.48?gold(0,-20*S,0,20*S):r<.8?'#1f2f63':'#4a2a6e'}
+function kCorner(x,y,qx,qy,den){const base=Math.atan2(qy,qx),col=KC(),col2=KC(),sg=qx*qy>0?1:-1;
+ acScroll(x+qx*6*S,y+qy*6*S,Math.atan2(0,qx),170+den*40,sg,col,col2);acScroll(x+qx*6*S,y+qy*6*S,Math.atan2(qy,0),170+den*40,-sg,col2,col);
+ acScroll(x+qx*10*S,y+qy*10*S,base,110+den*30,sg,col,col2);if(den>.4)fern(x+qx*40*S,y+qy*40*S,base-sg*.6,90,-sg,col2);
+ for(const k of [-.5,.5])acLeaf(x,y,base+k,1.8,col);
+ c.beginPath();c.arc(x,y,11*S,0,7);c.fillStyle=gold(x-11*S,y-11*S,x+11*S,y+11*S);c.fill();c.lineWidth=2*S;c.strokeStyle=B.edge;c.stroke();c.beginPath();c.arc(x,y,5*S,0,7);c.fillStyle='#1f2f63';c.fill()}
 function frameLine(x0,y0,x1,y1){c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineCap='butt';c.lineWidth=6*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=4*S;c.strokeStyle=gold(x0,y0,x1,y1);c.stroke()}
 function ornKnight(W,H,o,g,den,sub){const fi=60*S,ins=14*S,open=Math.floor(R()*4),cn=[[fi,fi,1,1],[W-fi,fi,-1,1],[W-fi,H-fi,-1,-1],[fi,H-fi,1,-1]],gap=230*S;
  // double rule, broken at the open corner, ending there in a fern curl
  const side=(a,b,i)=>{const [ax,ay]=cn[a],[bx,by]=cn[b],L=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/L,uy=(by-ay)/L,s0=a===open?gap:0,s1=b===open?gap:0,nx=-uy,ny=ux;
   for(const d of [0,ins]){frameLine(ax+ux*s0+nx*d,ay+uy*s0+ny*d,bx-ux*s1+nx*d,by-uy*s1+ny*d)}
-  if(a===open)fern(ax+ux*s0,ay+uy*s0,Math.atan2(-uy,-ux),80,1,CL(P.green));if(b===open)fern(bx-ux*s1,by-uy*s1,Math.atan2(uy,ux),80,-1,CL(P.green));
+  if(a===open)acScroll(ax+ux*s0,ay+uy*s0,Math.atan2(-uy,-ux),90,1,KC(),KC());if(b===open)acScroll(bx-ux*s1,by-uy*s1,Math.atan2(uy,ux),90,-1,KC(),KC());
   // ferns lying along the inside of the rule, between the corners
   const n=Math.round(2+den*4);for(let k=0;k<n;k++){const t=(k+.5)/n,px=ax+(bx-ax)*t+nx*ins*1.6,py=ay+(by-ay)*t+ny*ins*1.6;if(t*L<s0+150*S||L-t*L<s1+150*S)continue;
-   const fw=k%2?1:-1,an=Math.atan2(uy,ux)+(k%2?Math.PI:0);fern(px,py,an,110+R()*50,fw*(a%2?1:-1),CL(pick([P.green,P.green2,'#6b7a3a'])));
-   if(den>.35){broad(px,py,Math.atan2(ny,nx)-.55,1.45+R()*.4,CL(pick([P.green,'#6b7a3a'])));broad(px,py,Math.atan2(ny,nx)+.55,1.45+R()*.4,CL(pick([P.green2,P.green])))}}};
+   const fw=k%2?1:-1,an=Math.atan2(uy,ux)+(k%2?Math.PI:0),c1=KC(),c2=KC();
+   if(R()<.2)fern(px,py,an,110+R()*40,fw,c1);else acScroll(px,py,an+fw*.15,120+R()*60,fw*(a%2?1:-1),c1,c2);if(den>.45)acLeaf(px,py,Math.atan2(ny,nx)+(R()-.5)*.8,1.6,c2)}};
  c.save();c.beginPath();c.rect(0,0,W,H);for(const q of g.cols)c.rect(q.x0-6*S,g.top-30*S,q.x1-q.x0+14*S,g.bot-g.top+24*S);c.clip('evenodd');
  side(0,1);side(1,2);side(2,3);side(3,0);for(let k=0;k<4;k++)if(k!==open)kCorner(cn[k][0],cn[k][1],cn[k][2],cn[k][3],den);c.restore();
  // the centre piece: a crowned sword between two columns, or a sword over a kite shield beside the text
- if(g.ly===0)bigSword(W/2,70*S,H-70*S,30,1);else{const sx=W-265*S;kite(sx,H*.5,230*S,430*S);bigSword(sx,80*S,H-85*S,24,R()<.5)}
- const slot=(x,y,r)=>{const q=R();if(q<.75)arms(x,y,r*1.5);else if(q<.88)fRound(x,y,r,THF);else roundel(x,y,r)};
+ if(g.ly===0){crest(W/2,fi+150*S,H-185*S,82*S,den,(R()*4294967296)>>>0)}else{const sx=W-265*S;kite(sx,H*.56,230*S,400*S);bigSword(sx,H*.17,H-80*S,26,1);if(R()<.6)crown(W*.42,fi+92*S,95*S)}
+ const slot=(x,y,r)=>{const q=R();if(q<.75){arms(x,y,r*1.5);if(R()<.4)crown(x,y-r*1.5*.9*S*.5-4*S,r*.9*S)}else if(q<.88)fRound(x,y,r,THF);else roundel(x,y,r)};
  const cs=Math.min(1,sub*1.7);
  if(R()<cs)slot(fi+(g.cols[0].x0-fi)/2,H*.5,46);
  if(g.ly===0){if(R()<cs)slot(W-fi-(g.cols[0].x0-fi)/2,H*.5,46)}else if(R()<cs)slot(W*.34,(fi+g.top)/2+6*S,34);
  if(R()<cs*.8)slot(W*.5+(g.ly===0?-300*S:-60*S),H-(fi+H-g.bot)/2+2*S,36);
- if(g.ly===1&&R()<sub)scene(g.cols[0].x0+60*S,g.bot+18*S,(g.cols[0].x1-g.cols[0].x0)*.55,H-fi-ins*2-g.bot-26*S,THK)}
+ if(g.ly===1&&R()<Math.max(sub,.5))scene(g.cols[0].x0+40*S,g.bot+22*S,(g.cols[0].x1-g.cols[0].x0)*.62,H-fi-ins*2-g.bot-36*S,THK)}
 function fRound(x,y,r,TH){c.save();c.beginPath();c.arc(x,y,r*S,0,7);c.clip();sky(x-r*S,y-r*S,2*r*S,2*r*S,y+r*S*.45);const f=pick(TH);f(x,y+r*S*.6,r*1.05);c.restore();
  c.beginPath();c.arc(x,y,r*S,0,7);c.lineWidth=7*S;c.strokeStyle=B.edge;c.stroke();c.lineWidth=5*S;c.strokeStyle=gold(x-r*S,y-r*S,x+r*S,y+r*S);c.stroke()}
 function ornFantasy(W,H,o,g,den,sub){const {mL,mR,top,bot,barW,barX,x1}=g,vine=CL(pick([P.green2,P.blue2,P.rose]));LF=thorn;
@@ -5183,7 +5236,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 18:43 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-10 18:49 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
