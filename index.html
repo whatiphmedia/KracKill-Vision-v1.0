@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.1.1</title>
+<title>KracKill$ Vision v1.1.2</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -228,7 +228,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.1.1</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.1.2</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -292,7 +292,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.1.1');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.1.2');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -600,6 +600,7 @@ function updSrc(t){const r={};S.bands.forEach((b,i)=>r['b'+i]=b.on?bandRaw(b):0)
  if(typeof lfoV==='function'){tmpLive(t);r.lfo0=lfoV(0,t);r.lfo1=lfoV(1,t)}
  Object.keys(SV).forEach(k=>{if(k==='lfo0'||k==='lfo1'){SV[k]=r[k]||0;return}const c=cfg(k),tg=Math.min(1,r[k]*c.g);SV[k]+=(tg-SV[k])*(.04+c.r*.96)})}
 // ================= timeline + stems =================
+const KKMOB=/Android|iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);// phones and tablets: no mini game, and the UI stops drawing while stems split so the GPU goes to the models
 const T={buf:null,name:'',st:null,wv:null,swv:[],ver:0,pos0:0,on:false,t0:0,loop:false,ls:0,le:0,srcs:[],mute:[0,0,0,0],solo:[0,0,0,0],vol:[1,1,1,1],drive:true,busy:false,prev:false};
 const STEMS=[['Drums','#ff9f1c'],['Vocals','#2ee66b'],['Other','#c86bff'],['Bass','#ff3b4e']];
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -1575,7 +1576,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.1.1 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.1.2 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -1584,7 +1585,7 @@ async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(
  try{const c=await aacCfg(48000),o=c?null:await opusCfg();A('MP4 audio',c?'AAC '+c.bitrate/1000+' kbps, '+c.sampleRate/1000+' kHz':o?'Opus (this browser has no AAC encoder)':'none (saved as .wav next to the MP4)')}catch(e){}
  A('Audio',actx?actx.state+' · '+actx.sampleRate+' Hz':'not started');A('Cross-origin isolated',yn(self.crossOriginIsolated));
  L.push('','== Session');A('Input',mode+(T.buf?' · track '+T.buf.duration.toFixed(2)+' s, '+T.buf.numberOfChannels+' ch, '+T.buf.sampleRate+' Hz':''));
- A('Video lanes',VL.map(l=>'V'+(l.i+1)+':'+(l.v?l.w+'x'+l.h+' '+fmtT(vlLen(l))+(l.lp?' loop':'')+' to '+(l.route>=0?LY[l.route].id:'none')+(l.ab?(l.au?' audio on':' audio off'):' no audio')+(l.tex&&l.tex.isCanvasTexture?' small':''):'empty')).join(' · '));A('Mini game',GM.st+(GM.cur>.5?' · open':' · closed')+(GM.st==='play'?' · score '+Math.floor(GM.score):'')+' · high '+GM.hi);A('Stem split','Spleeter'+(T.st?' · stems ready':' · no stems')+(SPL_N?' · '+SPL_N+' worker(s)':''));
+ A('Video lanes',VL.map(l=>'V'+(l.i+1)+':'+(l.v?l.w+'x'+l.h+' '+fmtT(vlLen(l))+(l.lp?' loop':'')+' to '+(l.route>=0?LY[l.route].id:'none')+(l.ab?(l.au?' audio on':' audio off'):' no audio')+(l.tex&&l.tex.isCanvasTexture?' small':''):'empty')).join(' · '));if(!KKMOB)A('Mini game',GM.st+(GM.cur>.5?' · open':' · closed')+(GM.st==='play'?' · score '+Math.floor(GM.score):'')+' · high '+GM.hi);A('Stem split','Spleeter'+(T.st?' · stems ready':' · no stems')+(SPL_N?' · '+SPL_N+' worker(s)':''));
  A('OSC',OSCI.auth?'connected · '+(OSCI.map?OSCI.map.length:0)+' addresses · '+(OSCI.norm?'0–1':'real units')+' · feedback '+(OSCI.fb?'on':'off'):$('oscSt').textContent);
  A('Preset cache',PC.length+' preset(s)'+(pcDirty?' · not exported':''));A('Theme',S.theme+' · UI animation '+S.ui.anim);
  A('Export',E.fmt+' · '+E.ar+' · '+E.res+'p · '+E.fps+' fps · '+(E.match?'match '+durSrc():E.dur+' s')+' · grid '+(E.grid?'on':'off')+' · Resolve '+(E.rv?'on':'off'));
@@ -3803,7 +3804,7 @@ async function mdlFile0(d,base,spec,label,sub,prog){
  mk[nm]={size:f.size,mod:f.lastModified};await pkMark(d,mk);dlog('info',label+' downloaded and verified');return f}
 // ---- the split: SCNet's drums and bass (and its vocal when asked); other = the input minus those, so the stems still add up ----
 // Results are accumulated straight into the stem buffers and the track is read with reflection on the fly, so memory stays at the stems themselves.
-async function scSplit(buf,dP,msg,voc){const SR=44100,C=485100,STEP=C/4,FADE=C/10,len=buf.length;
+async function scSplit(buf,dP,msg,voc){const SR=44100,C=485100,STEP=KKMOB?C/2:C/4,FADE=C/10,len=buf.length;
  const f=await mdlFile(dP,SC_HF,SC_F,'SCNet','models/scnet',msg);if(T.cancel)throw new Error('cancelled');
  const X=[buf.getChannelData(0),buf.getChannelData(buf.numberOfChannels>1?1:0)];
  msg('Starting SCNet…');STX.w={w:new Worker(URL.createObjectURL(new Blob([ORTL.toString()+'\n('+SC_CORE.toString()+')(self);'],{type:'text/javascript'})))};
@@ -3867,7 +3868,7 @@ const GM={GH:136,PW:92,F:420,SK:.25,ZF:1500,cur:0,want:false,tw:null,raf:0,last:
  t:0,gt:0,scr:0,al:[0,0,0],av:[.2,.2,.2],en:0,keys:{},touch:null,stars:[],planets:[],E:[],B:[],EB:[],P:[],O:[],FX:[],TX:[],hi:0,sh:0,
  wrap:null,cv:null,x:null,cache:new Map()};
 try{GM.hi=+(localStorage.getItem('kk-hi')||0)||0}catch(e){}
-{const w=mk('div');w.id='gmw';const c=mk('canvas');c.id='gmc';c.setAttribute('role','img');
+if(!KKMOB){const w=mk('div');w.id='gmw';const c=mk('canvas');c.id='gmc';c.setAttribute('role','img');
  c.setAttribute('aria-label','Mini game. Click GAME START or press K. W A S D move, K fires, Esc ends the game.');w.appendChild(c);
 // the strip sits outside the module's scaled content, so hover scaling never resizes or crops the game
  $('mTime').querySelector('.in').appendChild(w);GM.wrap=w;GM.cv=c;GM.x=c.getContext('2d')}
@@ -4071,7 +4072,7 @@ function gHUD(c,pf){const x=GM.x,W=GM.W,H=GM.H,S_=GM.S,px=pf,cx=px+GM.PW/2,rr=29
 // ---- open/close (same timing as the module scaling), size, input ----
 const GKEY={w:1,a:1,s:1,d:1,k:1};
 function gTyping(){const a=document.activeElement;return!!a&&(a.isContentEditable||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||(a.tagName==='INPUT'&&!/^(range|checkbox|button|color|radio|file)$/.test(a.type)))}
-addEventListener('keydown',e=>{if(GM.cur<GM.GH*.5||gTyping()||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+if(!KKMOB){addEventListener('keydown',e=>{if(GM.cur<GM.GH*.5||gTyping()||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
  if(GM.st==='play'){if(GKEY[k]){GM.keys[k]=1;e.preventDefault();e.stopPropagation()}else if(k==='Escape'){GM.st='attract';GM.keys={};e.preventDefault();e.stopPropagation()}}
  else if(k==='k'&&!e.repeat&&(GM.st==='attract'||GM.ot>1)){gStart();e.preventDefault();e.stopPropagation()}},true);
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(GM.keys[k]){GM.keys[k]=0;if(GM.st==='play')e.stopPropagation()}},true);
@@ -4082,7 +4083,7 @@ GM.cv.addEventListener('pointermove',e=>{const p=gLoc(e);GM.hov=GM.st==='attract
 GM.cv.addEventListener('pointerleave',()=>{GM.hov=false});
 GM.cv.addEventListener('pointerdown',e=>{const p=gLoc(e);if(GM.st==='attract'&&gInBtn(p)){gStart();e.preventDefault();return}if(GM.st!=='play'&&GM.st!=='attract'&&GM.ot>1){gStart();return}
  if(GM.st==='play'&&e.pointerType!=='mouse'){GM.touch=p;try{GM.cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
-const gUp=()=>{GM.touch=null};GM.cv.addEventListener('pointerup',gUp);GM.cv.addEventListener('pointercancel',gUp);
+const gUp=()=>{GM.touch=null};GM.cv.addEventListener('pointerup',gUp);GM.cv.addEventListener('pointercancel',gUp)}
 function gSize(){const c=GM.cv,w=c.clientWidth,b=c.getBoundingClientRect(),z=w?b.width/w:1,d=Math.round(Math.min(3,(devicePixelRatio||1)*z)*4)/4;
  if(w!==GM.W||d!==GM.dpr){if(d!==GM.dpr)GM.cache.clear();const ow=GM.W;GM.W=w;GM.dpr=d;c.width=Math.round(w*d);c.height=Math.round(GM.H*d);GM.VX=w*.4;
   if(!GM.stars.length){for(let i=0;i<Math.round(w/9);i++)GM.stars.push({x:Math.random()*w,y:Math.random()*GM.HZ,s:Math.random()<.15?2:1,sp:gR(1,6),a:gR(.3,.9),tw:gR(1,4),ph:gR(0,6)})}else if(ow)GM.stars.forEach(s=>s.x*=w/ow)}}
@@ -4095,13 +4096,13 @@ function gTick(now){GM.raf=0;const dt=Math.min(.05,(now-(GM.last||now))/1000);GM
   GM.wrap.style.height=GM.cur.toFixed(2)+'px';document.documentElement.style.setProperty('--gmh',(GM.cur*(GM.GH+10)/GM.GH).toFixed(2)+'px')}// the module grows by the strip (plus its margin) and its content keeps the room it had
  if(GM.cur>.5&&!document.hidden){gSize();if(GM.W>40){gStep(dt);if(kkSeen(GM.cv)&&!(RKB.fly&&(GM.fl^=1)))gRender()}}
  if(GM.cur>.5||GM.want||GM.tw)GM.raf=requestAnimationFrame(gTick)}
-setInterval(()=>{if(!GM.raf&&gWant()){GM.last=0;GM.raf=requestAnimationFrame(gTick)}},250);
+if(!KKMOB)setInterval(()=>{if(!GM.raf&&gWant()){GM.last=0;GM.raf=requestAnimationFrame(gTick)}},250);
 // the Game button hides the strip whatever is playing (remembered on this computer)
-try{GM.on=localStorage.getItem('kk-game')!=='0'}catch(e){GM.on=true}
+try{GM.on=localStorage.getItem('kk-game')!=='0'}catch(e){GM.on=true}if(KKMOB){GM.on=false;$('bGame').remove()}
 function gOnUI(){const b=$('bGame');b.classList.toggle('on',GM.on);b.setAttribute('aria-pressed',GM.on?'true':'false');b.title=GM.on?'Hide the mini game':'Show the mini game strip while stems split or the track plays'}
 function gHide(){GM.hid=1;if(GM.st==='play')GM.st='attract';GM.keys={};GM.touch=null;$('status').textContent='Mini game hidden. The Game button brings it back'}
 {const gw=$('gmw');if(gw){const x=mk('button','ms gmHide');x.type='button';x.textContent='Hide';x.title='Hide the mini game until you press Game again';x.setAttribute('aria-label','Hide the mini game');x.onclick=e=>{e.stopPropagation();gHide()};x.addEventListener('pointerdown',e=>e.stopPropagation());gw.appendChild(x)}}
-$('bGame').onclick=()=>{if(GM.on&&GM.hid){GM.hid=0;$('status').textContent='Mini game back';return}GM.on=!GM.on;if(!GM.on){GM.st='attract';GM.keys={};GM.touch=null}try{localStorage.setItem('kk-game',GM.on?'1':'0')}catch(e){}gOnUI();if(!GM.raf){GM.last=0;GM.raf=requestAnimationFrame(gTick)}};gOnUI();
+if(!KKMOB)$('bGame').onclick=()=>{if(GM.on&&GM.hid){GM.hid=0;$('status').textContent='Mini game back';return}GM.on=!GM.on;if(!GM.on){GM.st='attract';GM.keys={};GM.touch=null}try{localStorage.setItem('kk-game',GM.on?'1':'0')}catch(e){}gOnUI();if(!GM.raf){GM.last=0;GM.raf=requestAnimationFrame(gTick)}};if(!KKMOB)gOnUI();
 // ================= header log bar: the game's rocket flies across the header trailing a galaxy, and the log line writes out behind it =================
 // Every status line is a log line. A new line launches the rocket, which uncovers the bar's terminal effect as it flies; the text is revealed 20 px behind
 // the uncovered part, so the effect shows for a moment before the words cover it. Repeat updates of the same line (timers, percentages) ping the galaxy instead,
@@ -4113,7 +4114,7 @@ const lbStill=()=>S.ui.lbm?still():false;
 // the log bar's terminal) skips its drawing while it is off screen, folded away or covered, and the busiest moments (the big rocket) halve the
 // purely decorative ones. kkSeen(el) is true while the element is in view (an IntersectionObserver keeps it, so it costs no layout reads) ----
 const KKV=new WeakMap(),KKIO=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(e=>KKV.set(e.target,e.isIntersecting))):null;
-function kkSeen(el){if(window.KKX)return false;if(!el||!KKIO)return!!el;if(!KKV.has(el)){KKV.set(el,true);KKIO.observe(el)}return KKV.get(el)}
+function kkSeen(el){if(window.KKX||(KKMOB&&T.busy))return false;if(!el||!KKIO)return!!el;if(!KKV.has(el)){KKV.set(el,true);KKIO.observe(el)}return KKV.get(el)}
 const LB={tx:$('status'),W:0,H:0,dpr:1,run:null,key:'',glow:0,pk:0,pct:-1,raf:0,last:0,t:0,cc:new Map(),ck:'',cols:[],tcol:''};
 {const w=mk('span'),c=mk('canvas');w.id='lbar';c.id='lbc';c.setAttribute('aria-hidden','true');LB.tx.parentNode.insertBefore(w,LB.tx);w.append(c,LB.tx);LB.el=w;LB.cv=c;LB.x=c.getContext('2d');LB.tx.setAttribute('role','status')}
 // the Re-launch button's rocket: parked, away (flying) or on its way back (see rkbHome)
@@ -4148,7 +4149,7 @@ function ftSetup(W,H,d,col){const rows=Math.max(2,Math.round(FT.scale)),ch=H/row
   for(let i=0;i<n;i++)x.fillText(FT.glyphs[i],gw*i+gw/2,gh/2+1);FT.gw=gw;FT.gh=gh;
   const sc=FT.sl||(FT.sl=mk('canvas'));sc.width=1;sc.height=3;const y=sc.getContext('2d');y.clearRect(0,0,1,3);y.fillStyle='#000';y.fillRect(0,0,1,1);FT.slp=null}}
 // draw the terminal into its own layer (with fading trails), then show it between a and b on the bar
-const lbFx=()=>({holo:1,blinds:2,liquid:3})[S.ui.anim]||0;// the log bar runs the effect picked in Krack'd Theme › UI animation (Twilight Lines → faulty terminal)
+const lbFx=()=>KKMOB&&T.busy?0:({holo:1,blinds:2,liquid:3})[S.ui.anim]||0;// the log bar runs the effect picked in Krack'd Theme › UI animation (Twilight Lines → faulty terminal)
 function lbTerm(x,a,b,al,t,u,lv,dt){if(!kkSeen(LB.el))return;if(b-a<4||al<.01)return;if(lbFx()===1&&lbHolo(x,a,b,al,t,u,lv,dt))return;if(lbFx()===2&&lbBlinds(x,a,b,al,t,u,lv,dt))return;if(lbFx()===3&&lbLiquid(x,a,b,al,t,u,lv,dt))return;// Effect: Holo mosaic (hm.js), Gradient blinds (gb.js), Liquid ether (le.js)
 const W=LB.W,H=LB.H,d=LB.dpr,col=LB.core;ftSetup(W,H,d,col);
  const T=FT.T,y=T.getContext('2d'),tt=t*FT.ts,now=performance.now(),dgu=(now-FT.dg)/900,dga=dgu>=0&&dgu<1?Math.pow(1-dgu,2):0;
@@ -4739,7 +4740,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.1.1';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.1.2';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */
@@ -5219,7 +5220,7 @@ function clkDraw(now){const b=$('clkB'),f=$('clkF'),box=$('clk'),W=box.clientWid
  const flow=(c,L)=>{if(!L.length)return;c.lineCap='round';L.forEach(([x,y,tx,ty,a,s,dk])=>{c.fillStyle=c.strokeStyle=dk?'#050505':ink;c.globalAlpha=a*.45;c.lineWidth=s*.75;c.beginPath();c.moveTo(tx,ty);c.lineTo(x,y);c.stroke();c.globalAlpha=a;c.fillRect(x-s/2,y-s/2,s,s)});c.globalAlpha=1};
  bodies.map((p,i)=>i).sort((i,j)=>bodies[i].z-bodies[j].z).forEach(i=>{const p=bodies[i],c=p.z>0?xf:xb;flow(c,lay[i][0]);{const u=Math.min(1,Math.max(0,(p.z+.3)/.6));clkBody(c,p.px,p.py,p.r,p.col,p.ring,p.ax,p.ay,.6+.4*u*u*(3-2*u))}/* opacity eases from 60% behind to 100% in front */flow(c,lay[i][1])});
  if(!still()){clkComet(xb,W,H,now,ink);clkAlien(xb,W,H,now,cols)}}
-function clkLoop(){cancelAnimationFrame(CLK.raf);CLK.last=0;const step=now=>{CLK.raf=0;if(!CLK.vis||document.hidden)return;if(window.KKX){CLK.raf=requestAnimationFrame(step);return}if(!(RKB.fly&&(CLK.fl^=1)))clkDraw(now);/* half rate while the big rocket flies */if(!still())CLK.raf=requestAnimationFrame(step)};CLK.raf=requestAnimationFrame(step)}
+function clkLoop(){cancelAnimationFrame(CLK.raf);CLK.last=0;const step=now=>{CLK.raf=0;if(!CLK.vis||document.hidden)return;if(window.KKX||(KKMOB&&T.busy)){CLK.raf=requestAnimationFrame(step);return}if(!(RKB.fly&&(CLK.fl^=1)))clkDraw(now);/* half rate while the big rocket flies */if(!still())CLK.raf=requestAnimationFrame(step)};CLK.raf=requestAnimationFrame(step)}
 new IntersectionObserver(es=>{CLK.vis=es.some(e=>e.isIntersecting);if(CLK.vis)clkLoop()}).observe($('mClk'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)clkLoop()});
 new ResizeObserver(()=>{CLK.W=0;clkDraw(performance.now());clkLoop()}).observe($('clk'));
@@ -5238,8 +5239,8 @@ function gmbPlace(){if(!GM.wrap)return;if(MOB.matches){gmbMake();if(GM.wrap.pare
  else{const h=$('mTime').querySelector('.in');if(GM.wrap.parentNode!==h)h.appendChild(GM.wrap);if(GMB.up)gmbShow(false)}}
 function gmbShow(on){GMB.up=on;const el=gmbMake();el.classList.toggle('on',on);document.documentElement.classList.toggle('gmUp',on);
  if(on){document.documentElement.style.setProperty('--gmb',(el.offsetHeight+12)+'px');if(performance.now()>GMB.quiet)gmbRipple();else GMB.quiet=0/* skipped once */}gmbHeads(on)}
-setInterval(()=>{gmbPlace();const want=MOB.matches&&!!GM.want;if(want!==GMB.up)gmbShow(want)},150);
-MOB.addEventListener&&MOB.addEventListener('change',gmbPlace);
+if(!KKMOB)setInterval(()=>{gmbPlace();const want=MOB.matches&&!!GM.want;if(want!==GMB.up)gmbShow(want)},150);
+!KKMOB&&MOB.addEventListener&&MOB.addEventListener('change',gmbPlace);
 // the ripple: one displacement map in screen space (bottom to top), shared by a filter on each visible part of the app. The pinned visualizer's
 // own content is filtered rather than the pinned module itself, so it stays put.
 function gmbRipple(dir,dur0,t00){if(still())return;if(t00!=null&&performance.now()-t00>=(dur0||1200)-30)return;/* t00: started earlier (Re-launch), join in step */cancelAnimationFrame(GMB.raf);if(GMB.end)GMB.end();const hz=dir==='x';

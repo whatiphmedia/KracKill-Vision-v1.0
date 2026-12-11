@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.1.1
+# KracKill$ Vision v1.1.2
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.1.1, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.1.2, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -140,7 +140,7 @@ These rules were set for the project and explain most of the choices below.
 - **Session clock.** Long sessions lose track of time. A clock that is part of the picture keeps time in view without breaking focus, and the heads-up every 30 minutes is a nudge to rest your eyes and ears, not an alarm.
 - **Planets, particles and glow.** Time is shown as motion, not only as numbers: each orbit is a clock hand, and a body passing the digits pulls their light. The passing of time becomes something to watch, for under a millisecond a frame.
 - **Stars, comets and the alien flyby.** Small, rare events reward attention without asking for it. The flyby uses the mini game's own enemies, a first step toward a more playful app.
-- **Mini game module on phones.** On a phone the game gets its own space at the bottom of the screen, where thumbs already are, and one faint ripple marks its arrival instead of a sound or a banner.
+- **No mini game on phones and tablets.** Mobile power goes to the picture and the stem models, so the game is computer-only for now.
 - **One volume, fewer forms.** Volume is now a true volume, with a value at every point inside it rather than one surface repeated, which opens the way to volumetric variables. Wall was the Plane stood up, so it was folded into Plane.
 - **Terminal header and warp.** The log bar is where the app reports what it is doing, so it now reads like a terminal, in one colour. The warp ties the clock to each press: a new look is a jump, and time visibly jumps with it. The heads-up uses the same jump to say, briefly, take a break.
 - **Release the krack.** It is the most-pressed control, so it is built to feel physical: it gives under the press and reacts like a struck screen. The warning sign is honest: a press replaces the look on the layer, and the last 20 looks are kept in Recall. Bend and end wiggle joined the randomizer so presses reach the newer shape settings.
@@ -440,7 +440,7 @@ The target cursor and the setting highlight give two levels of feedback: which m
 | 3 | Split stems / model / Load stems… / Model files… | Splits the track into 4 stems with the chosen model: **Spleeter**, **SCNet** (cleaner), or with WebGPU **RoFormer + Spleeter** and **RoFormer + SCNet** (best). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
 | 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings (exports always use the full mix). |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
-| 6 | Game | Turns the mini game on or off. **Hide** on the strip puts it away until Game is pressed again. |
+| 6 | Game | (Computers only) Turns the mini game on or off. **Hide** on the strip puts it away until Game is pressed again. |
 | 7 | Ruler | Drag to scrub. It shows the whole track and marks the zoomed window. |
 | 8 | Mix | RGB waveform of the track, with the output volume. The zoomed window is outlined. |
 | 9 | Stem lanes | Drums, vocals, other, bass, each with volume, **M** (mute) and **S** (solo). They appear only after a split. |
@@ -555,6 +555,8 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 - **Saving:** keyframes and lane routing are saved with each preset.
 
 #### Mini game
+
+Computers only: phones and tablets don't load it.
 
 ![Mini game](docs/pics/game.png)
 
@@ -975,6 +977,11 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.1.2
+
+- **Faster stems on phones and tablets:** while stems split, the visualizer, header animations and clock pause so the GPU goes to the models; SCNet uses 2× overlap instead of 4× (about half the time).
+- **Mini game:** removed on phones and tablets.
 
 ### 1.1.1
 
