@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.1.2
+# KracKill$ Vision v1.1.3
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.1.2, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.1.3, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -977,6 +977,11 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.1.3
+
+- **Stem split heads-up (phones and tablets):** a popup warns when splitting starts, with Got it and Cancel split.
+- **Everything pauses while splitting (phones and tablets):** the visualizer loop, log bar and CSS animations now stop too, and resume when the split ends.
 
 ### 1.1.2
 
