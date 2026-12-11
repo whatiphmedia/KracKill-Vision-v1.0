@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.0.12
+# KracKill$ Vision v1.0.13
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.0.12, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.0.13, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -420,7 +420,7 @@ These are the colours used by layers set to **Palette colour**. Pick a preset, e
 |---|---|---|
 | 1 | Theme | Interface theme and an accent colour. 25 themes: the originals (MONO, SIGNAL, ACID, CYAN, MAGENTA, AMBER, PAPER) and 18 after widely used editor and terminal themes (DRACULA, ONE DARK, NIGHT OWL, TOKYO NIGHT, CATPPUCCIN, NORD, GRUVBOX, MONOKAI, AYU, SOLARIZED, SYNTHWAVE, PURPLE, COBALT, PALENIGHT, ROSE PINE, EVERFOREST, KANAGAWA, GITHUB). Each has four theme colours used by the planets, log bar and cursor. |
 | 2 | Font accent | Picks the title colour from the theme's own palette, or lets you choose your own. |
-| 3 | Header animation | The animated strip at the right of every module header: **Twilight Lines**, **Holo mosaic**, **Gradient blinds** or **Liquid ether** (the log bar's effects, fitted to the strip, each with Effect colors: its own or the theme's). The strip of the module you're in runs brighter and faster; with Cursor follow it follows the pointer, and a click sends a wave, ripple or burst. |
+| 3 | Header animation | The animated strip at the right of every module header: **Twilight Lines**, **Holo mosaic** (two tiles tall), **Gradient blinds** (the same design from the same side in every header, swaying together) or **Liquid ether** (slower than in the log bar): the log bar's effects fitted to the strip, each with Effect colors, its own or the theme's. The strip of the module you're in runs brighter and faster; with Cursor follow it follows the pointer, and a click sends a wave, ripple or burst. |
 | 4 | Target cursor | A dot and four corner brackets that frame the **module** under the pointer. Mouse and trackpad only. The system cursor stays visible by default. |
 | 5 | Setting highlight | Frames the **setting** under the pointer inside a module. The game strip is excluded. |
 | 6 | Log bar | Effect, colours, motion and reactivity of the header log bar. |
@@ -975,6 +975,10 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.13
+
+- **Header strips:** Holo mosaic is two tiles tall, Gradient blinds match in every header, Liquid ether runs slower.
 
 ### 1.0.12
 
