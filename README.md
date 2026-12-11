@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.1.0
+# KracKill$ Vision v1.1.1
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.1.0, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.1.1, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -420,10 +420,10 @@ These are the colours used by layers set to **Palette colour**. Pick a preset, e
 |---|---|---|
 | 1 | Theme | Interface theme and an accent colour. 25 themes: the originals (MONO, SIGNAL, ACID, CYAN, MAGENTA, AMBER, PAPER) and 18 after widely used editor and terminal themes (DRACULA, ONE DARK, NIGHT OWL, TOKYO NIGHT, CATPPUCCIN, NORD, GRUVBOX, MONOKAI, AYU, SOLARIZED, SYNTHWAVE, PURPLE, COBALT, PALENIGHT, ROSE PINE, EVERFOREST, KANAGAWA, GITHUB). Each has four theme colours used by the planets, log bar and cursor. |
 | 2 | Font accent | Picks the title colour from the theme's own palette, or lets you choose your own. |
-| 3 | Header animation | The animated strip at the right of every module header: **Twilight Lines**, **Holo mosaic** (two tiles tall), **Gradient blinds** (the same design from the same side in every header, swaying together) or **Liquid ether** (slower than in the log bar): the log bar's effects fitted to the strip, each with Effect colors, its own or the theme's. The strip of the module you're in runs brighter and faster; with Cursor follow it follows the pointer, and a click sends a wave, ripple or burst. |
+| 3 | Header animation | The animated strip at the right of every module header: **Twilight Lines**, **Holo mosaic** (two tiles tall), **Gradient blinds** (the same design from the same side in every header, swaying together) or **Liquid ether** (slower than in the log bar; **Side sway** Off, Slow or Original): the same choice runs in the log bar too (Twilight Lines gives it the faulty terminal), fitted to each strip, each with Effect colors, its own or the theme's. The strip of the module you're in runs brighter and faster; with Cursor follow it follows the pointer, and a click sends a wave, ripple or burst. |
 | 4 | Target cursor | A dot and four corner brackets that frame the **module** under the pointer. Mouse and trackpad only. The system cursor stays visible by default. |
 | 5 | Setting highlight | Frames the **setting** under the pointer inside a module. The game strip is excluded. |
-| 6 | Log bar | Effect, colours, motion and reactivity of the header log bar. |
+| 6 | Log bar | Colours, motion and reactivity of the header log bar (its effect follows Header animation). |
 | 7 | Motion | Module scaling, header strips and logo pulse. By default this follows the system's reduced-motion setting. |
 | 8 | Logo | The header logo reacts to the selected layer's audio: hue steps on each beat, and the glow follows the level. Off by default: the logo stays still until the first tap, reacts while the startup mix is the track, and after that only when switched on here. |
 
@@ -756,7 +756,7 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 **Log bar**
 
 - **New status line:** the game's rocket flies across the header and uncovers a faulty-terminal effect as it goes: a grid of flickering glyphs in the theme colour with scan lines, glitches, a light ghosting and slow trails. Glyphs near the rocket brighten, ripple and scramble faster. The text writes out 20 px behind the uncovered part. Clicking the bar degausses the effect.
-- **Effect** (Theme › Log bar › Effect): what the rocket uncovers. All run on the graphics card, only in the part of the bar that shows, and fall back to the terminal without WebGL2.
+- **Effect** (set by Theme › UI animation; Twilight Lines gives the faulty terminal): what the rocket uncovers. All run on the graphics card, only in the part of the bar that shows, and fall back to the terminal without WebGL2.
   - **Faulty terminal** (default): as above.
   - **Holo mosaic:** iridescent metal tiles, three to the bar's height, from the HoloMosaic shader at the auto malign plugin's settings. Tiles flip in behind the rocket; the light and tilt follow the rocket and the pointer; a click flips a wave of tiles.
   - **Gradient blinds:** slanted blinds in a mirrored pink, violet and cyan gradient, from GradientBlinds at its settings, seen as a strip of the panel it would draw at the bar's width. The blinds swing into place behind the rocket; the spotlight follows the rocket and the pointer; a click sends a ripple.
@@ -975,6 +975,12 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.1.1
+
+- **One header animation:** the UI animation choice now drives the log bar too (its own Effect menu is gone); the log bar's Holo mosaic is two tiles tall.
+- **Liquid ether:** new Side sway setting (Off, Slow, Original) for the header strips; Slow is the default.
+- **Visualizer:** the centre column is sized so the viewport is 16:9.
 
 ### 1.1.0
 
