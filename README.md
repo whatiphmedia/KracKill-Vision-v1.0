@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.0.11
+# KracKill$ Vision v1.0.12
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.0.11, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.0.12, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -420,7 +420,7 @@ These are the colours used by layers set to **Palette colour**. Pick a preset, e
 |---|---|---|
 | 1 | Theme | Interface theme and an accent colour. 25 themes: the originals (MONO, SIGNAL, ACID, CYAN, MAGENTA, AMBER, PAPER) and 18 after widely used editor and terminal themes (DRACULA, ONE DARK, NIGHT OWL, TOKYO NIGHT, CATPPUCCIN, NORD, GRUVBOX, MONOKAI, AYU, SOLARIZED, SYNTHWAVE, PURPLE, COBALT, PALENIGHT, ROSE PINE, EVERFOREST, KANAGAWA, GITHUB). Each has four theme colours used by the planets, log bar and cursor. |
 | 2 | Font accent | Picks the title colour from the theme's own palette, or lets you choose your own. |
-| 3 | Header animation | The animated strip at the right of every module header, in the theme's colours. |
+| 3 | Header animation | The animated strip at the right of every module header: **Twilight Lines**, **Holo mosaic**, **Gradient blinds** or **Liquid ether** (the log bar's effects, fitted to the strip, each with Effect colors: its own or the theme's). The strip of the module you're in runs brighter and faster; with Cursor follow it follows the pointer, and a click sends a wave, ripple or burst. |
 | 4 | Target cursor | A dot and four corner brackets that frame the **module** under the pointer. Mouse and trackpad only. The system cursor stays visible by default. |
 | 5 | Setting highlight | Frames the **setting** under the pointer inside a module. The game strip is excluded. |
 | 6 | Log bar | Effect, colours, motion and reactivity of the header log bar. |
@@ -506,7 +506,7 @@ The **Cam** lane under the video lanes keyframes the camera, in palette colour 5
 | **Spleeter** (default, every device) | Spleeter 4-stem (Deezer, Apache-2.0): drums, vocals, other and bass, on this computer in background workers across your CPU cores. A song takes seconds. The models (about 79 MB) are fetched when you split and kept in memory for the session only. |
 | **RoFormer + Spleeter** (computers with WebGPU) | The vocal comes from Mel-Band RoFormer (Kimberley Jensen's checkpoint, MIT; ONNX by audiojs), about 12 dB vocal SDR against Spleeter's 7. The rest of the mix (the track minus that vocal) then goes through Spleeter for drums, bass and other, which split far cleaner with the voice already out. The model (464 MB) is downloaded once into the working folder (`models/mel-roformer`) and runs on the GPU in 8 s pieces. A 3-minute song takes about 1–3 minutes on a recent GPU. |
 | **SCNet** (computers and Android) | SCNet (Tong et al., MIT; int8 ONNX by audiojs, 13 MB): all four stems, about 9.4 dB drums SDR against Spleeter's 6.7. Runs on the GPU where WebGPU is available, otherwise on the CPU (it also switches to the CPU if the GPU fails, as some phones' GPUs do), in 11 s pieces. Saved once (working folder on computers, the browser's own storage on phones). |
-| **RoFormer + SCNet** (WebGPU; computers and Android) | The RoFormer vocal, then SCNet on the rest for drums and bass; Other is what's left, so the stems still add up to the track. The cleanest option. On phones both models (about 480 MB) are kept in the browser's storage; a phone needs a lot of memory for RoFormer, so start with a short track. |
+| **RoFormer + SCNet** (WebGPU; computers and Android) | The RoFormer vocal, then SCNet on the rest for drums and bass; Other is what's left, so the stems still add up to the track. The cleanest option. On phones both models (about 480 MB) are kept in the browser's storage; where that storage can't be used (some in-app browsers, private tabs, a full phone) they're downloaded for the session instead. A phone needs a lot of memory for RoFormer, so start with a short track. |
 | **Load stems…** (every device) | Uses stems you made elsewhere (UVR, MVSEP, a DAW). Pick up to four audio files; they're matched by name (vocals, drums, bass, other or instrumental), and unnamed ones fill the rest in order. A missing stem is silent. Each is fitted to the track's length and sample rate, and a length mismatch is reported. |
 
 - **What stems change:** what drives the visuals, the vocal used by Lyrics (Transcribe and Auto-time), and stem exports. Stems can also be sources in Variable Matrix: each stem lane's level (after its volume, mute and solo) is scaled to that stem's own loud parts, so it swings 0–1 with nothing to set.
@@ -964,6 +964,7 @@ The interface effects were written for this app after these references:
 
 - React Bits Target Cursor, Tech Text and Faulty Terminal
 - React Bits Pro Twilight Lines
+- Holo Mosaic (from the auto malign plugin), Gradient Blinds and Liquid Ether
 
 ---
 
@@ -974,6 +975,11 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.0.12
+
+- **Header animation:** Holo mosaic, Gradient blinds and Liquid ether join Twilight Lines in every module header strip, on computers and phones.
+- **Stems on Android:** when the browser's storage can't be used, RoFormer + SCNet downloads its models for the session instead of asking for a working folder; the reason goes in the debug log.
 
 ### 1.0.11
 

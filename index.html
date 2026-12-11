@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.0.11</title>
+<title>KracKill$ Vision v1.0.12</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -228,7 +228,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.0.11</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.0.12</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -292,7 +292,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.0.11');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.0.12');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -488,7 +488,7 @@ const S={grid:true,pal:['#14004d','#00aaff','#29ffa0','#ffe600','#ff2bd6'],cam:{
 
  ui:{anim:'twilight',n:2,amp:.5,freq:1.8,th:.05,glow:.01,li:3,ps:.25,pw:35,pi:5.5,ca:.05,op:1,dpr:1.5,cur:1,lc:0,pc:1,fade:.35,
   lg:0,lgc:0,lgs:40,lgd:0,lgb:16,lgl:6,lg0:3,lgp:.08,lgr:.88,mo:0,
-  tc:1,tch:0,tcc:0,tct:1,tcs:2,tcd:.2,tcz:12,tcw:3,tcp:.5,tcdot:5,hl:1,hlc:0,hla:1,hlw:1,hld:2,hlg:2,hls:32,hli:1,hlt:.6,hlm:1,lb:1,lbe:0,lbtc:0,lbc:-1,lbr:1,lbt:0,lbm:0,lbs:1.2,lbl:160,lbd:70,lbg:1,lbw:.5,lbo:1,lbh:30,lbx:1,lbk:12}};// mo: 0 follow the system's reduce-motion setting, 1 always animate
+  tc:1,tch:0,tcc:0,tct:1,tcs:2,tcd:.2,tcz:12,tcw:3,tcp:.5,tcdot:5,hl:1,hlc:0,hla:1,hlw:1,hld:2,hlg:2,hls:32,hli:1,hlt:.6,hlm:1,lb:1,lbe:0,lbtc:0,uatc:0,lbc:-1,lbr:1,lbt:0,lbm:0,lbs:1.2,lbl:160,lbd:70,lbg:1,lbw:.5,lbo:1,lbh:30,lbx:1,lbk:12}};// mo: 0 follow the system's reduce-motion setting, 1 always animate
 const UIA_DEF=JSON.parse(JSON.stringify(S.ui));
 const LY=['a','b','c'].map((id,i)=>({id,i,st:LST(),rt:null,vp:null,vt:null}));let CUR=LY[0];
 // one camera serves every layer, so the Camera variables are shared; all other variables belong to a layer
@@ -1575,7 +1575,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.0.11 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.0.12 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -3669,7 +3669,10 @@ function RF_CORE(scope){const vload=ORTL(scope);let ort=null,ses=null,io=null;co
    scope.postMessage({t:'out',i:m.i,L,R:Rr},[L.buffer,Rr.buffer])}}
  catch(x){scope.postMessage({t:'err',msg:msg(x)})}}}
 // ---- the model file, from the working folder (downloaded and checked once) ----
-async function rfFile(dP,prog){const d=await dP;if(!d)throw new Error('a working folder is needed: the 464 MB model is saved there once (choose one in the Export module)');
+// no working folder or browser storage (or saving into it fails, e.g. a full disk): the model is downloaded into memory for this session instead
+async function rfFile(dP,prog){const d=await dP;if(!d){dlog('warn','Mel-Band RoFormer: nowhere to save it here, so it is downloaded for this session only');return mdlMem(RF_HF,RF_F,'Mel-Band RoFormer',prog)}
+ try{return await rfFile0(d,prog)}catch(e){const m=String(e&&e.message||e);if(T.cancel||m==='cancelled'||/checksum|HTTP|could not be downloaded/.test(m))throw e;dlog('warn','Mel-Band RoFormer: saving it failed ('+m+'), so it is downloaded for this session only');return mdlMem(RF_HF,RF_F,'Mel-Band RoFormer',prog)}}
+async function rfFile0(d,prog){
  const[nm,sha,size]=RF_F;let f=null;try{f=await(await d.getFileHandle(nm)).getFile()}catch(e){}
  let mk={};try{mk=JSON.parse(await(await(await d.getFileHandle('verified.json')).getFile()).text())||{}}catch(e){}
  if(f&&mk[nm]&&mk[nm].size===f.size&&mk[nm].mod===f.lastModified)return f;
@@ -3769,7 +3772,7 @@ function SC_CORE(scope){const vload=ORTL(scope);let ort=null,ses=null,io=null;co
 const MDLMEM={};
 // the browser's private storage (OPFS): Chrome and Android write with createWritable; Safari (iOS) only writes from a worker, through a sync access handle
 const OPFSW=()=>!!(navigator.storage&&navigator.storage.getDirectory&&window.FileSystemFileHandle&&window.Worker);
-async function mdlDir(p){if(wfAble())return wfSub(...p);if(!OPFSW())return null;try{try{await navigator.storage.persist()}catch(e){}let d=await navigator.storage.getDirectory();for(const n of p)d=await d.getDirectoryHandle(n,{create:true});d.kkp=p;return d}catch(e){return null}}
+async function mdlDir(p){if(wfAble())return wfSub(...p);if(!OPFSW()){dlog('warn','models: this browser has no storage for them ('+p.join('/')+')');return null}try{try{await navigator.storage.persist()}catch(e){}let d=await navigator.storage.getDirectory();for(const n of p)d=await d.getDirectoryHandle(n,{create:true});d.kkp=p;return d}catch(e){dlog('warn','models: browser storage could not be opened for '+p.join('/')+' ('+(e&&e.message||e)+')');return null}}
 const OPW='let h=null,off=0;onmessage=async e=>{const m=e.data;try{if(m.t==="open"){let d=await navigator.storage.getDirectory();for(const n of m.p)d=await d.getDirectoryHandle(n,{create:true});const f=await d.getFileHandle(m.n,{create:true});h=await f.createSyncAccessHandle();h.truncate(0);off=0}else if(m.t==="w"){const b=new Uint8Array(m.b);let k=0;while(k<b.length)k+=h.write(b.subarray(k),{at:off+k});off+=b.length}else if(m.t==="c"){h.flush();h.close();h=null}else if(m.t==="a"){if(h){h.close();h=null}}postMessage({ok:1})}catch(x){postMessage({err:String(x&&x.message||x)})}}';
 async function fsWriter(d,nm){const fh=await d.getFileHandle(nm,{create:true});if(fh.createWritable)try{return await fh.createWritable()}catch(e){if(!d.kkp)throw e}
  if(!d.kkp)throw new Error('this browser can’t save files here');const wk=new Worker(URL.createObjectURL(new Blob([OPW],{type:'text/javascript'})));
@@ -3785,6 +3788,8 @@ async function mdlMem(base,spec,label,prog){const[nm,sha,size]=spec;if(MDLMEM[nm
  for(;;){if(T.cancel)throw new Error('cancelled');const{done,value}=await rd.read();if(done)break;if(n+value.length>size)throw new Error(nm+' is larger than expected');u.set(value,n);n+=value.length;prog('Downloading '+label+' for this session: '+Math.round(n/size*100)+'% of '+Math.max(1,Math.round(size/1048576))+' MB')}
  prog('Checking '+nm+'…');if(n!==size||await sha256hex(u)!==sha)throw new Error(nm+' failed its checksum');return MDLMEM[nm]=new Blob([u])}
 async function mdlFile(dP,base,spec,label,sub,prog){const d=await dP;if(!d)return mdlMem(base,spec,label,prog);
+ try{return await mdlFile0(d,base,spec,label,sub,prog)}catch(e){const m=String(e&&e.message||e);if(T.cancel||m==='cancelled'||/checksum|HTTP|could not be downloaded/.test(m))throw e;dlog('warn',label+': saving it failed ('+m+'), so it is downloaded for this session only');return mdlMem(base,spec,label,prog)}}
+async function mdlFile0(d,base,spec,label,sub,prog){
  const[nm,sha,size]=spec;let f=null;try{f=await(await d.getFileHandle(nm)).getFile()}catch(e){}
  let mk={};try{mk=JSON.parse(await(await(await d.getFileHandle('verified.json')).getFile()).text())||{}}catch(e){}
  if(f&&mk[nm]&&mk[nm].size===f.size&&mk[nm].mod===f.lastModified)return f;
@@ -4538,6 +4543,112 @@ function lbLiquid(x,a,b,al,t,u,lv,dt){if(!lqInit())return false;const s=LQE.s,W=
  if(kk!==LQE.sk){LQE.sk=kk;const q=c.style;q.opacity=Math.min(1,al).toFixed(3);q.clipPath='inset(0 '+Math.max(0,W-b).toFixed(1)+'px 0 '+a.toFixed(1)+'px)';
   q.webkitMaskImage=q.maskImage='linear-gradient(90deg,transparent '+a.toFixed(1)+'px,#000 '+(a+e).toFixed(1)+'px,#000 '+(b-e).toFixed(1)+'px,transparent '+b.toFixed(1)+'px)'}
  return true}
+
+// ---- Krack'd Theme › UI animation: the log bar's three effects as module-header strips too (Holo mosaic, Gradient blinds, Liquid ether), each at
+// its component's settings and fitted to a strip as it is to the bar (the mosaic three tiles tall; the blinds a strip of their 600 px panel; the fluid
+// simulated across the strip in 1.5 px cells). One shared, off-screen WebGL2 context draws each visible strip and the result is copied in, as
+// Twilight Lines does. The strip of the module you are in runs brighter and faster; with Cursor follow its light (mosaic, blinds) or stirring (fluid)
+// follows the pointer, and a click flips a wave of tiles, sends a ripple or bursts. Effect colors switches to the theme's colours. Without WebGL2
+// (and, for the fluid, float render targets) the strips keep the classic stripes.
+UIA.push(['holo','Holo mosaic'],['blinds','Gradient blinds'],['liquid','Liquid ether']);
+const UXA={holo:1,blinds:1,liquid:1},UXG={cv:null,gl:null,bad:false,P:{},no:{},vao:null,pal:null,pk:''};
+let UXPY=-1;addEventListener('pointermove',e=>UXPY=e.clientY,{passive:true});
+const uxThemeKey=()=>S.ui.uatc?'t|'+S.theme+'|'+lbThemeCols().join(','):'o';
+function uxCtx(){if(UXG.gl||UXG.bad)return!!UXG.gl;try{const c=mk('canvas'),gl=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false});if(!gl)throw 0;
+  UXG.cv=c;UXG.gl=gl;UXG.vao=gl.createVertexArray();UXG.fl=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();UXG.gl=null;UXG.bad=true;HZ.forEach(h=>{h.lq=null;h.el.classList.remove('tw')})});return true}catch(e){UXG.bad=true;return false}}
+function uxProg(k,vs,fs){const gl=UXG.gl,sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},
+  p=gl.createProgram(),v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+ for(let i=0;i<n;i++){const q=gl.getActiveUniform(p,i);if(q){const nm=q.name.replace(/\[0\]$/,'');u[nm]=gl.getUniformLocation(p,nm)}}return UXG.P[k]={program:p,uniforms:u}}
+const UX_V='#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}';
+// the picked effect, ready to draw (built the first time it is picked)
+function uxReady(k){if(UXG.no[k]||!uxCtx())return false;if(UXG.P[k==='liquid'?'display':k])return true;
+ try{if(k==='holo')uxProg('holo',UX_V,HM_FS);else if(k==='blinds')uxProg('blinds',UX_V,GB_FS);
+  else{if(!UXG.fl)throw new Error('no float render targets');for(const n in LQE_FS)uxProg(n,LQE_V,LQE_FS[n]);const gl=UXG.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));UXG.pal=t;UXG.pk=''}
+  return true}catch(e){UXG.no[k]=1;dlog('warn','UI animation '+k+': '+(e&&e.message||e));return false}}
+// a click on a strip: a wave of tiles, a ripple, or a burst, from the click
+addEventListener('pointerdown',e=>{const k=S.ui.anim;if(!UXA[k]||e.button!==0||still()||!UXG.gl)return;for(const h of HZ){const r=h.el.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)continue;const px=e.clientX-r.left,py=e.clientY-r.top;
+ if(k==='holo'){const s=uxHoS(h);s.waves.push({x:(px-r.width/2)/s.rH,y:(r.height/2-py)/s.rH,t:s.clock});while(s.waves.length>6)s.waves.shift()}
+ else if(k==='blinds'){const s=uxBlS(h),pr=Math.min(devicePixelRatio||1,S.ui.dpr),oy=(600-r.height)/2;s.waves.set([px*pr,(600-(oy+py))*pr,s.time,1],s.wi*4);s.wi=(s.wi+1)%4}
+ else if(h.lq){const L=LQE.s,q=h.lq,an=Math.hypot(q.dx,q.dy)>1?Math.atan2(q.dy,q.dx):Math.random()*Math.PI*2,dx=Math.cos(an),dy=Math.sin(an),re=L.radius*.5,pu=1400*(L.force/20)*L.push,y=r.height-py;
+  q.puffs.push({ax:px-dx*re,ay:y-dy*re,bx:px+dx*re,by:y+dy*re,vx:dx*pu,vy:dy*pu,radius:L.radius*.9});if(q.puffs.length>4)q.puffs.shift();q.li=performance.now()}break}},{capture:true,passive:true});
+const uxHoS=h=>h.ho||(h.ho={clock:0,waves:[],rH:1,light:{x:0,y:0,vx:0,vy:0,placed:0},hover:{x:0,y:0,vx:0,vy:0,pres:0,placed:0},follow:0,frame:0});
+const uxBlS=h=>h.bl||(h.bl={time:0,sway:Math.random()*20,shift:Math.random()*2,waves:new Float32Array(16),wi:0,hover:0,light:{x:0,y:0,vx:0,vy:0,ready:0}});
+function uxHolo(h,r,W,H,pr,dt,inP,px,py,a){const gl=UXG.gl,P=UXG.P.holo,U=P.uniforms,s=HM.s,st=uxHoS(h),w=r.width,hh=r.height,rH=st.rH=hh/3*600/52,surf=(x,y)=>({x:(x-w/2)/rH,y:(hh/2-y)/rH}),
+  time=17+(s.variation%97)*3.1+h.t*s.speed,asp=w/rH;if(dt>0){st.clock+=dt;st.frame++}st.waves=st.waves.filter(q=>st.clock-q.t<4);
+ const home={x:.46*asp*Math.cos(time*.29+.4),y:.36*Math.sin(time*.41+1.1)},tg=inP?surf(px,py):null,L=st.light,Hv=st.hover;if(!L.placed){L.x=home.x;L.y=home.y;L.placed=1}
+ st.follow+=((tg?1:0)-st.follow)*(1-Math.exp(-dt/(tg?.45:1.2)));const goal=tg?{x:home.x+(tg.x-home.x)*st.follow,y:home.y+(tg.y-home.y)*st.follow}:home;if(dt>0)hmSpring(L,goal,38,11,dt);
+ if(tg){if(!Hv.placed){Hv.x=tg.x;Hv.y=tg.y;Hv.vx=Hv.vy=0;Hv.placed=1}if(dt>0)hmSpring(Hv,tg,90,18,dt)}const hg=tg?1:0;Hv.pres+=(hg-Hv.pres)*(1-Math.exp(-dt/(hg>Hv.pres?.3:.6)));if(!tg&&Hv.pres<.001)Hv.placed=0;
+ const wd=new Float32Array(24);st.waves.forEach((q,i)=>wd.set([q.x,q.y,q.t,1],i*4));const tile=H/3,tc=S.ui.uatc?lbThemeFlat():null;
+ gl.useProgram(P.program);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uRefH,rH*pr);gl.uniform2f(U.uShift,0,tile*.5);gl.uniform1f(U.uPixel,pr*(hh/3)/52);gl.uniform1f(U.uTime,time);gl.uniform1f(U.uClock,st.clock);
+ gl.uniform1f(U.uTile,tile);gl.uniform2f(U.uRot,Math.cos(s.rot),Math.sin(s.rot));gl.uniform1f(U.uGap,s.gap);gl.uniform1f(U.uRound,s.round);gl.uniform1f(U.uBevel,s.bevel);gl.uniform1f(U.uScatter,s.scatter);
+ gl.uniform1f(U.uTilt,s.tilt);gl.uniform1f(U.uSwirl,s.swirl);gl.uniform1f(U.uRipple,s.ripple);gl.uniform1f(U.uBands,s.bands);gl.uniform1f(U.uSoft,.02+.2*s.soft);gl.uniform1f(U.uIntensity,s.int*(1+.6*a));
+ gl.uniform1f(U.uSaturation,s.sat);gl.uniform3f(U.uSpectrum,...s.spec);gl.uniform1f(U.uGlitter,s.glitter);gl.uniform1f(U.uSheen,s.sheen);gl.uniform1f(U.uGrain,s.grain);
+ gl.uniform1f(U.uThemeOn,tc?1:0);if(tc)gl.uniform3fv(U.uTheme,tc);gl.uniform3f(U.uColor,...(tc?[tc[0]*.07,tc[1]*.07,tc[2]*.07]:s.color));gl.uniform3f(U.uMetal,...(tc?[tc[6],tc[7],tc[8]]:s.metal));
+ gl.uniform2f(U.uLight,L.x/1.15,L.y/1.15);gl.uniform4f(U.uHover,Hv.x,Hv.y,s.mRad,.8*Hv.pres*s.mStr);gl.uniform4fv(U.uWaves,wd);gl.uniform4f(U.uIntro,0,0,0,0);gl.uniform1f(U.uFade,s.fade);
+ gl.uniform1f(U.uOpacity,s.opacity);gl.uniform1f(U.uSeed,(s.variation%1000)*.618);gl.uniform1f(U.uFrame,st.frame%613);gl.drawArrays(gl.TRIANGLES,0,3)}
+function uxBlinds(h,r,W,H,pr,dt,inP,px,py,a){const gl=UXG.gl,P=UXG.P.blinds,U=P.uniforms,s=GBL.s,st=uxBlS(h),w=r.width,hh=r.height,PH=600,oy=(PH-hh)/2,ddt=Math.max(0,Math.min(dt,.05));
+ st.time+=ddt;st.sway+=ddt*s.speed*(1+a);st.shift=(st.shift+ddt*s.gSpeed*.06)%2;for(let i=0;i<4;i++)if(st.waves[i*4+3]>0&&st.time-st.waves[i*4+2]>1.6)st.waves[i*4+3]=0;
+ const L=st.light,sw=st.sway;let tx,ty;if(inP){tx=px;ty=oy+py}else{tx=w*(.5+.22*Math.sin(sw*.23)+.05*Math.sin(sw*.61+1.3));ty=PH*(.5+.16*Math.sin(sw*.31+.7)+.04*Math.sin(sw*.83))}
+ if(!L.ready){L.ready=1;L.x=w/2;L.y=PH/2}const om=2.4/s.damp,k=om*om,cc=2*om,n=Math.max(1,Math.ceil(ddt/.008)),hs=ddt/n;for(let i=0;i<n;i++){L.vx+=(k*(tx-L.x)-cc*L.vx)*hs;L.vy+=(k*(ty-L.y)-cc*L.vy)*hs;L.x+=L.vx*hs;L.y+=L.vy*hs}
+ st.hover+=((inP?1:0)-st.hover)*(1-Math.exp(-ddt/.35));
+ const tk=uxThemeKey();if(st.ck!==tk){st.ck=tk;const cs=(S.ui.uatc?lbThemeCols():s.cols).slice(0,8);st.cn=cs.length;while(cs.length<8)cs.push(cs[cs.length-1]);st.cf=new Float32Array(24);cs.forEach((x,i)=>st.cf.set(hexRGB(x).map(v=>v/255),i*3))}
+ gl.useProgram(P.program);gl.uniform2f(U.uResolution,W,PH*pr);gl.uniform2f(U.uOff,0,oy*pr);gl.uniform1f(U.uTime,st.time);gl.uniform2f(U.uMouse,L.x*pr,(PH-L.y)*pr);gl.uniform1f(U.uAngle,s.angle*Math.PI/180);
+ gl.uniform1f(U.uNoise,s.noise);gl.uniform1f(U.uBlindCount,Math.max(1,Math.min(s.blinds,Math.floor(w/s.minW))));gl.uniform1f(U.uSpotlightRadius,s.spotR);gl.uniform1f(U.uSpotlightSoftness,s.spotSoft);
+ gl.uniform1f(U.uSpotlightOpacity,s.spotOp);gl.uniform1f(U.uMirror,s.mirror);gl.uniform1f(U.uDistort,s.distort);gl.uniform1f(U.uShineFlip,s.flip);gl.uniform3fv(U.uColors,st.cf);gl.uniform1i(U.uColorCount,Math.max(2,Math.min(8,st.cn)));
+ gl.uniform1f(U.uShine,s.shine);gl.uniform1f(U.uRelief,s.relief);gl.uniform1f(U.uGlow,s.glow*(1+a));gl.uniform1f(U.uSway,dt>0?s.sway:0);gl.uniform1f(U.uSwayTime,st.sway);gl.uniform1f(U.uHover,st.hover*s.hoverTilt);
+ gl.uniform4fv(U.uWaves,st.waves);gl.uniform1f(U.uIntro,1);gl.uniform1f(U.uIntroX,0);gl.uniform1f(U.uIntroSpan,0);gl.uniform1f(U.uGrainTime,dt>0?Math.floor(st.time*24)*17.13:0);
+ gl.uniform3fv(U.uLightColor,s.light);gl.uniform1f(U.uPerspective,s.persp);gl.uniform1f(U.uGradientShift,st.shift);gl.drawArrays(gl.TRIANGLES,0,3)}
+// the fluid: each strip has its own small simulation
+function uxTarget(w,h,ch){const gl=UXG.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ch===2?gl.RG16F:gl.R16F,w,h,0,ch===2?gl.RG:gl.RED,gl.HALF_FLOAT,null);
+ [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);return{texture:t,framebuffer:fb}}
+function uxLiquid(h,r,W,H,pr,dt,inP,px,py,a){const gl=UXG.gl,P=UXG.P,L=LQE.s,w=r.width,hh=r.height,now=performance.now(),dd=Math.max(0,Math.min(dt,1/30)),pace=Math.min(1,dd*60);
+ const sc=Math.min(1/L.cell,Math.sqrt(140000/(w*hh))),gw=clamp(Math.round(w*sc),16,1024),gh=clamp(Math.round(hh*sc),16,1024);
+ let q=h.lq;if(!q||q.gw!==gw||q.gh!==gh){if(q)for(const k in q.T){gl.deleteTexture(q.T[k].texture);gl.deleteFramebuffer(q.T[k].framebuffer)}
+  q=h.lq={gw,gh,T:{velocity:uxTarget(gw,gh,2),velocityNext:uxTarget(gw,gh,2),divergence:uxTarget(gw,gh,1),pressure:uxTarget(gw,gh,1),pressureNext:uxTarget(gw,gh,1)},
+   splats:[],puffs:[],auto:{phase:Math.random()*100,x:0,y:0,ready:0,ramp:0},li:-1e9,p:null,dx:0,dy:0}}
+ const T=q.T,sw=(x,y)=>{const t=T[x];T[x]=T[y];T[y]=t},tex=(u,t,l)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(l,u)},
+  run=(e,out,bind)=>{gl.useProgram(e.program);gl.uniform2f(e.uniforms.uTexel,1/gw,1/gh);bind(e.uniforms);gl.bindFramebuffer(gl.FRAMEBUFFER,out?out.framebuffer:null);gl.drawArrays(gl.TRIANGLES,0,3)},
+  stroke=(f,t,d,s,rad)=>q.splats.push({ax:f[0],ay:f[1],bx:t[0],by:t[1],vx:clamp((t[0]-f[0])/d*s,-6000,6000),vy:clamp((t[1]-f[1])/d*s,-6000,6000),radius:rad});
+ // the pointer over this strip stirs it (y from the bottom, as the component counts it); a second without that, the auto demo stirs it
+ if(inP&&dd>0){const c=[px,hh-py];if(q.p){const tx=c[0]-q.p[0],ty=c[1]-q.p[1];if(Math.hypot(tx,ty)>.5){q.dx=q.dx*.7+tx*.3;q.dy=q.dy*.7+ty*.3;stroke(q.p,c,dd,(L.force/20)*.15*L.push*pace,L.radius);q.li=now}}q.p=c}else q.p=null;
+ const A=q.auto;if(now-q.li>L.autoResumeDelay&&!inP&&dd>0){A.ramp=Math.min(1,A.ramp+dd/.8);A.phase+=dd*L.autoSpeed*1.6*(1+a);const ph=A.phase,wx=.62*Math.sin(ph*.83+1.3)+.38*Math.sin(ph*1.71+.4),wy=.6*Math.sin(ph*1.07+2.1)+.4*Math.cos(ph*.61+.7),
+   sp=[(.5+.41*wx)*w,(.5+.41*wy)*hh];if(A.ready){const g=.3+.7*Math.pow(.5+.5*Math.sin(ph*2.6),2);stroke([A.x,A.y],sp,dd,(L.force/20)*.45*L.autoIntensity*A.ramp*A.ramp*g*pace,L.radius)}A.x=sp[0];A.y=sp[1];A.ready=1}else if(!(now-q.li>L.autoResumeDelay))A.ramp=0;
+ const pf=q.puffs.shift();if(pf)q.splats.push(pf);
+ if(dd>0){gl.viewport(0,0,gw,gh);const wl=L.walls;
+  q.splats.forEach(s=>{run(P.splat,T.velocityNext,u=>{tex(0,T.velocity.texture,u.uVelocity);gl.uniform2f(u.uSize,w,hh);gl.uniform4f(u.uSegment,s.ax,s.ay,s.bx,s.by);gl.uniform2f(u.uForce,s.vx,s.vy);gl.uniform1f(u.uRadius,s.radius)});sw('velocity','velocityNext')});
+  const ps=Math.ceil(L.viscosity*4);for(let i=0;i<ps;i++){run(P.smooth,T.velocityNext,u=>{tex(0,T.velocity.texture,u.uVelocity);gl.uniform1f(u.uAmount,Math.min(1,L.viscosity*4-i)*.9)});sw('velocity','velocityNext')}
+  run(P.divergence,T.divergence,u=>{tex(0,T.velocity.texture,u.uVelocity);gl.uniform1f(u.uWalls,wl)});
+  for(let i=0;i<32;i++){run(P.pressure,T.pressureNext,u=>{tex(0,T.pressure.texture,u.uPressure);tex(1,T.divergence.texture,u.uDivergence);gl.uniform1f(u.uWalls,wl)});sw('pressure','pressureNext')}
+  run(P.project,T.velocityNext,u=>{tex(0,T.pressure.texture,u.uPressure);tex(1,T.velocity.texture,u.uVelocity);gl.uniform1f(u.uWalls,wl)});sw('velocity','velocityNext');
+  run(P.advect,T.velocityNext,u=>{tex(0,T.velocity.texture,u.uVelocity);gl.uniform2f(u.uStep,dd/w,dd/hh);gl.uniform1f(u.uKeep,lqKeep(L.persistence,dd));gl.uniform1f(u.uWalls,wl)});sw('velocity','velocityNext')}
+ q.splats.length=0;
+ const tk=uxThemeKey();if(UXG.pk!==tk){UXG.pk=tk;gl.bindTexture(gl.TEXTURE_2D,UXG.pal);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,lqPalette(S.ui.uatc?lbThemeCols():L.colors))}
+ gl.viewport(0,0,W,H);run(P.display,null,u=>{tex(0,T.velocity.texture,u.uVelocity);tex(1,UXG.pal,u.uPalette);gl.uniform2f(u.uSimSize,gw,gh);gl.uniform1f(u.uSpeedScale,1.25*L.intensity*(1+.5*a)/(.84*Math.max(w,hh)));gl.uniform4f(u.uBackground,0,0,0,0)})}
+function uxAnim(dt){const k=S.ui.anim,ok=uxReady(k);HZ.forEach(h=>{h.el.classList.toggle('tw',ok);const bl=ok&&k==='blinds'?'lighten':'';if(h.c.style.mixBlendMode!==bl)h.c.style.mixBlendMode=bl});if(!ok)return;
+ const gl=UXG.gl,cv=UXG.cv,U2=S.ui,pr=Math.min(devicePixelRatio||1,U2.dpr),VW=innerWidth,VH=innerHeight,stl=still(),vis=[];
+ HZ.forEach(h=>{const act=h.mod.classList.contains('act'),press=h.mod.classList.contains('press');h.t+=stl?0:dt*(press?3.5:act?2:1);h.a+=((act?1:0)-h.a)*Math.min(1,dt*6);
+  if(!kkSeen(h.el))return;const r=h.el.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>VH||r.right<0||r.left>VW)return;
+  const W=Math.max(1,Math.round(r.width*pr)),H=Math.max(1,Math.round(r.height*pr));if(h.c.width!==W||h.c.height!==H){h.c.width=W;h.c.height=H}vis.push([h,r,W,H])});
+ if(!vis.length)return;const mw=Math.max(...vis.map(v=>v[2])),mh=Math.max(...vis.map(v=>v[3]));if(cv.width<mw||cv.height<mh){cv.width=Math.max(cv.width,mw);cv.height=Math.max(cv.height,mh)}
+ gl.bindVertexArray(UXG.vao);gl.disable(gl.BLEND);
+ vis.forEach(([h,r,W,H])=>{const act=h.mod.classList.contains('act'),inP=!!U2.cur&&act&&PX>=r.left&&PX<=r.right&&UXPY>=r.top&&UXPY<=r.bottom,pdt=stl?0:dt*(h.mod.classList.contains('press')?3.5:act?2:1);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.SCISSOR_TEST);
+  (k==='holo'?uxHolo:k==='blinds'?uxBlinds:uxLiquid)(h,r,W,H,pr,pdt,inP,PX-r.left,UXPY-r.top,h.a);
+  h.x.globalCompositeOperation='copy';h.x.globalAlpha=U2.op*(.55+.45*h.a);h.x.drawImage(cv,0,cv.height-H,W,H,0,0,W,H);h.x.globalAlpha=1;
+  if(U2.fade>0){const g=h.x.createLinearGradient(0,0,W*U2.fade,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');h.x.globalCompositeOperation='destination-in';h.x.fillStyle=g;h.x.fillRect(0,0,W,H)}h.x.globalCompositeOperation='source-over'});gl.bindVertexArray(null)}// Left fade above, as Twilight Lines;// GL draws from the bottom-left corner
+{const base=uiAnim;uiAnim=function(dt){if(!UXA[S.ui.anim]){HZ.forEach(h=>{if(h.c.style.mixBlendMode)h.c.style.mixBlendMode=''});return base(dt)}uxAnim(dt)}}
+// the settings for the three: Effect colors, the strip's opacity, left fade and pixel ratio, and Cursor follow
+{const base=uiAnimUI;uiAnimUI=function(){base();const k=S.ui.anim,el=$('uiSet');if(!UXA[k]||!el||!TWL)return;const U2=S.ui;
+ if(!uxReady(k)){hint(el,'This browser can’t run '+(UIA.find(a=>a[0]===k)||[,k])[1]+' in the header strips (it needs WebGL2'+(k==='liquid'?' with float render targets':'')+'), so the classic stripes stay.');return}
+ {const l=mk('label'),q=mk('select');[[0,'Original'],[1,'Theme colors']].forEach(([v,n])=>{const o=mk('option');o.value=v;o.textContent=n;q.appendChild(o)});q.value=U2.uatc?1:0;q.onchange=()=>{U2.uatc=+q.value;thSave()};l.append('Effect colors',q);el.appendChild(l)}
+ UIP.filter(p=>['op','fade','dpr'].includes(p[0])).forEach(([k2,n,mn,mx,st])=>el.appendChild(sl(U2,k2,mn,mx,st,n,thSave,true)));
+ const c=mk('button');c.textContent='Cursor follow: '+(U2.cur?'On':'Off');c.classList.toggle('on',!!U2.cur);c.setAttribute('aria-pressed',U2.cur?'true':'false');c.onclick=()=>{U2.cur=U2.cur?0:1;thSave();uiAnimUI()};el.appendChild(c)};
+ uiAnimUI()}
 // ================= Release the krack: one-press exploration on the selected layer =================
 // Clears the layer's Krack'd FX, then turns on up to four random filters, each with one random setting that reacts to band 1 or band 4; picks a random form
 // (not Custom), grid style (dots, lines or both) and blend mode (never Multiply or Subtract), and a few random Motion, Volume, Look, Noise and Grid settings; sets the camera's auto orbit to a small
@@ -4620,7 +4731,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.0.11';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.0.12';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */
@@ -5594,7 +5705,7 @@ function headTab(el){const h=S.head,sub=n=>{const b=mk('div','hsub');b.textConte
  hint(el,'Set a layer’s source to Head in the visualizer to show it. The head is CHIMERA’s (chimera.audio, MIT): the lyrics’ timed words become sounds, and the jaw, lips and tongue are planned to fit each word’s start and end; edit the timing in Lyrics and the head follows. Made of Waveform: the head is built from this layer’s waveform volume, so Wave height, Noise, Size by volume, Density, Brightness, Glow, the colour modes, Volume and Transform all work on it, and Time runs sets which way the spectrum’s history travels over the head. The Camera variables, orbit and drag work as on any layer. Nod moves the head on beats, Spin turns it continuously, Jaw from level lets the vocal’s loudness open the jaw wider. Draw is the visualizer’s dots / lines button. Exaggerate takes the jaw, lips and tongue past speech; Mouth echoes leaves fading copies of where they just were; X-ray fades the skin and brightens the inside (or the reverse below 0). Voice changes the head’s size and shape and how its mouth moves.')}
 
 // the build, so a cached page can be told from a new one
-try{dlog('info','build '+'2026-12-10 22:51 UTC')}catch(e){}
+try{dlog('info','build '+'2026-12-11 01:59 UTC')}catch(e){}
 
 // ---- the top FX layer's row in the layer panel (fixed above A B C) and its note in the Krack'd FX module ----
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
