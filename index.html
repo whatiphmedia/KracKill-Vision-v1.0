@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://huggingface.co/onnx-community/depth-anything-v2-small/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.3.0</title>
+<title>KracKill$ Vision v1.3.1</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -229,7 +229,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.0</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.1</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -244,8 +244,8 @@ if(m.css){var st=document.createElement('style');st.textContent=m.css;document.h
      <div id="kvSel" class="kvg"></div><div id="kvSl" class="row"></div></div></div></section>
    <section class="mod" id="mBg" data-b="1.9"><div class="in"><div class="mh"><h2>Backgrounds</h2><i class="hz"></i></div>
     <div class="mb"><div class="row"><button id="bgOn" aria-pressed="false">Background off</button><select id="bgSel" aria-label="Background" style="flex:1 1 9em"></select></div>
-     <div class="row"><select id="bgPos" aria-label="Place in the layer stack" title="Where the background sits in the layer stack (you can also drag its row in the layer panel)" style="flex:1 1 9em"><option value="0">Under every layer</option><option value="1">Above the bottom layer</option><option value="2">Above two layers</option><option value="3">Over every layer</option></select><button id="bgFx" title="Krack’d FX for the background only">Its FX</button><button id="bgRst" title="Restore this background’s settings">Reset</button></div>
-     <div class="hint">An animated backdrop on its own layer, under the others unless you move it. Every setting can follow the music: pick a source and an amount beside it.</div><div id="bgVars"></div></div></div></section>
+     <div class="row"><button id="bgFx" title="Krack’d FX for the background only">Its FX</button><button id="bgRst" title="Restore this background’s settings">Reset</button></div>
+     <div class="hint">An animated backdrop on its own layer. It sits under the bottom layer. Press a layer button above to put it under that layer, or drag its BG row in the layer panel. Every setting can follow the music: pick a source and an amount beside it.</div><div id="bgVars"></div></div></div></section>
    <section class="mod" id="mFx" data-b="1.7"><div class="in"><div class="mh"><h2>Krack’d FX</h2><i class="hz"></i></div>
     <div class="mb"><div class="row"><button id="fxOff">All off</button><button id="fxRst" title="Turn every filter off and restore its settings">Reset to default</button></div><div class="hint">Runs on top of Krack’d Vision, live and in the export. Drag the Order list to choose the stacking: the top filter is applied last, over the rest. Click a group to open it.</div><div id="fxMask"></div><div id="fxOrd" role="list" aria-label="Filter order, top to bottom" hidden></div><div id="fxList"></div></div></div></section>
   </div>
@@ -297,7 +297,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.3.0');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.3.1');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -595,7 +595,7 @@ const VCORE=VARS.filter(v=>v[5]!=='FX'&&v[5]!=='BG').map(v=>v[0]);FXL.forEach(f=
 // ---- layers a, b, c: everything below in LST is per layer; S keeps app-wide settings and exposes the bound layer's keys ----
 const LST=()=>({cam:{az:0,el:0,dist:4.4,px:0,py:0},shk:{shr:1,shm:1,rt:0,sd:0},ldir:0,lgap:1,nxp:120,lfo:[{sh:0,rt:4,hz:1,ph:0},{sh:1,rt:2,hz:.5,ph:0}],shape:'tunnel',lines:false,dots:1,cmode:0,blend:'screen',blendTo:'pts',nx:120,ny:1,nz:160,lv:10,seam:'mirror',cust:{mode:'float',h:.8,src:'',name:'',spec:0,ss:.1,bg:0,cut:0,obj:'',objn:''},sph:{ax:0,gap:0},kv:{on:0,geo:0,mode:0,proj:0,loop:0,time:0,speed:2,retro:0},turns:2,gain:0,tilt:0,disp:0,win:'blackman',floor:-150,ceil:-12,decay:.08,sens:1,attack:.9,comp:0,lowCut:20,highCut:20000,
  bands:[{on:1,lo:20,hi:120,c:'#ff4d6d',g:1,r:.5},{on:1,lo:120,hi:500,c:'#ffb703',g:1,r:.5},{on:1,lo:500,hi:2000,c:'#4ade80',g:1,r:.5},{on:1,lo:2000,hi:6000,c:'#38bdf8',g:1,r:.5},{on:1,lo:6000,hi:20000,c:'#a78bfa',g:1,r:.5},{on:0,lo:60,hi:250,c:'#f472b6',g:1,r:.5}],
- link:[1,1,1,1,0],lvl:{g:1,r:.5},bt:{g:1,r:.5},vars:{},fx:{},fxo:[],fxt:{},mask:{mode:0,inv:0,fall:.03,size:1,sh:[]},vid:{src:'wave',fit:0,mk:0,mm:0,inv:0},wiki:{mk:'#fff200',st:[1,1,1,1,1],shr:1,shm:1,rt:0,sd:0,lk:0,sc:{bg:0,col:0,src:0,wg:1,v:0},rn:{bg:0,cs:0,sc:1}},head:{sty:0,col:0,wd:1,fn:0,dir:0,wcol:'#7dff9a',vb:0,gz:0,ws:0}});
+ link:[1,1,1,1,0],lvl:{g:1,r:.5},bt:{g:1,r:.5},vars:{},fx:{},fxo:[],fxt:{},mask:{mode:0,inv:0,fall:.03,size:1,sh:[]},vid:{src:'wave',fit:0,mk:0,mm:0,inv:0},wiki:{mk:'#fff200',st:[1,1,1,1,1],shr:1,shm:1,rt:0,sd:0,lk:0,sc:{bg:0,col:0,src:0,wg:1,v:0},rn:{bg:4,cs:0,sc:1,wd:4}},head:{sty:0,col:0,wd:1,fn:0,dir:0,wcol:'#7dff9a',vb:0,gz:0,ws:0}});
 const LK=Object.keys(LST());
 const S={grid:true,pal:['#14004d','#00aaff','#29ffa0','#ffe600','#ff2bd6'],theme:'MONO',acc:'',facc:'',fauto:true,outVol:1,
  lay:[{on:1,bl:0,op:1},{on:0,bl:1,op:1},{on:0,bl:2,op:1}],lord:[0,1,2],al:0,// lord: layer stack, top to bottom
@@ -1688,7 +1688,7 @@ const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(esc
 function varsDiff(v){const o={};for(const k in v){const d=DEFV[k];if(!d||JSON.stringify(v[k])!==JSON.stringify(d))o[k]=v[k]}return o}
 function fixSt(s,i){s=s&&typeof s==='object'?s:{};const o=LST(),d=LST(),b=Array.isArray(s.bands)?s.bands:[];{const c=s.cam&&typeof s.cam==='object'?s.cam:{};o.cam={az:num(c.az,-1e4,1e4,0),el:num(c.el,-1.5,1.5,0),dist:num(c.dist,1,14,4.4),px:num(c.px,-50,50,0),py:num(c.py,-50,50,0)}}
  o.shape=s.shape==='wall'?'plane':s.shape==='spiral'?'helix':SHP.some(x=>x[0]===s.shape)?s.shape:i===1?'sphere':'tunnel';o.lines=!!s.lines;o.dots=s.dots===0&&o.lines?0:1;o.cmode=int(s.cmode,0,2,i===1?1:0);o.blend=BL[s.blend]?s.blend:'screen';o.blendTo=['pts','lns','both'].includes(s.blendTo)?s.blendTo:'pts';
- o.nx=int(s.nx,16,256,d.nx);o.nz=int(s.nz,8,320,d.nz);o.ldir=int(s.ldir,0,2,0);{const k=s.shk&&typeof s.shk==='object'?s.shk:{};o.shk={shr:[1,2,3,4].includes(k.shr)?k.shr:1,shm:k.shm===0?0:1,rt:int(k.rt,0,5,0),sd:int(k.sd,0,9999,0)}}o.nxp=int(s.nxp,16,256,d.nx);o.lgap=int(s.lgap,1,16,1);o.lv=int(s.lv,4,24,d.lv);{const w=s.wiki&&typeof s.wiki==='object'?s.wiki:{};o.wiki={mk:isHex(w.mk)?w.mk:d.wiki.mk,st:Array.isArray(w.st)&&w.st.length===5?w.st.map(v=>v?1:0):d.wiki.st.slice(),shr:[1,2,3,4].includes(w.shr)?w.shr:1,shm:w.shm===0?0:1,rt:int(w.rt,0,5,0),sd:int(w.sd,0,9999,0),lk:[1,2].includes(w.lk)?w.lk:0,rn:(q=>({bg:[0,1,2,3].includes(q.bg)?q.bg:0,cs:[0,1].includes(q.cs)?q.cs:0,sc:q.sc===0?0:1}))(w.rn&&typeof w.rn==='object'?w.rn:{}),sc:(q=>({bg:[0,1,2,3].includes(q.bg)?q.bg:0,col:[0,1,2].includes(q.col)?q.col:0,src:q.src===1?1:0,wg:q.wg===0?0:1,v:[0,1,2].includes(q.v)?q.v:0}))(w.sc&&typeof w.sc==='object'?w.sc:{})};if(!o.wiki.st.some(v=>v))o.wiki.st[0]=1}
+ o.nx=int(s.nx,16,256,d.nx);o.nz=int(s.nz,8,320,d.nz);o.ldir=int(s.ldir,0,2,0);{const k=s.shk&&typeof s.shk==='object'?s.shk:{};o.shk={shr:[1,2,3,4].includes(k.shr)?k.shr:1,shm:k.shm===0?0:1,rt:int(k.rt,0,5,0),sd:int(k.sd,0,9999,0)}}o.nxp=int(s.nxp,16,256,d.nx);o.lgap=int(s.lgap,1,16,1);o.lv=int(s.lv,4,24,d.lv);{const w=s.wiki&&typeof s.wiki==='object'?s.wiki:{};o.wiki={mk:isHex(w.mk)?w.mk:d.wiki.mk,st:Array.isArray(w.st)&&w.st.length===5?w.st.map(v=>v?1:0):d.wiki.st.slice(),shr:[1,2,3,4].includes(w.shr)?w.shr:1,shm:w.shm===0?0:1,rt:int(w.rt,0,5,0),sd:int(w.sd,0,9999,0),lk:[1,2].includes(w.lk)?w.lk:0,rn:(q=>({wd:[0,1,2,3,4].includes(q.wd)?q.wd:4,bg:[0,1,2,3,4].includes(q.bg)?q.bg:4,cs:[0,1].includes(q.cs)?q.cs:0,sc:q.sc===0?0:1}))(w.rn&&typeof w.rn==='object'?w.rn:{}),sc:(q=>({bg:[0,1,2,3].includes(q.bg)?q.bg:0,col:[0,1,2].includes(q.col)?q.col:0,src:q.src===1?1:0,wg:q.wg===0?0:1,v:[0,1,2].includes(q.v)?q.v:0}))(w.sc&&typeof w.sc==='object'?w.sc:{})};if(!o.wiki.st.some(v=>v))o.wiki.st[0]=1}
 {const h=s.head&&typeof s.head==='object'?s.head:{};o.head={sty:h.sty?1:0,col:h.col?1:0,vb:[0,1,2].includes(h.vb)?h.vb:0,gz:h.gz?1:0,ws:h.ws?1:0,wd:h.wd===0?0:1,fn:Number.isInteger(h.fn)&&h.fn>=0&&h.fn<7?h.fn:0,dir:[0,1,2].includes(h.dir)?h.dir:0,wcol:isHex(h.wcol)?h.wcol:'#7dff9a'}}o.lfo=d.lfo.map((x,i)=>{const q=Array.isArray(s.lfo)&&s.lfo[i]&&typeof s.lfo[i]==='object'?s.lfo[i]:{};return{sh:int(q.sh,0,7,x.sh),rt:int(q.rt,0,9,x.rt),hz:num(q.hz,.01,20,x.hz),ph:num(q.ph,0,1,x.ph)}});o.turns=num(s.turns,0,8,d.turns);o.seam=s.seam==='blend'?'blend':'mirror';
  Object.assign(o,{gain:num(s.gain,-24,36,0),tilt:num(s.tilt,-6,9,0),disp:int(s.disp,0,2,0),win:s.win==='hann'?'hann':'blackman',floor:num(s.floor,FINF,-20,FINF),ceil:num(s.ceil,-80,0,d.ceil),decay:num(s.decay,.002,.08,d.decay),
   sens:num(s.sens,.3,3,d.sens),attack:num(s.attack,.1,1,d.attack),comp:num(s.comp,0,1,0),lowCut:num(s.lowCut,20,2000,20),highCut:num(s.highCut,2000,20000,20000)});
@@ -1845,7 +1845,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.3.0 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.3.1 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -1871,7 +1871,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('oscp').hidden&&$('cfm').
 addEventListener('pointerdown',e=>{const p=$('oscp');if(!p.hidden&&!p.contains(e.target)&&e.target!==$('bOsc'))oscOpen(false)});
 
 // ================= hover / drag-over scaling: immediate, 15 %, spring-eased so it stays fluid even when interrupted; visualizer fixed =================
-const GR={L:['mVars','mVis','mFx'],R:['mPal','mTheme','mAudio'],B:['mTime','mExp']},SC=1.15,LEAVE=150;let pressed=false,pend=false,fT=0,fCur=null,scMoving=false;
+const GR={L:['mVars','mVis','mBg','mFx'],R:['mPal','mTheme','mAudio'],B:['mTime','mExp']},SC=1.15,LEAVE=150;let pressed=false,pend=false,fT=0,fCur=null,scMoving=false;
 const RM=matchMedia('(prefers-reduced-motion: reduce)'),still=()=>RM.matches&&!S.ui.mo;// the system asks for reduced motion and the Motion option follows it
 // hover scaling: one JS tween drives every module's flex weight (--k), content scale (--z) and the column widths (--wl/--wr) together, eased over 0.2 s
 let scT=0,scA=null,scRaf=0;const SCD=200,CURV={},EZ=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;// ease-in-out cubic
@@ -2362,10 +2362,10 @@ function pgBoxes(){[...PGM].forEach(id=>{const h=document.querySelector('#'+id+'
  if(id==='mViz'){const t=mk('small');t.textContent='Layer';g.appendChild(t)}
  LY.forEach((L,i)=>{const b=mk('button');b.textContent=L.id;b.title=id==='mViz'?'Select layer '+L.id+' (every module follows)':'Show layer '+L.id+' settings in this module';b.onclick=()=>{if(id==='mViz')setActive(i);else{PG[id]=i;refreshMod(id)}};g.appendChild(b)});
  if(id==='mFx'||id==='mVars'){const b=mk('button','pgtop');b.textContent='top';b.title=id==='mFx'?'The top FX layer: its own effects over the whole composition, above every layer':'The top FX layer’s effect settings: make them follow the music';b.onclick=()=>{PG[id]=3;refreshMod(id)};g.appendChild(b);const c=mk('button','pgtop');c.textContent='bg';c.title=id==='mFx'?'The background layer’s own effects':'The background layer’s effect settings';c.onclick=()=>{PG[id]=4;refreshMod(id)};g.appendChild(c)}h.appendChild(g)})}
-function pgUI(){document.querySelectorAll('.pg').forEach(g=>{const cur=g.dataset.m==='mViz'?S.al:PG[g.dataset.m];g.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('dim',!(i===3?LFX.on:i===4?S.bgs.on:S.lay[i].on));b.setAttribute('aria-pressed',i===cur?'true':'false')})})}
+function pgUI(){document.querySelectorAll('.pg:not(.bgpg)').forEach(g=>{const cur=g.dataset.m==='mViz'?S.al:PG[g.dataset.m];g.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('dim',!(i===3?LFX.on:i===4?S.bgs.on:S.lay[i].on));b.setAttribute('aria-pressed',i===cur?'true':'false')})})}
 function setActive(i){S.al=i;bind(LY[i]);PGM.forEach(m=>PG[m]=i);PGM.forEach(refreshMod);vizUI();cpUI();$('status').textContent='Layer '+LY[i].id+' selected'+(S.lay[i].on?'':' (hidden: switch it on in the layer panel)')}
 function vizUI(){shpUI();withL(LOF(PG.mVars),()=>{$('cmode').value=S.cmode;$('dispSel').value=S.disp|0});gstUI();$('bGrid').classList.toggle('on',S.grid);lypUI();pgUI();mkpUI();vSrcUI();bgUI()}
-function lypUI(){const el=$('lyp'),t=mk('b');el.innerHTML='';const mn=el.classList.contains('min');t.textContent=(mn?'▸ ':'▾ ')+'Layers · top to bottom';t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-expanded',mn?'false':'true');t.style.cursor='pointer';t.onpointerdown=()=>{el._pt=1};t.onclick=()=>{if(el.dataset.fold)return;const kb=!el._pt;el._pt=0;const h0=el.offsetHeight,cl=!el.classList.contains('min'),ez='cubic-bezier(.65,0,.35,1)',D=still()?0:240;const go=(a,b,f)=>{el.dataset.fold=1;el.style.overflow='hidden';const an=el.animate([{height:a+'px'},{height:b+'px'}],{duration:D,easing:ez});an.onfinish=an.oncancel=()=>{el.style.overflow='';delete el.dataset.fold;if(f)f();if(typeof vzTopFit==='function')vzTopFit()}};if(cl){const s=getComputedStyle(el),h1=t.offsetHeight+parseFloat(s.paddingTop)+parseFloat(s.paddingBottom)+parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth)-8;go(h0,h1,()=>{el.classList.add('min');lypUI();if(kb)el.querySelector('b').focus()})}else{el.classList.remove('min');lypUI();const h1=el.offsetHeight;go(h0,h1);if(kb)el.querySelector('b').focus()}};t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click()}};el.appendChild(t);
+function lypUI(){if(typeof bgPosUI==="function")bgPosUI();const el=$('lyp'),t=mk('b');el.innerHTML='';const mn=el.classList.contains('min');t.textContent=(mn?'▸ ':'▾ ')+'Layers · top to bottom';t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-expanded',mn?'false':'true');t.style.cursor='pointer';t.onpointerdown=()=>{el._pt=1};t.onclick=()=>{if(el.dataset.fold)return;const kb=!el._pt;el._pt=0;const h0=el.offsetHeight,cl=!el.classList.contains('min'),ez='cubic-bezier(.65,0,.35,1)',D=still()?0:240;const go=(a,b,f)=>{el.dataset.fold=1;el.style.overflow='hidden';const an=el.animate([{height:a+'px'},{height:b+'px'}],{duration:D,easing:ez});an.onfinish=an.oncancel=()=>{el.style.overflow='';delete el.dataset.fold;if(f)f();if(typeof vzTopFit==='function')vzTopFit()}};if(cl){const s=getComputedStyle(el),h1=t.offsetHeight+parseFloat(s.paddingTop)+parseFloat(s.paddingBottom)+parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth)-8;go(h0,h1,()=>{el.classList.add('min');lypUI();if(kb)el.querySelector('b').focus()})}else{el.classList.remove('min');lypUI();const h1=el.offsetHeight;go(h0,h1);if(kb)el.querySelector('b').focus()}};t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click()}};el.appendChild(t);
  lypTop(el);const rows=S.lord.slice();rows.splice(3-S.bgs.pos,0,'bg');rows.forEach(i=>{const B=i==='bg',ly=B?S.bgs:S.lay[i],L=B?LBG:LY[i],r=mk('div','lr'+(B?' lbg':'')),g=mk('button','lgrip'),s=mk('button','lsel'+(!B&&S.al===i?' on':'')),e=mk('button','leye'+(ly.on?' on':'')),q=mk('select'),o=mk('input');r.dataset.i=i;
  g.textContent='⠿';g.title='Drag up or down to reorder (or focus and press ↑ / ↓)';g.setAttribute('aria-label','Reorder layer '+L.id);g.onkeydown=ev=>{if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){ev.preventDefault();(B?bgMove:lyMove)(i,ev.key==='ArrowUp'?-1:1)}};
  // the drag is tracked on the window: moving the row in the DOM would otherwise drop pointer capture mid-drag
@@ -2376,19 +2376,25 @@ function lypUI(){const el=$('lyp'),t=mk('b');el.innerHTML='';const mn=el.classLi
  s.textContent=L.id;s.title=B?'Edit the background in the Backgrounds module':'Edit layer '+L.id;s.onclick=()=>B?bgOpen():setActive(i);e.textContent=ly.on?'On':'Off';e.title=B?'Show or hide the background':'Show or hide layer '+L.id;e.setAttribute('aria-pressed',ly.on?'true':'false');e.onclick=()=>{ly.on=ly.on?0:1;lypUI();pgUI();if(B)bgUI();updInfo()};
  BLM.forEach((n,j)=>{const op=mk('option');op.value=j;op.textContent=n;q.appendChild(op)});q.value=ly.bl;q.setAttribute('aria-label','Layer '+L.id+' blend mode');q.title='Blend mode of layer '+L.id+' over the layers below it';q.onchange=()=>{ly.bl=+q.value;updInfo()};
  o.type='range';Object.assign(o,{min:0,max:1,step:.01});o.value=ly.op;o.title='Layer '+L.id+' opacity';o.setAttribute('aria-label',o.title);o.oninput=()=>ly.op=+o.value;r.append(g,s,e,q,o);el.appendChild(r)})}
-function bgMove(i,d){const n=clamp(S.bgs.pos-d,0,3);if(n===S.bgs.pos)return;S.bgs.pos=n;lypUI();updInfo();const g=$('lyp').querySelector('.lr.lbg .lgrip');if(g)g.focus()}
+function bgMove(i,d){const n=clamp(S.bgs.pos-d,0,3);if(n===S.bgs.pos)return;S.bgs.pos=n;bgPosUI();lypUI();updInfo();const g=$('lyp').querySelector('.lr.lbg .lgrip');if(g)g.focus()}
 // ---- Backgrounds module: pick one; only its own settings (and the shared ones) are listed, each with a music source like any variable ----
-function bgOpen(){const m=$('mBg');if(!m)return;if(m.classList.contains('min')&&typeof modMin==='function')modMin(m,false);m.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})}
+function modOpen(id){if(typeof MNSET!=='undefined'&&MNSET.has(id))mnTog(id)}
+function bgOpen(){const m=$('mBg');if(!m)return;modOpen('mBg');m.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})}
 function bgUI(){const sel=$('bgSel');if(!sel)return;if(!sel.options.length)BGL.forEach(b=>{const o=mk('option');o.value=b[0];o.textContent=b[1];sel.appendChild(o)});const id=bgId();sel.value=id;
  const on=$('bgOn');on.classList.toggle('on',!!S.bgs.on);on.textContent=S.bgs.on?'Background on':'Background off';on.setAttribute('aria-pressed',S.bgs.on?'true':'false');
- const pos=$('bgPos');pos.value=S.bgs.pos;const el=$('bgVars');el.innerHTML='';
+ bgPosUI();const el=$('bgVars');el.innerHTML='';
  withL(LBG,()=>{const grp=(h,ks)=>{const b=mk('div','bgb'),hh=mk('div','kh');hh.textContent=h;b.appendChild(hh);ks.forEach(k=>{if(VD[k][7]){const c=S.vars[k],r=mk('div','krow'),n=mk('b'),kc=mk('div','kc'),q=mk('select');n.textContent=VD[k][1];VD[k][7].forEach((x,j)=>{const o=mk('option');o.value=j;o.textContent=x;q.appendChild(o)});
     q.value=Math.round(c.base);q.setAttribute('aria-label',VD[k][1]);q.onchange=()=>{c.base=+q.value;updInfo()};kc.appendChild(q);r.append(n,kc);b.appendChild(r)}else b.appendChild(varRow(k))});el.appendChild(b)};
   const ks=BGK(id);grp(BGD[id][1],ks.slice(BGC.length));grp('Every background',ks.slice(0,BGC.length))})}
 $('bgOn').onclick=()=>{S.bgs.on=S.bgs.on?0:1;bgUI();lypUI();pgUI();updInfo();$('status').textContent=S.bgs.on?'Background on: '+BGD[bgId()][1]+(S.bgs.pos?'':', under every layer'):'Background off'};
 $('bgSel').onchange=e=>{S.bgs.k=e.target.value;if(!S.bgs.on)S.bgs.on=1;bgUI();lypUI();pgUI();updInfo()};
-$('bgPos').onchange=e=>{S.bgs.pos=+e.target.value;lypUI();updInfo()};
-$('bgFx').onclick=()=>{PG.mFx=4;refreshMod('mFx');const m=$('mFx');if(m){if(m.classList.contains('min')&&typeof modMin==='function')modMin(m,false);m.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})}};
+// the background's place in the stack, picked in its header like the other modules' layer buttons: under a layer, or 'top' over all of them
+function bgPosUI(){const h=document.querySelector('#mBg .mh');if(!h)return;let g=h.querySelector('.bgpg');if(!g){g=mk('span','pg bgpg');g.dataset.m='bg';g.setAttribute('role','group');g.setAttribute('aria-label','Background sits under');h.appendChild(g)}
+ g.innerHTML='';const top=S.lord.slice();// top to bottom; under layer lord[r] is pos 2-r
+ top.forEach((li,r)=>{const b=mk('button'),p=2-r;b.type='button';b.textContent=LY[li].id;b.title=(r===2?'Under every layer (below layer ':'Under layer ')+LY[li].id+(r===2?')':'');b.classList.toggle('on',S.bgs.pos===p);b.classList.toggle('dim',!S.lay[li].on);b.setAttribute('aria-pressed',S.bgs.pos===p?'true':'false');b.onclick=()=>bgPlace(p);g.appendChild(b)});
+}
+function bgPlace(p){S.bgs.pos=p;bgPosUI();lypUI();updInfo();$('status').textContent='Background '+(p===3?'over every layer':p===0?'under every layer':'under layer '+LY[S.lord[2-p]].id)}
+$('bgFx').onclick=()=>{PG.mFx=4;refreshMod('mFx');const m=$('mFx');if(m){modOpen('mFx');m.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})}};
 $('bgRst').onclick=()=>{withL(LBG,()=>resetVars(BGK(bgId())));bgUI();updInfo();$('status').textContent='Background settings restored'};
 function lyMove(i,d){const p=S.lord.indexOf(i),n=clamp(p+d,0,2);if(n===p)return;S.lord.splice(p,1);S.lord.splice(n,0,i);lypUI();updInfo();const g=$('lyp').querySelector('.lr[data-i="'+i+'"] .lgrip');if(g)g.focus()}
 // mask drawing on the visualizer (targets the Krack’d FX module's page layer)
@@ -2674,7 +2680,7 @@ function vidTab(el){const L=CUR,vq=VL.find(l=>l.v&&l.route===L.i),c=S.vid,box=mk
 // ---- module minimize: side modules roll up to their header, Export folds to the right (same timing as the hover scaling) ----
 const MNS=[...GR.L,...GR.R],MNX='mExp';var MNV={};let mnA={},mnR=0;
 // first visit (and Re-launch) opens with Krack'd Vision, Krack'd FX, Color Palette, Krack'd Theme and Export minimized, and on phones Variable Matrix too; after that the page remembers your choice
-const MN_DEF=['mVis','mFx','mPal','mTheme','mExp'].concat(matchMedia('(max-width:999px)').matches?['mVars']:[]);
+const MN_DEF=['mVis','mBg','mFx','mPal','mTheme','mExp'].concat(matchMedia('(max-width:999px)').matches?['mVars']:[]);
 var MNSET=new Set((()=>{try{const t=localStorage.getItem('kk-mn');if(t===null)return MN_DEF;const a=parseSafe(t);return Array.isArray(a)?a:MN_DEF}catch(e){return MN_DEF}})().filter(id=>MNS.includes(id)||id===MNX));
 function mnH(id){const m=$(id);if(id===MNX)return 34;const h=m.querySelector('.mh'),z=parseFloat(zEl(id).style.getPropertyValue('--z'))||1;return Math.ceil(h.offsetHeight*z)+3}
 function mnSet(id,v){MNV[id]=v;const m=$(id);m.style.setProperty('--mn',v.toFixed(4));m.style.setProperty('--mnh',mnH(id)+'px');m.classList.toggle('mn',v>=.999)}
@@ -3342,28 +3348,346 @@ const scOn=()=>!!(S.wiki&&S.wiki.lk===1),rnOn=()=>!!(S.wiki&&S.wiki.lk===2);
 // the newest word lands a little larger. Drawn once per cut on a 2D canvas, like the other looks.
 const RNF=[['Georgia,serif','700',''],['"Times New Roman",serif','400',''],['"Times New Roman",serif','700','italic'],['Impact,"Arial Black",sans-serif','400',''],['"Arial Black",Arial,sans-serif','900',''],
  ['"Courier New",monospace','700',''],['Verdana,sans-serif','700',''],['"Trebuchet MS",sans-serif','400','italic'],['Didot,"Bodoni 72",Georgia,serif','400',''],['"Helvetica Neue",Helvetica,Arial,sans-serif','300',''],['Rockwell,"Courier New",serif','700',''],['"Brush Script MT",cursive','400','italic']];
-const RNP=[['#f4f1e8','#111'],['#ffffff','#c8102e'],['#111111','#f4f4f4'],['#ffe14d','#111'],['#e8d9b8','#2b2118'],['#d9302c','#fff'],['#1d4ed8','#fff'],['#f9c6d3','#111'],['#ffffff','#111'],['#9bd1a3','#0d2b14'],['#c9c9c9','#000'],['#ff8a00','#111']];
-function rnPage(L,W,H,w,seed,z,slot){const o=WKL[L.id],x=o.x,rn=S.wiki.rn||{bg:0,cs:0,sc:1},bg=rn.bg|0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
- if(bg!==3){x.fillStyle=bg===1?'#0c0c0c':bg===2?'#f2efe6':'#d8cdb4';x.fillRect(0,0,W,H);const R0=wkR(seed^0x9e37);/* paper grain and a few creases */
-  x.globalAlpha=bg===1?.05:.07;for(let i=0;i<700;i++){x.fillStyle=R0()<.5?'#000':'#fff';x.fillRect(R0()*W,R0()*H,1.5,1.5)}
-  x.globalAlpha=bg===1?.06:.12;x.strokeStyle=bg===1?'#fff':'#5b4a30';x.lineWidth=1;for(let i=0;i<3;i++){x.beginPath();x.moveTo(R0()*W,0);x.lineTo(R0()*W,H);x.stroke()}x.globalAlpha=1}
+const RNP=[['#f4f1e8','#111'],['#ffffff','#c8102e'],['#111111','#f4f4f4'],['#ffe14d','#111'],['#e8d9b8','#2b2118'],['#d9302c','#fff'],['#1d4ed8','#fff'],['#f9c6d3','#111'],['#ffffff','#111'],['#9bd1a3','#0d2b14'],['#c9c9c9','#000'],['#ff8a00','#111'],
+ ['#c4562b','#f3e6cf'],['#e98a3c','#2a1a10'],['#a8432a','#fbeedd'],['#7fb3a5','#1c2a26'],['#d9c9a3','#7a2b1b'],['#3c2f2a','#f0a24a'],['#b9a68a','#2b1f18'],['#e7dcc4','#b8321f'],['#5b6f7d','#f6efe2'],['#c79a3a','#2b1d0e'],['#8c2f39','#f4e3c8'],['#ece6d6','#2a5b8a']];
+// ---- Ransom › Desk: the note lies on a wooden desk among cut-up magazines (articles, car, TV and beauty ads), loose letters and now and then
+// a pair of scissors. Everything but the sung letters is baked once per lyric line into a canvas (the next line is baked while idle), so a cut
+// costs one drawImage plus the letters. Faces are painted here; your own photos (Add photos) are used instead when you add some: they stay
+// in this tab's memory only and are never saved or uploaded.
+var RNPH=[],RNPG=[];// your pictures: photos for the ads and articles, and whole scanned magazine pages
+const RNW='the of and to in is you that it was for on are as with his they at be this from have or by one had not but what all were when we there can an your which their said if do will each about how up out them then she many some so these would other into has more her two like him see time could make than first been its who now people made over did down only way find use may long little very after called just where most know get through back much before go good new write our used too any day same right look think also around came come work three must because does part even place well such here take why things help put years different away again off went old number great tell men say small every found still between name should home big give air line set own under read last never left end along while might next sound below saw something thought both few those always looked show large often together asked house world going want school important until form food keep feet land side without once life enough took four head above kind began almost live page got earth need far hand high year light country let night picture being second eyes soon times story since white days ever paper hard near better best across during today others sure means knew try told young miles sun ways thing whole hear example heard several change answer room sea against top turned learn point city play toward five usually studio record summer night drive city lights season style design'.split(' ');
+const RNHL=['The New Sound of Summer','Inside the Comeback','Why Everyone Is Moving West','Ten Rooms That Changed Design','The Quiet Genius','Night Drive','Made by Hand','Faces of the Year','The Last Great Diner','Better Sleep Starts Here','Who Owns the Future?','A Weekend in the City','Style, Rewired','The Art of Slow','Fall Preview','Secrets of the Studio','The Long Way Home','Small Town, Big Stage'];
+const RNKK=['FEATURE','MUSIC','CULTURE','TRAVEL','STYLE','PROFILE','DESIGN','FOOD','REPORT','INTERVIEW'];
+const RNCAR=[['AURELIA','Built for the long way home'],['VANTOR','Drive the moment.'],['KESTREL','Engineered to feel.'],['NOVARA','The road, reimagined.'],['HALCYON','Quiet power.']];
+const RNTV=[['LUMEX','See every detail.'],['ORBITA','The big picture.'],['VIVENTA','Life, in 4K.']];
+const RNBT=[['MAISON VELLE','Radiance, redefined.'],['ÉCLAT','Your skin, only better.'],['SOLENNE','The new nude.'],['ARDEN & CO','Wear the light.']];
+const RNSK=['#f3cfb2','#e7b58f','#d29a70','#b07650','#8a5634','#623a22'],RNHR=['#17100b','#2e1d12','#5a391e','#8d5f31','#c8a06a','#2b2b2b','#6b2a17'];
+const RNDK=new Map();
+function rnCv(w,h){const c=mk('canvas');c.width=Math.max(2,Math.round(w));c.height=Math.max(2,Math.round(h));return c}
+function rnShade(hex,f){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=v=>Math.round(clamp(f<0?v*(1+f):v+(255-v)*f,0,255));return'rgb('+m(r)+','+m(g)+','+m(b)+')'}
+// a fold or crease: a straight line through a clipped area, one side a touch darker, with a fine highlight along it
+function rnCrease(x,R,w,h,str,n){for(let i=0;i<n;i++){const v=R()<.5,a=R()*(v?w:h),b=a+(R()-.5)*(v?w:h)*.5,p=v?[[a,-2],[b,h+2]]:[[-2,a],[w+2,b]];
+  x.save();x.beginPath();x.moveTo(p[0][0],p[0][1]);x.lineTo(p[1][0],p[1][1]);if(v){x.lineTo(w+2,h+2);x.lineTo(w+2,-2)}else{x.lineTo(w+2,h+2);x.lineTo(-2,h+2)}x.closePath();x.fillStyle='rgba(0,0,0,'+(str*.07*(.5+R()))+')';x.fill();
+  x.lineWidth=Math.max(1,w/600);x.strokeStyle='rgba(0,0,0,'+str*.22+')';x.beginPath();x.moveTo(p[0][0],p[0][1]);x.lineTo(p[1][0],p[1][1]);x.stroke();
+  x.strokeStyle='rgba(255,255,255,'+str*.45+')';x.beginPath();x.moveTo(p[0][0]+(v?1.5:0),p[0][1]+(v?0:1.5));x.lineTo(p[1][0]+(v?1.5:0),p[1][1]+(v?0:1.5));x.stroke();x.restore()}}
+// a run of stand-in article text, cut to the column width
+function rnText(x,R,X,Y,cw,ch,fs,col){x.fillStyle=col;const lh=fs*1.32,cpw=fs*.48;for(let y=Y+fs;y<Y+ch;y+=lh){let s='',n=0;const max=Math.floor(cw/cpw)-(R()<.08?Math.floor(R()*14):0);
+  while(s.length<max&&n++<40)s+=(s?' ':'')+RNW[Math.floor(R()*RNW.length)];x.fillText(s.slice(0,max),X,y,cw)}}
+// a painted studio portrait (or one of your photos), cropped to the box
+// a picture box: one of your photos or the magazine pack's, cropped to the box; with none, a plain tinted field with the topic set large in
+// it, so the page still reads as a designed page (nothing is drawn to look like a photo)
+function rnField(x,R,X,Y,w,h,t){const hu=R()*360,l=40+R()*25,g=x.createLinearGradient(X,Y,X+w,Y+h);g.addColorStop(0,'hsl('+hu+',10%,'+l+'%)');g.addColorStop(1,'hsl('+hu+',12%,'+(l-14)+'%)');x.fillStyle=g;x.fillRect(X,Y,w,h)}
+function rnImg(x,im,R,X,Y,w,h){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();const k=Math.max(w/im.width,h/im.height),dw=im.width*k,dh=im.height*k;x.drawImage(im,X+(w-dw)*R(),Y+(h-dh)*(.15+R()*.3),dw,dh);x.restore()}
+function rnPhoto(x,R,X,Y,w,h,t){if(RNPH.length)return rnImg(x,RNPH[Math.floor(R()*RNPH.length)],R,X,Y,w,h);rnField(x,R,X,Y,w,h,t)}
+// a car ad, a TV ad, a beauty ad or an article page, on its own canvas so cut-out holes go right through it
+// ---- magazine topics: science, motoring, politics, news, living, fashion and models; most pages modern, some vintage; some on coloured stock
+// or with coloured type. Photos come from the magazine pack (by topic) or your own pictures when there are any, else they are painted here.
+const RNT={sci:['SCIENCE',['The Race to Mars','Inside the Quantum Lab','What the Deep Sea Knows','Engines of the Stars','The Brain, Rewired','Life on the Ice','The New Space Age','A Better Battery']],
+ auto:['MOTORING',['The Electric Muscle Car','Twelve Cylinders of Joy','Road Test: The New Coupe','Built for the Long Haul','Inside the Paint Shop','Classic Lines, Modern Heart']],
+ pol:['POLITICS',['The Vote That Split the Room','Inside the Budget Fight','City Hall After Dark','Who Speaks for the Suburbs?','The Long Campaign','A House Divided on Housing']],
+ news:['NEWS',['Storm Leaves City Dark','Markets Rally on Jobs Report','Bridge Reopens After Two Years','Record Heat Grips the Coast','Rail Strike Ends at Dawn','New Stadium Gets the Green Light']],
+ life:['LIVING',['Sunday Mornings, Slower','The Perfect Weekend Roast','Small Spaces, Big Light','A Week in Lisbon','The Joy of Houseplants','Coffee, Done Right']],
+ fash:['FASHION',['Fall Collections: The Edit','Tailoring Takes Over','The Return of Colour','Street Style, Paris','Denim, Reworked','Shoes of the Season']],
+ model:['MODELS',['New Faces','The Model Issue','Behind the Lens','Runway Diaries','Off Duty','The Beauty Issue']],
+ money:['MONEY',['Where the Money Went','The Side Hustle Economy','Rates, Rents and You','Inside the Deal','Small Business, Big Year','Your First Million']],
+ food:['FOOD',['The Perfect Weekend Roast','Street Food Kings','A Table for Twelve','Kitchen Confidential','Sweet Things','The New Brunch']],
+ nature:['NATURE',['Into the Wild','The Last Quiet Places','Wings Over the Valley','Life on the Edge','Forest Bathing','Where the River Bends']],
+ music:['MUSIC',['The Sound of the City','Notes From the Road','Strings Attached','Live and Loud','The Comeback Record','Studio Sessions']],
+ night:['NIGHTLIFE',['After Midnight','The Best Bars in Town','Neon Nights','Lines Around the Block','Last Call','The Party Issue']],
+ art:['ARTS',['The Painter’s Eye','Inside the Museum','Old Masters, New Light','The Collector','Making of a Masterpiece','Gallery Notes']],
+ history:['HISTORY',['The Year Everything Changed','Lost and Found','Then and Now','The First Flight','Archives Unlocked','A Century Ago']]};
+const RNTK=Object.keys(RNT),RNPK={},RNNP=['The Daily Ledger','Evening Courier','The Weekly Dispatch','Metro Herald'],RNMH=['VELOUR','MODE','ÉLAN','GLOSS','MUSE'],
+ RNCS=[['#b3122e','#fff'],['#1f3fbf','#fff'],['#111111','#f2f2f2'],['#e6b31e','#111'],['#0f7a6d','#fff'],['#f2a7c0','#111'],['#ff5a1f','#111'],['#6b2fa3','#fff']];
+// what a page is: its topic, its kind (article, ad or cover), whether it is vintage, and its stock
+function rnPick(R){const wp=RNTK.filter(k=>RNPK[k]&&RNPK[k].length),t=(wp.length&&R()<.7?wp:RNTK)[Math.floor(R()*(wp.length&&R()<.7?wp:RNTK).length)]||'life',r=R(),old=R()<.3,col=R()<.25?RNCS[Math.floor(R()*RNCS.length)]:null;
+ let k=0;if(t==='auto')k=r<.5?1:0;else if(t==='fash'||t==='model')k=r<.35?3:r<.65?5:0;else if((t==='life'||t==='news')&&r<.15)k=2;return{k,o:{t,old,col}}}
+// vintage tone on a box: grey it, then warm it to sepia, with a coarse halftone
+function rnAge(x,X,Y,w,h,ht){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(X,Y,w,h);
+ x.globalCompositeOperation='multiply';x.fillStyle='rgba(222,196,146,.85)';x.fillRect(X,Y,w,h);x.globalCompositeOperation='source-over';if(ht){x.globalAlpha=.14;x.fillStyle=ht;x.fillRect(X,Y,w,h)}x.restore()}
+// a painted photo for a topic, when the pack has none
+// the magazine pack (mags/): real photos sorted by topic, fetched only once the Desk look is used, a few at a time; each batch that
+// arrives rebuilds the desk so the photos show up. Opened from a file with no pack beside it, pages fall back to plain picture boxes.
+const RNPKL={st:0};
+// fetched as data (the page's security policy allows no other way in) from beside the page, or from the repo when the page was opened from a file
+async function rnPack(){if(RNPKL.st)return;RNPKL.st=1;const bases=['mags/','https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/main/mags/'];let m=null,base='';
+ for(const b of bases){try{const r=await fetch(b+'mags.json',{cache:'force-cache'});if(r.ok){m=await r.json();base=b;break}}catch(e){}}
+ if(!m||!Array.isArray(m.files)){RNPKL.st=3;return}RNPKL.st=2;const q=m.files.filter(f=>f&&/^[\w.-]+\.webp$/.test(f.f)).sort(()=>Math.random()-.5);let got=0;
+ const one=async f=>{try{const r=await fetch(base+f.f,{cache:'force-cache'});if(!r.ok)return;const bm=await createImageBitmap(await r.blob());(f.t||[]).forEach(t=>{if(typeof t==='string'&&RNT[t])(RNPK[t]=RNPK[t]||[]).push(bm)});got++;if(got%12===0){RNDK.clear();for(const id in WKL)WKL[id].key=''}}catch(e){}};
+ const run=async()=>{while(q.length)await one(q.shift())};await Promise.all([run(),run(),run(),run()]);RNDK.clear();for(const id in WKL)WKL[id].key='';dlog('info','Magazine photos: '+got+' loaded')}
+function rnTopicPhoto(x,R,X,Y,w,h,t){const P=RNPK[t];if(P&&P.length&&!(RNPH.length&&R()<.3))return rnImg(x,P[Math.floor(R()*P.length)],R,X,Y,w,h);rnPhoto(x,R,X,Y,w,h,t)}
+// an editorial page for a topic: classic, photo-led, newspaper or cover
+function rnArt(x,R,pw,ph,u,o,PT){if(!o.old&&!(o.t==='news'&&R()<.4)){mzPage(x,R,pw,ph,{t:o.t,acc:o.col?o.col[0]:null});return}const T=RNT[o.t],old=o.old,col=o.col,bgc=col?col[0]:old?'#efe3c4':(R()<.5?'#fbfaf6':'#f4f1ea'),ink=col?col[1]:old?'#2a2118':'#1a1714',
+ acc=col?(col[1]==='#fff'?'#ffe14d':'#b3122e'):R()<.45?'hsl('+R()*360+',75%,'+(old?32:44)+'%)':ink,hl=T[1][Math.floor(R()*T[1].length)],sf=old||R()<.5,HF=sf?(old?'"Times New Roman",serif':'Georgia,"Times New Roman",serif'):'"Helvetica Neue",Helvetica,Arial,sans-serif',HW=sf?'700':'800',BF='Georgia,"Times New Roman",serif';
+ x.fillStyle=bgc;x.fillRect(0,0,pw,ph);x.textAlign='left';const L=o.t==='news'||o.t==='pol'?(R()<.55?2:Math.floor(R()*2)):(o.t==='fash'||o.t==='model')&&!col?1:Math.floor(R()*2),two=(s,y,sz,w)=>{const ws=s.split(' '),h=Math.ceil(ws.length/2);x.fillText(ws.slice(0,h).join(' '),u*7,y,w);if(ws.length>2)x.fillText(ws.slice(h).join(' '),u*7,y+sz*1.05,w)};
+ const ph0=(X,Y,w,h)=>{rnTopicPhoto(x,R,X,Y,w,h,o.t);if(old)rnAge(x,X,Y,w,h,PT.ht)};
+ if(L===2){// newspaper: nameplate, rules, a big headline, a photo and dense columns
+  x.fillStyle=ink;x.textAlign='center';x.font='700 '+u*7+'px "Times New Roman",serif';x.fillText(RNNP[Math.floor(R()*RNNP.length)],pw/2,u*10,pw-u*12);x.fillRect(u*6,u*12.5,pw-u*12,u*.35);x.fillRect(u*6,u*16,pw-u*12,u*.2);
+  x.font='400 '+u*1.8+'px Arial,sans-serif';x.fillText((old?'1928':'2026')+'  ·  '+T[0]+'  ·  PRICE '+(old?'5¢':'$2'),pw/2,u*15,pw-u*12);x.textAlign='left';
+  x.fillStyle=acc===ink?ink:acc;x.font=HW+' '+u*7.6+'px '+(old?'"Times New Roman",serif':'"Arial Black",Arial,sans-serif');two(hl.toUpperCase(),u*25,u*7.6,pw-u*14);
+  const py=u*36,pw2=(pw-u*14)*.58;ph0(u*7,py,pw2,ph*.3);x.font='400 '+u*1.9+'px '+BF;const cw=(pw-u*14-pw2-u*3);rnText(x,R,u*7+pw2+u*3,py-u*2,cw,ph*.32,u*1.9,ink);
+  const ty=py+ph*.3+u*3,gw=u*2.2,cw2=(pw-u*14-gw*3)/4;for(let i=0;i<4;i++)rnText(x,R,u*7+i*(cw2+gw),ty,cw2,ph-ty-u*6,u*1.9,ink);
+  x.fillStyle=ink;for(let i=1;i<4;i++)x.fillRect(u*7+i*(cw2+gw)-gw/2,ty,u*.12,ph-ty-u*6)}
+ else if(L===1){// photo-led: big picture, headline under it
+  const phh=ph*(.5+R()*.1);ph0(0,0,pw,phh);x.fillStyle=acc;x.font='700 '+u*2.6+'px Arial,sans-serif';x.fillText(T[0],u*7,phh+u*6,pw-u*14);
+  x.fillStyle=ink;x.font=HW+' '+u*8+'px '+HF;two(hl,phh+u*15,u*8,pw-u*14);x.font='italic 400 '+u*2.8+'px '+BF;x.fillStyle=ink;x.globalAlpha=.75;x.fillText(['A closer look','Our report','Notes from the field','In pictures'][Math.floor(R()*4)]+(old?'':' — '+['photographs and words','the full story','what comes next'][Math.floor(R()*3)]),u*7,phh+u*29,pw-u*14);x.globalAlpha=1;
+  const ty=phh+u*32,gw=u*3,cw=(pw-u*14-gw)/2;x.font='400 '+u*2.1+'px '+BF;for(let i=0;i<2;i++)rnText(x,R,u*7+i*(cw+gw),ty,cw,ph-ty-u*6,u*2.1,ink)}
+ else{// classic: kicker, headline, byline, photo, columns, pull quote
+  x.fillStyle=acc;x.font='700 '+u*2.6+'px Arial,sans-serif';x.fillText(T[0],u*7,u*9,pw-u*14);x.fillStyle=acc===ink||R()<.5?ink:acc;x.font=HW+' '+u*8.2+'px '+HF;two(hl,u*19,u*8.6,pw-u*14);
+  x.font='italic 400 '+u*2.6+'px '+BF;x.fillStyle=ink;x.globalAlpha=.7;x.fillText('By '+['Ana Reyes','J. Whitfield','Mara Okafor','Sam Ito','Lena Brandt'][Math.floor(R()*5)],u*7,u*34,pw-u*14);x.globalAlpha=1;
+  const py=u*37,phh=ph*(R()<.7?.34:0);if(phh)ph0(u*7,py,pw-u*14,phh);const ty=py+phh+(phh?u*4:0),cols=R()<.5?2:3,gw=u*3,cw=(pw-u*14-gw*(cols-1))/cols;x.font='400 '+u*2.15+'px '+BF;
+  for(let i=0;i<cols;i++)rnText(x,R,u*7+i*(cw+gw),ty,cw,ph-ty-u*8,u*2.15,ink);
+  if(R()<.45){const qy=ty+(ph-ty)*.35;x.fillStyle=bgc;x.fillRect(u*7,qy,pw-u*14,u*14);x.fillStyle=acc;x.font='italic 700 '+u*4.4+'px '+BF;x.fillText('“'+T[1][Math.floor(R()*T[1].length)]+'”',u*9,qy+u*9,pw-u*18)}
+  x.fillStyle=ink;x.globalAlpha=.6;x.font='400 '+u*1.8+'px Arial,sans-serif';x.fillText(String(12+Math.floor(R()*180)),u*7,ph-u*4);x.globalAlpha=1}}
+// ================= Magazine layout engine: real page structure from a few typographic parts =================
+// Paragraphs wrap word by word (justified, with drop caps and subheads) and flow from column to column; headlines stack and fit their width;
+// pull quotes, highlight boxes with connector lines, framed photos with captions, running heads and folios. A page takes its words as data
+// (kicker, headline, standfirst, quote, caption), so the same layouts can set lyrics. Units are 1/100 of the page width, so a page reads
+// the same at any size. Seven modern templates after editorial references: stacked black headline with accent frames, fashion serif,
+// giant type over a black-and-white photo, contents, split colour panel with a big quote, stacked masthead letters, and photo grid.
+const MZW=new Map();function mzM(x,f,s){let m=MZW.get(f);if(!m){m=new Map();MZW.set(f,m);if(MZW.size>60)MZW.delete(MZW.keys().next().value)}let w=m.get(s);if(w===undefined){x.font=f;w=x.measureText(s).width;m.set(s,w)}return w}
+function mzSent(R){const n=7+Math.floor(R()*12),a=[];for(let i=0;i<n;i++){let w=RNW[Math.floor(R()*RNW.length)];if(i===0)w=w[0].toUpperCase()+w.slice(1);if(i>2&&i<n-2&&R()<.08)w+=',';a.push(w)}return a.join(' ')+(R()<.06?'?':'.')}
+function mzParas(R,n,sub){const P=[];for(let i=0;i<n;i++){if(sub&&i>1&&R()<.22)P.push({h:['The turning point','What changed','Behind the scenes','Looking ahead','In the studio','On the road'][Math.floor(R()*6)]});let s='';const k=2+Math.floor(R()*4);for(let j=0;j<k;j++)s+=(j?' ':'')+mzSent(R);P.push({p:s})}return P}
+// wrap a string to lines no wider than wf(lineIndex)
+function mzWrap(x,s,f,wf){const ws=String(s).split(/\s+/).filter(Boolean),sp=mzM(x,f,' '),L=[];let cur=[],cw=0;for(const w of ws){const ww=mzM(x,f,w);if(cur.length&&cw+sp+ww>wf(L.length)){L.push({ws:cur,w:cw});cur=[];cw=0}cw+=(cur.length?sp:0)+ww;cur.push(w)}if(cur.length)L.push({ws:cur,w:cw,last:1});return L}
+function mzLine(x,l,X,Y,W,f,just){if(!just||l.last||l.ws.length<2){x.fillText(l.ws.join(' '),X,Y);return}const sp=mzM(x,f,' '),tot=l.ws.reduce((a,w)=>a+mzM(x,f,w),0),g=(W-tot)/(l.ws.length-1);if(g>sp*3.2){x.fillText(l.ws.join(' '),X,Y);return}let xx=X;l.ws.forEach(w=>{x.fillText(w,xx,Y);xx+=mzM(x,f,w)+g})}
+// flow paragraphs through columns [{x,y,w,h}]; st: {fam,sz,lh,col,just,ind,drop:{fam,col},sub:{fam,col}}; returns where it stopped
+function mzFlow(x,cols,P,st){let ci=0,y=cols[0].y,first=true;const f=st.fam.replace('%',(st.sz)+'px'),lh=st.sz*(st.lh||1.38);x.textAlign='left';x.textBaseline='alphabetic';
+ const next=()=>{ci++;if(ci>=cols.length)return false;y=cols[ci].y;return true};
+ for(const q of P){const C=()=>cols[ci];
+  if(q.h){if(y+lh*2.4>C().y+C().h&&!next())return{ci,y};y+=lh*.6;const hf=(st.sub&&st.sub.fam||'700 % "Helvetica Neue",Arial,sans-serif').replace('%',(st.sz*1.08)+'px');x.font=hf;x.fillStyle=st.sub&&st.sub.col||st.col;x.fillText(q.h.toUpperCase(),C().x,y+st.sz,C().w);y+=lh*1.3;continue}
+  let dw=0,dl=0;const s=q.p;let body=s;
+  if(first&&st.drop){const df=(st.drop.fam||'700 % Georgia,serif').replace('%',(lh*2.75)+'px');dw=mzM(x,df,s[0])+st.sz*.35;dl=3;body=s.slice(1);x.font=df;x.fillStyle=st.drop.col||st.col;if(y+lh*3>C().y+C().h)next();x.fillText(s[0],C().x,y+lh*2.62)}
+  x.font=f;const L=mzWrap(x,body,f,i=>C().w-(i<dl?dw:0)-(i===0&&!first&&st.ind?st.sz*1.4:0));x.fillStyle=st.col;
+  for(let i=0;i<L.length;i++){if(y+lh>C().y+C().h+1){if(!next())return{ci,y};if(i<dl)dl=0}const ox=(i<dl?dw:0)+(i===0&&!first&&st.ind?st.sz*1.4:0);x.font=f;x.fillStyle=st.col;mzLine(x,L[i],C().x+ox,y+st.sz,C().w-ox,f,st.just);y+=lh}
+  y+=st.ind?0:lh*.5;first=false}return{ci,y,done:1}}
+// a stacked headline: lines balanced, every line the same size, fitted to the width (or capped); cond squeezes it like a condensed face
+function mzHead(x,s,X,Y,W,st){const f0=st.fam,wsA=String(s).split(' '),n=Math.min(wsA.length,st.lines||Math.max(1,Math.min(4,Math.ceil(wsA.length/2)))),L=[];let k=0;for(let i=0;i<n;i++){const c=Math.round((wsA.length-k)/(n-i));L.push(wsA.slice(k,k+c).join(' '));k+=c}
+ const tx=st.up?L.map(l=>l.toUpperCase()):L,cd=st.cond||1,mw=Math.max(...tx.map(l=>mzM(x,f0.replace('%',(100)+'px'),l)))*cd,sz=Math.min(st.max||1e9,W/mw*100),f=f0.replace('%',(sz)+'px'),lh=sz*(st.lh||.92);x.font=f;x.textBaseline='alphabetic';x.textAlign=st.al||'left';
+ tx.forEach((l,i)=>{x.save();x.translate(st.al==='right'?X+W:st.al==='center'?X+W/2:X,Y+sz*.8+i*lh);x.scale(cd,1);x.fillStyle=st.cols?st.cols[i%st.cols.length]:st.col;x.fillText(l,0,0);x.restore()});x.textAlign='left';return lh*(tx.length-1)+sz*.95}
+function mzQuote(x,s,X,Y,W,st){const sz=st.sz,f=(st.fam||'italic 400 % Georgia,serif').replace('%',(sz)+'px');x.fillStyle=st.acc;x.font='700 '+sz*3.2+'px Georgia,serif';x.fillText('“',X-sz*.15,Y+sz*2.1);
+ x.font=f;x.fillStyle=st.col;const L=mzWrap(x,s,f,()=>W);L.forEach((l,i)=>x.fillText(l.ws.join(' '),X,Y+sz*2.6+i*sz*1.18));const h=sz*2.6+L.length*sz*1.18;if(st.rule){x.fillStyle=st.acc;x.fillRect(X,Y+h+sz*.2,W*.22,Math.max(1,sz*.08))}return h+sz*.6}
+function mzBox(x,s,X,Y,W,st){const sz=st.sz,f=(st.fam||'400 % "Helvetica Neue",Arial,sans-serif').replace('%',(sz)+'px'),p=sz*1.1,L=mzWrap(x,s,f,()=>W-p*2),h=L.length*sz*1.3+p*2;
+ if(st.fill){x.fillStyle=st.fill;x.fillRect(X,Y,W,h)}if(st.line){x.strokeStyle=st.line;x.lineWidth=Math.max(1,sz*.22);x.strokeRect(X,Y,W,h)}x.font=f;x.fillStyle=st.col;L.forEach((l,i)=>x.fillText(l.ws.join(' '),X+p,Y+p+sz*.95+i*sz*1.3));
+ if(st.to){x.strokeStyle=st.line||st.fill;x.lineWidth=Math.max(1,sz*.12);x.beginPath();x.moveTo(X+(st.to[0]<X?0:W),Y);x.lineTo(st.to[0],st.to[1]);x.stroke()}return h}
+function mzCap(x,s,X,Y,W,u,col){const f='700 '+u*1.35+'px "Helvetica Neue",Arial,sans-serif';x.font=f;x.fillStyle=col;mzWrap(x,s,f,()=>W).slice(0,4).forEach((l,i)=>x.fillText(l.ws.join(' '),X,Y+u*1.35+i*u*1.7))}
+function mzBW(x,X,Y,w,h){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(X,Y,w,h);x.globalCompositeOperation='source-over';x.restore()}
+function mzPic(x,R,X,Y,w,h,t,o){if(o&&o.fr){x.fillStyle=o.fr;const d=o.d||w*.04;x.fillRect(X-d,Y-d,w+d*2,h+d*2)}rnTopicPhoto(x,R,X,Y,w,h,t);if(o&&o.bw)mzBW(x,X,Y,w,h)}
+function mzFolio(x,pw,ph,u,n,name,acc,ink,R){x.fillStyle=acc;x.fillRect(u*6,ph-u*5.4,u*3,u*1.8);x.fillStyle=ink;x.font='700 '+u*1.3+'px "Helvetica Neue",Arial,sans-serif';x.fillText(String(n),u*6.6,ph-u*4.1);x.globalAlpha=.7;x.fillText(name,u*11,ph-u*4.1);x.globalAlpha=1}
+// the words a page sets: from the caller (lyrics), else written for the topic
+function mzCopy(R,o){const T=RNT[o.t]||RNT.life,c=o.c||{},pick=a=>a[Math.floor(R()*a.length)];return{kick:c.kick||T[0],head:c.head||pick(T[1]),deck:c.deck||mzSent(R)+' '+mzSent(R),quote:c.quote||mzSent(R).split(' ').slice(0,9+Math.floor(R()*5)).join(' ').replace(/[,.?]$/,'')+'.',cap:c.cap||mzSent(R),body:c.body||null}}
+const MZA=['#f2c230','#e3122e','#3c8f99','#ff6a1f','#1f4fd8','#16a37f','#d6336c'];
+function mzPage(x,R,pw,ph,o,tp){const u=pw/100,acc=o.acc||MZA[Math.floor(R()*MZA.length)],ink='#111',paper=R()<.6?'#ffffff':'#f7f6f2',C=mzCopy(R,o),SANS='"Helvetica Neue",Helvetica,Arial,sans-serif',COND='Impact,"Arial Narrow","Helvetica Neue",sans-serif',SER='Georgia,"Times New Roman",serif',DID='Didot,"Bodoni 72","Bodoni MT",Georgia,serif';
+ const body=(cols,n,just,drop,sub)=>mzFlow(x,cols,C.body||mzParas(R,n||8,sub),{fam:'400 % '+(R()<.5?SER:SANS),sz:u*1.62,lh:1.42,col:'#222',just,ind:R()<.4,drop:drop?{fam:'700 % '+(R()<.5?DID:SANS),col:drop}:null,sub:{col:acc===MZA[0]?ink:acc}});
+ x.fillStyle=paper;x.fillRect(0,0,pw,ph);x.textAlign='left';x.textBaseline='alphabetic';const name=['Issue '+(10+Math.floor(R()*80)),'Goodlife Magazine','The Edit','Modern Weekly'][Math.floor(R()*4)];
+ const T=tp===undefined?Math.floor(R()*7):tp;
+ if(T===0){// stacked black headline, standfirst, framed photo, highlight box with a connector
+  const hc=R()<.35?acc:ink,hh=mzHead(x,C.head,u*7,u*7,pw*.58,{fam:'400 % '+COND,up:1,cond:.92,lh:.86,col:hc,lines:3});const y1=u*9+hh;
+  x.font='700 '+u*2.3+'px '+SANS;x.fillStyle=ink;mzWrap(x,C.deck,x.font,()=>pw*.26).slice(0,6).forEach((l,i)=>x.fillText(l.ws.join(' '),u*7,y1+u*2.6+i*u*2.9));
+  const py=ph*.52,pw2=pw*.5,phh=ph*.33;mzPic(x,R,pw*.43,py,pw2,phh,o.t,{fr:acc,d:u*1.4,bw:R()<.6});
+  mzPic(x,R,u*7,y1+u*21,pw*.24,ph*.17,o.t,{bw:1});mzCap(x,C.cap,u*7,y1+u*22+ph*.17,pw*.24,u,ink);
+  body([{x:pw*.43,y:y1,w:pw*.24,h:py-y1-u*4},{x:pw*.7,y:y1,w:pw*.23,h:py-y1-u*4}],8,0,0,1);
+  const bh=mzBox(x,C.quote,pw*.12,ph*.8,pw*.32,{sz:u*2.1,line:acc,col:ink,fill:paper,to:[pw*.43,py+phh*.7]});mzFolio(x,pw,ph,u,12+Math.floor(R()*80),name,acc,ink,R)}
+ else if(T===1){// fashion serif: picture down one side, a mixed headline (small word, one huge italic word, the rest), drop cap columns
+  const L=R()<.5,px=L?0:pw*.5;mzPic(x,R,px,0,pw*.5,ph,o.t,{bw:R()<.4});const X=L?pw*.55:u*6,W=pw*.39,ws=C.head.split(' ');let big=ws.reduce((a,w)=>w.length>a.length?w:a,'');const pre=ws.slice(0,ws.indexOf(big)).join(' '),post=ws.slice(ws.indexOf(big)+1).join(' ');
+  let y=u*8;x.fillStyle=ink;if(pre){x.font='italic 400 '+u*4.4+'px '+DID;x.fillText(pre,X,y+u*4,W);y+=u*5}y+=mzHead(x,big,X,y,W,{fam:'italic 700 % '+DID,col:R()<.4?acc:ink,max:u*16,lines:1});if(post){x.font='400 '+u*5.2+'px '+DID;x.fillStyle=ink;x.fillText(post.toUpperCase(),X,y+u*5.6,W);y+=u*7}
+  x.font='italic 400 '+u*2+'px '+SER;x.fillStyle='#333';mzWrap(x,C.deck,x.font,()=>W).slice(0,4).forEach((l,i)=>x.fillText(l.ws.join(' '),X,y+u*3+i*u*2.6));y+=u*14;
+  body([{x:X,y,w:W*.48,h:ph-y-u*9},{x:X+W*.52,y,w:W*.48,h:ph-y-u*9}],7,1,acc,0);
+  x.fillStyle='#fff';x.font='italic 700 '+u*5+'px '+DID;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=u;x.fillText(C.kick.charAt(0)+C.kick.slice(1).toLowerCase()+'—',px+u*5,ph-u*7,pw*.42);x.shadowColor='transparent';mzFolio(x,pw,ph,u,30+Math.floor(R()*60),name,acc,ink,R)}
+ else if(T===2){// newspaper nameplate, a big black-and-white picture with giant accent type over it, caption bar, columns
+  x.textAlign='center';x.fillStyle=ink;x.font='700 '+u*6.4+'px '+DID;x.fillText(['The Metro Times','The Sunday Edit','The Coastline Post','The Night Review'][Math.floor(R()*4)].toUpperCase(),pw/2,u*11,pw-u*12);x.fillRect(u*6,u*5,pw-u*12,u*.25);x.fillRect(u*6,u*13,pw-u*12,u*.25);
+  x.font='400 '+u*1.2+'px '+SANS;x.fillText(C.kick+'  ·  '+name.toUpperCase(),pw/2,u*15.4,pw-u*12);x.textAlign='left';const py=u*18,phh=ph*.55;mzPic(x,R,u*6,py,pw-u*12,phh,o.t,{bw:1});
+  x.save();x.globalAlpha=.88;x.globalCompositeOperation='multiply';const hw=C.head.split(' '),big=(hw.length<=4?hw:hw.slice(0,3)).join(' ');mzHead(x,big,pw*.22,py+u*2,pw*.56,{fam:'900 % '+COND,up:1,col:acc,lines:Math.min(4,big.split(' ').length),lh:1});x.restore();
+  x.fillStyle='rgba(0,0,0,.82)';x.fillRect(u*6,py+phh-u*4,pw-u*12,u*4);x.fillStyle='#fff';x.font='700 '+u*1.3+'px '+SANS;x.fillText(C.cap.toUpperCase(),u*8,py+phh-u*1.6,pw-u*16);
+  const y=py+phh+u*3;x.fillStyle=acc===MZA[0]?ink:acc;x.font='700 '+u*2.4+'px '+SANS;if('letterSpacing' in x)x.letterSpacing=u*.4+'px';x.fillText(C.kick,u*6,y+u*4,pw*.4);if('letterSpacing' in x)x.letterSpacing='0px';
+  body([{x:pw*.52,y,w:pw*.42,h:ph-y-u*7}],4,1,0,0);mzFolio(x,pw,ph,u,2+Math.floor(R()*9),name,acc,ink,R)}
+ else if(T===3){// contents: a dark band with the title, then rows of big numbers, titles and thumbnails, vertical edge label
+  const dk=R()<.5;x.fillStyle=dk?'#0e1a2b':acc;x.fillRect(0,0,pw,ph*.3);x.fillStyle=dk?'#fff':ink;mzHead(x,'Contents',u*7,u*6,pw*.62,{fam:'800 % '+SANS,up:1,cond:.9,lines:1});
+  x.font='400 '+u*1.7+'px '+SANS;x.fillText(C.kick+' · '+name,u*7,ph*.27,pw*.6);const n=5;for(let i=0;i<n;i++){const y=ph*.34+i*ph*.122;x.fillStyle=dk?acc:ink;x.font='800 '+u*6+'px '+COND;x.fillText(String(8+i*14+Math.floor(R()*6)).padStart(2,'0'),u*7,y+u*6);
+   x.fillStyle=ink;x.font='700 '+u*2.4+'px '+SANS;const T2=RNT[RNTK[Math.floor(R()*RNTK.length)]];x.fillText(T2[1][Math.floor(R()*T2[1].length)].toUpperCase(),u*20,y+u*2.6,pw*.48);x.font='400 '+u*1.55+'px '+SER;x.fillStyle='#444';mzWrap(x,mzSent(R),x.font,()=>pw*.46).slice(0,2).forEach((l,j)=>x.fillText(l.ws.join(' '),u*20,y+u*5.2+j*u*2.1));
+   mzPic(x,R,pw*.72,y,pw*.21,ph*.1,RNTK[Math.floor(R()*RNTK.length)],{bw:R()<.3});x.fillStyle='#ddd';x.fillRect(u*7,y+ph*.112,pw*.86,u*.15)}
+  x.save();x.translate(pw-u*3,ph*.55);x.rotate(-Math.PI/2);x.fillStyle=acc===MZA[0]?ink:acc;x.font='700 '+u*1.6+'px '+SANS;x.fillText(C.kick+' — '+name.toUpperCase(),0,0);x.restore()}
+ else if(T===4){// split: colour panel with a giant letter and the headline, then a picture, a big quote and columns
+  const pc=R()<.5?acc:'#111',tc=pc==='#111'||pc===MZA[1]||pc===MZA[4]?'#fff':ink;x.fillStyle=pc;x.fillRect(0,0,pw*.44,ph);x.fillStyle=tc;x.globalAlpha=.9;x.font='900 '+pw*.34+'px '+DID;x.fillText(C.head[0].toUpperCase(),u*4,ph*.36);x.globalAlpha=1;
+  mzHead(x,C.head,u*6,ph*.42,pw*.34,{fam:'800 % '+SANS,up:1,col:tc,cond:.95,lines:3});x.font='400 '+u*1.8+'px '+SER;x.fillStyle=tc;mzWrap(x,C.deck,x.font,()=>pw*.32).slice(0,6).forEach((l,i)=>x.fillText(l.ws.join(' '),u*6,ph*.72+i*u*2.5));
+  mzPic(x,R,pw*.48,u*6,pw*.46,ph*.34,o.t,{});const qh=mzQuote(x,C.quote,pw*.5,ph*.34+u*8,pw*.43,{sz:u*3,acc:pc===ink?acc:pc,col:ink,rule:1});
+  body([{x:pw*.48,y:ph*.34+u*10+qh,w:pw*.21,h:ph*.58-qh-u*16},{x:pw*.73,y:ph*.34+u*10+qh,w:pw*.21,h:ph*.58-qh-u*16}],6,1,0,0);mzFolio(x,pw,ph,u,40+Math.floor(R()*50),name,acc,ink,R)}
+ else if(T===5){// stacked masthead letters down one half, picture behind, a round flash and short headline stack
+  mzPic(x,R,pw*.3,0,pw*.7,ph,o.t,{});x.fillStyle=paper;x.fillRect(0,0,pw*.36,ph);const wd=(C.kick.length>4?C.kick:'MAGAZINE').replace(/[^A-Z]/gi,'').toUpperCase().slice(0,8),rows=Math.ceil(wd.length/2);
+  for(let i=0;i<rows;i++){x.fillStyle=i%2?acc:ink;x.font='900 '+ph/rows*.95+'px '+COND;x.fillText(wd.substr(i*2,2),u*3,(i+1)*ph/rows*.96,pw*.62)}
+  x.fillStyle=acc===MZA[0]?ink:'#111';x.beginPath();x.arc(pw*.8,ph*.5,u*8,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='800 '+u*3.6+'px '+SANS;x.fillText((10+Math.floor(R()*4)*10)+'%',pw*.8,ph*.5,u*14);x.font='400 '+u*1.6+'px '+SANS;x.fillText('OFF',pw*.8,ph*.5+u*3);x.textAlign='left';
+  mzHead(x,C.head,pw*.66,ph*.7,pw*.3,{fam:'800 % '+SANS,up:1,col:'#fff',lines:3,al:'right'})}
+ else{// photo grid: a headline across the top, a mosaic of pictures with captions and one highlight box in the accent
+  const hh=Math.min(u*24,mzHead(x,C.head,u*7,u*7,pw*.86,{fam:'800 % '+SANS,up:1,col:ink,cond:.9,lines:2,max:u*11})),t0=u*7+hh+u*2;x.fillStyle=acc;x.fillRect(u*7,t0,u*12,u*.8);const Y0=t0+u*4;
+  const g=[[u*7,Y0,pw*.5,ph*.3],[pw*.6,Y0,pw*.33,ph*.145],[pw*.6,Y0+ph*.155,pw*.33,ph*.145],[u*7,Y0+u*4+ph*.3,pw*.32,ph*.2]],bw=R()<.5;g.forEach(([X,Y,w,h])=>mzPic(x,R,X,Y,w,h,o.t,{bw}));
+  mzCap(x,C.cap,u*7,Y0+u*.8+ph*.3,pw*.5,u,ink);const by=Y0+u*4+ph*.3;mzBox(x,C.quote,pw*.42,by,pw*.51,{sz:u*2.4,fill:acc,col:acc===MZA[0]?ink:'#fff'});
+  body([{x:pw*.42,y:by+u*16,w:pw*.24,h:ph-by-u*24},{x:pw*.69,y:by+u*16,w:pw*.24,h:ph-by-u*24}],5,1,0,0);mzFolio(x,pw,ph,u,60+Math.floor(R()*40),name,acc,ink,R)}}
+// a cover: full-bleed picture, masthead, cover lines in colour, barcode
+function rnCover(x,R,pw,ph,u,o,PT){rnTopicPhoto(x,R,0,0,pw,ph,o.t);if(o.old)rnAge(x,0,0,pw,ph,PT.ht);const mc=o.col?o.col[0]:['#ffffff','#e3122e','#111111','#ffe14d'][Math.floor(R()*4)];
+ x.textAlign='center';x.fillStyle=mc;x.font='900 '+u*20+'px Didot,"Bodoni 72","Times New Roman",serif';x.fillText(RNMH[Math.floor(R()*RNMH.length)],pw/2,u*20,pw-u*8);x.textAlign='left';
+ const T=RNT[o.t];x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=u;for(let i=0;i<3;i++){const y=ph*(.38+i*.15);x.fillStyle=i===1?mc:'#ffffff';x.font='800 '+u*(i===1?5.5:3.6)+'px "Helvetica Neue",Arial,sans-serif';x.fillText(T[1][Math.floor(R()*T[1].length)].toUpperCase(),u*5,y,pw*.5);
+  x.font='400 '+u*2.2+'px Georgia,serif';x.fillStyle='#ffffff';x.fillText(['and more inside','the full story','exclusive'][Math.floor(R()*3)],u*5,y+u*3.6,pw*.45)}x.shadowColor='transparent';
+ x.fillStyle='#fff';x.fillRect(pw-u*18,ph-u*12,u*14,u*9);x.fillStyle='#000';for(let i=0;i<26;i++)if(R()<.6)x.fillRect(pw-u*17+i*u*.46,ph-u*11,u*(R()<.5?.2:.35),u*6);
+ x.font='400 '+u*1.6+'px Arial,sans-serif';x.fillText((o.old?'1929':'2026')+'  $'+(o.old?'0.25':'6.99'),pw-u*17,ph-u*3.8)}
+function rnMag(R,pw,ph,kind,o){o=o||{t:'life',old:0,col:null};const c=rnCv(pw,ph),x=c.getContext('2d'),u=pw/100;x.textBaseline='alphabetic';
+ const paper=R()<.5?'#fbfaf6':'#f4efe4',ink='#1a1714';x.fillStyle=paper;x.fillRect(0,0,pw,ph);
+ if(RNPG.length&&R()<.75){// one of your scanned pages, filling the sheet
+  const im=RNPG[Math.floor(R()*RNPG.length)],k=Math.max(pw/im.width,ph/im.height),dw=im.width*k,dh=im.height*k;x.drawImage(im,(pw-dw)/2,(ph-dh)/2,dw,dh)}
+ else if(kind===1||kind===2||kind===3){// an ad: a full-bleed picture, the brand, a line and the small print
+  const[br,tg]=(kind===1?RNCAR:kind===2?RNTV:RNBT)[Math.floor(R()*3)],t=kind===1?'auto':kind===2?'life':'fash';rnTopicPhoto(x,R,0,0,pw,ph,t);const dk=R()<.5,g=x.createLinearGradient(0,dk?0:ph*.55,0,dk?ph*.35:ph);g.addColorStop(dk?0:1,'rgba(0,0,0,.55)');g.addColorStop(dk?1:0,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,pw,ph);
+  x.textAlign='center';x.fillStyle='#fff';x.font=(kind===3?'400 '+u*9+'px Didot,"Bodoni 72","Times New Roman",serif':'600 '+u*9+'px "Helvetica Neue",Helvetica,Arial,sans-serif');if('letterSpacing' in x)x.letterSpacing=u*1.5+'px';x.fillText(br,pw/2,dk?ph*.13:ph*.82,pw-u*10);if('letterSpacing' in x)x.letterSpacing='0px';
+  x.font='italic 400 '+u*4.2+'px Georgia,serif';x.fillText(tg,pw/2,dk?ph*.2:ph*.89,pw-u*10);x.textAlign='left';x.font='400 '+u*1.5+'px Arial,sans-serif';rnText(x,R,u*6,ph*.93,pw-u*12,ph*.05,u*1.5,'rgba(255,255,255,.7)');
+ }else if(kind===5)rnCover(x,R,pw,ph,u,o,rnPat(x));
+ else rnArt(x,R,pw,ph,u,o,rnPat(x));
+ if(o.old&&kind!==0&&kind!==5){x.save();x.globalCompositeOperation='multiply';x.fillStyle='rgba(235,215,170,.55)';x.fillRect(0,0,pw,ph);x.restore()}
+ if(o.old){x.globalAlpha=.12;x.fillStyle='rgba(140,90,30,1)';for(let i=0;i<14;i++){x.beginPath();x.arc(R()*pw,R()*ph,u*(.3+R()*1.4),0,7);x.fill()}x.globalAlpha=1}
+ // gloss, a soft page curl at one edge and the odd crease
+ let g=x.createLinearGradient(0,0,pw,ph);const gp=.2+R()*.5;g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(gp,'rgba(255,255,255,'+(o.old?.03:.13)+')');g.addColorStop(Math.min(1,gp+.12),'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,pw,ph);
+ g=x.createLinearGradient(0,0,pw*.08,0);g.addColorStop(0,'rgba(0,0,0,.18)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,pw*.08,ph);
+ if(R()<.6)rnCrease(x,R,pw,ph,.8,1+Math.floor(R()*2));
+ // holes where letters were cut out
+ if(R()<.55){x.globalCompositeOperation='destination-out';const n=2+Math.floor(R()*5);for(let i=0;i<n;i++){const hw=u*(4+R()*7),hh=u*(5+R()*6),hx=u*8+R()*(pw-u*16-hw),hy=u*10+R()*(ph-u*20-hh);x.save();x.translate(hx+hw/2,hy+hh/2);x.rotate((R()-.5)*.25);x.fillRect(-hw/2,-hh/2,hw,hh);x.restore()}x.globalCompositeOperation='source-over'}
+ return c}
+// scissors: two steel blades on a pivot, with plastic handles
+// scissors, after a reference photo: two steel halves crossing at a screw set in the broad part of the blades, metal shanks running back into
+// moulded handles, one round thumb loop and one long finger loop
+function rnScis(x,R,cx,cy,s,a){x.save();x.translate(cx,cy);x.rotate(a);const op=.06+R()*.16,dark=R()<.7,hc=dark?'#151515':['#b3261e','#e0601f','#1f4fae','#1d7a4a'][Math.floor(R()*4)],hl=dark?'rgba(255,255,255,.22)':'rgba(255,255,255,.3)';
+ const steel=(y0,y1)=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#fbfcfd');g.addColorStop(.35,'#d7dbe0');g.addColorStop(.7,'#a4abb3');g.addColorStop(1,'#7b828b');return g};
+ const half=d=>{x.save();x.rotate(-d*op);x.shadowColor='rgba(0,0,0,.42)';x.shadowBlur=s*.045;x.shadowOffsetX=s*.022;x.shadowOffsetY=s*.032;
+  // handle: a shank from the pivot back into the loop (round for the thumb, long for the fingers)
+  const lx=d>0?-s*.34:-s*.4,ly=d*s*.1,rx=d>0?s*.1:s*.17,ry=d>0?s*.075:s*.07;
+  x.strokeStyle=hc;x.lineJoin=x.lineCap='round';x.lineWidth=s*.052;x.beginPath();x.moveTo(-s*.1,d*s*.012);x.quadraticCurveTo(-s*.16,d*s*.03,lx+rx*.75,ly-d*ry*.6);x.stroke();
+  x.lineWidth=s*.042;x.beginPath();x.ellipse(lx,ly,rx,ry,d*.08,0,7);x.stroke();x.shadowColor='transparent';
+  x.strokeStyle=hl;x.lineWidth=s*.008;x.beginPath();x.ellipse(lx,ly,rx+s*.012,ry+s*.012,d*.08,Math.PI*1.15,Math.PI*1.75);x.stroke();
+  // steel: shank behind the pivot, a broad body around it, then the blade narrowing to the tip; cutting edge on the inside
+  x.shadowColor='rgba(0,0,0,.38)';x.shadowBlur=s*.035;x.shadowOffsetX=s*.018;x.shadowOffsetY=s*.026;x.fillStyle=steel(-d*s*.05,d*s*.05);
+  x.beginPath();x.moveTo(-s*.12,d*s*.022);x.lineTo(-s*.05,-d*s*.004);x.quadraticCurveTo(0,-d*s*.05,s*.07,-d*s*.042);x.lineTo(s*.66,-d*s*.006);x.quadraticCurveTo(s*.675,d*s*.002,s*.655,d*s*.006);
+  x.lineTo(s*.06,d*s*.03);x.quadraticCurveTo(-s*.02,d*s*.045,-s*.12,d*s*.04);x.closePath();x.fill();x.shadowColor='transparent';
+  x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=Math.max(1,s*.004);x.beginPath();x.moveTo(s*.06,-d*s*.04);x.lineTo(s*.64,-d*s*.006);x.stroke();
+  x.strokeStyle='rgba(60,66,74,.55)';x.beginPath();x.moveTo(s*.06,d*s*.028);x.lineTo(s*.64,d*s*.005);x.stroke();x.restore()};
+ half(-1);half(1);
+ // the screw, seated in the steel
+ const g=x.createRadialGradient(-s*.008,-s*.008,0,0,0,s*.03);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#aeb3b9');g.addColorStop(1,'#5c6168');x.fillStyle=g;x.beginPath();x.arc(0,0,s*.027,0,7);x.fill();
+ x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=s*.004;x.stroke();x.strokeStyle='rgba(40,40,40,.6)';x.lineWidth=s*.006;x.beginPath();x.moveTo(-s*.016,-s*.006);x.lineTo(s*.016,s*.006);x.stroke();x.restore()}
+// the desk itself: real-looking wood, grown pixel by pixel from layered noise (warped growth rings, pores, tone patches, knots), at half size
+// and smoothed up; drawn once per table and size, then reused, so a cut never pays for it. Four tables after reference photos: glossy honey
+// teak, worn rustic boards, light oak planks and reddish walnut with knots.
+const RNWD=new Map(),RNWN=(()=>{const R=wkR(90210),a=new Float32Array(65536);for(let i=0;i<65536;i++)a[i]=R();return a})();
+function rnVN(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),i0=(xi&255),j0=(yi&255),i1=(i0+1)&255,j1=(j0+1)&255,N=RNWN;
+ const a=N[j0*256+i0],b=N[j0*256+i1],c=N[j1*256+i0],d=N[j1*256+i1];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function rnFB(x,y){return rnVN(x,y)*.55+rnVN(x*2.03,y*2.03)*.28+rnVN(x*4.1,y*4.1)*.17}
+const RNWP=[{n:'Teak',c:[[110,52,16],[170,96,34],[220,158,82]],ring:.11,warp:9,ct:.42,pk:0,gloss:.32,pore:.12},
+ {n:'Rustic',c:[[48,18,10],[108,44,22],[150,72,40]],ring:.09,warp:7,ct:.42,pk:5,gloss:.04,pore:.2,worn:1},
+ {n:'Oak',c:[[104,72,44],[150,112,72],[192,152,104]],ring:.07,warp:6,ct:.26,pk:3,gloss:.08,pore:.16,butt:1},
+ {n:'Walnut',c:[[70,32,18],[122,60,32],[172,98,58]],ring:.075,warp:8,ct:.38,pk:0,gloss:.12,pore:.14,knot:2}];
+function rnWoodTex(v,W,H){const key=v+':'+W+'x'+H;let c=RNWD.get(key);if(c)return c;const P=RNWP[v]||RNWP[0],w=Math.max(2,Math.round(W/2)),h=Math.max(2,Math.round(H/2)),t=rnCv(w,h),x=t.getContext('2d'),im=x.createImageData(w,h),D=im.data,R=wkR(777+v*31);
+ const pkH=P.pk?h/P.pk:h*2,kn=[];for(let i=0;i<(P.knot||0);i++)kn.push([w*(.15+R()*.7),h*(.2+R()*.6),h*(.05+R()*.04)]);if(P.worn)kn.push([w*R(),h*R(),h*.035]);
+ for(let y=0;y<h;y++){const pi=Math.floor(y/pkH),po=pi*37.1+v*11.3,py=y-pi*pkH;for(let X=0;X<w;X++){let xx=X,lines=(py+po*20)*P.ring+rnFB(xx*.004+po,py*.03+po)*P.warp*.35+rnFB(xx*.0012+po*.3,py*.006)*P.warp;
+   let kd=1;for(const[kx,ky,kr]of kn){const dx=(X-kx)/(kr*2.4),dy=(y-ky)/kr,d2=dx*dx+dy*dy;if(d2<9){const e=Math.exp(-d2*.6);lines+=e*3.2*Math.sqrt(d2);kd=Math.min(kd,1-.55*Math.exp(-d2*2.2))}}
+   const f=lines-Math.floor(lines),l2=lines*2.6+rnVN(xx*.01+po,py*.2)*1.5,f2=l2-Math.floor(l2),late=Math.max(Math.pow(Math.max(0,Math.sin(f*Math.PI)),3)*(.55+.45*rnVN(xx*.003+po,py*.05)),.45*Math.pow(Math.max(0,Math.sin(f2*Math.PI)),4)),streak=rnVN(xx*.0035+po,py*.45+po),patch=rnFB(xx*.006+po,py*.02)*.7+streak*.3,pore=rnVN(xx*.9,py*.08+po)*rnVN(xx*.15,py*.5)+.35*Math.pow(rnVN(xx*.25,py*1.6+po),3);
+   let k=.5+(patch-.5)*1.2;k=Math.min(1,Math.max(0,k));const C=P.c,base=[C[1][0]+(C[2][0]-C[1][0])*k,C[1][1]+(C[2][1]-C[1][1])*k,C[1][2]+(C[2][2]-C[1][2])*k],dk=Math.min(1,late*P.ct+pore*P.pore*1.4),o=(y*w+X)*4;
+   for(let q=0;q<3;q++)D[o+q]=(base[q]+(C[0][q]-base[q])*dk)*kd;D[o+3]=255}}
+ x.putImageData(im,0,0);c=rnCv(W,H);const cx=c.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(t,0,0,W,H);
+ // plank seams and butt joints
+ if(P.pk){for(let i=1;i<P.pk;i++){const y=H/P.pk*i;cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,y-1,W,Math.max(1.5,H/500));cx.fillStyle='rgba(255,220,180,.07)';cx.fillRect(0,y+1,W,1);
+   if(P.butt){const bx=W*(.2+R()*.6);cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(bx,y-H/P.pk,Math.max(1.5,W/900),H/P.pk)}}}
+ // wear: scratches and dark marks
+ if(P.worn){for(let i=0;i<70;i++){const sx=R()*W,sy=R()*H,l=W*(.02+R()*.08),an=(R()-.5)*.9;cx.strokeStyle='rgba(255,225,190,'+(.05+R()*.12)+')';cx.lineWidth=.6+R();cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx+Math.cos(an)*l,sy+Math.sin(an)*l);cx.stroke()}
+  for(let i=0;i<55;i++){const g=cx.createRadialGradient(0,0,0,0,0,1),r=H*(.004+R()*.012);cx.save();cx.translate(R()*W,R()*H);cx.scale(r*(1+R()*2),r);g.addColorStop(0,'rgba(15,5,2,.55)');g.addColorStop(1,'rgba(15,5,2,0)');cx.fillStyle=g;cx.fillRect(-1,-1,2,2);cx.restore()}}
+ // varnish: a soft reflection streak from the lamp
+ if(P.gloss){const gx=W*(.35+R()*.3),g=cx.createRadialGradient(gx,0,0,gx,0,H*.9);g.addColorStop(0,'rgba(255,245,220,'+P.gloss+')');g.addColorStop(.35,'rgba(255,240,210,'+P.gloss*.35+')');g.addColorStop(1,'rgba(255,240,210,0)');cx.save();cx.translate(gx,0);cx.scale(.35,1);cx.translate(-gx,0);cx.fillStyle=g;cx.fillRect(gx-H,0,H*2,H);cx.restore()}
+ RNWD.set(key,c);while(RNWD.size>3)RNWD.delete(RNWD.keys().next().value);return c}
+function rnWood(x,R,W,H){const rn=S.wiki.rn||{},wd=rn.wd??4,v=wd>=4?Math.floor(R()*4):wd;R();x.drawImage(rnWoodTex(v,W,H),0,0)}
+// everything under the sung letters, for one lyric line: desk, magazines (some under the note, a couple over its edges), the creased note,
+// loose letters and maybe scissors
+// writing paper for the note: a notebook page (blue rules, red margin, punched holes), a legal pad, a page torn from a spiral notebook, or plain
+// ruled stationery. Drawn on its own canvas so holes and the torn edge go right through to the desk; folds, creases and grain stay on the sheet.
+function rnNote(R,w,h,v,holes){const c=rnCv(w,h),x=c.getContext('2d'),sp=Math.max(10,h/17),ml=v===2?w*.11:w*.12;
+ x.fillStyle=['#fbfaf5','#f6ec9c','#fcfbf7','#f3ede0'][v];x.fillRect(0,0,w,h);
+ // rules: a wider gap at the head, then evenly spaced to the foot
+ x.lineWidth=Math.max(1,h/700);x.strokeStyle=v===3?'rgba(120,120,130,.32)':'rgba(70,130,205,.5)';for(let y=sp*2.2;y<h-sp*.4;y+=sp){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+ if(v!==3){x.strokeStyle='rgba(215,60,80,.55)';x.beginPath();x.moveTo(ml,0);x.lineTo(ml,h);x.stroke();if(v===1){x.beginPath();x.moveTo(ml+x.lineWidth*3,0);x.lineTo(ml+x.lineWidth*3,h);x.stroke()}}
+ // grain, then two folds and a few creases
+ x.globalAlpha=.05;for(let i=0;i<w*h/1100;i++){x.fillStyle=R()<.5?'#000':'#fff';x.fillRect(R()*w,R()*h,1.4,1.4)}x.globalAlpha=1;
+ [1/3,2/3].forEach(f=>{const y=h*f,g=x.createLinearGradient(0,y-h*.06,0,y+h*.06);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.48,'rgba(0,0,0,.09)');g.addColorStop(.5,'rgba(255,255,255,.5)');g.addColorStop(.52,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,y-h*.06,w,h*.12)});
+ rnCrease(x,R,w,h,.55,3+Math.floor(R()*4));
+ x.globalCompositeOperation='destination-out';
+ if(v===0&&holes){const r=Math.max(3,h*.022);[.17,.5,.83].forEach(f=>{x.beginPath();x.arc(w*.04,h*f,r,0,7);x.fill()})}
+ if(v===2){// torn from the spiral: a ragged strip down the left, with the bits left by the wire holes
+  x.beginPath();x.moveTo(0,0);let y=0;while(y<h){x.lineTo(w*(.008+R()*.016),y);y+=h*(.006+R()*.01)}x.lineTo(0,h);x.closePath();x.fill();
+  for(let y2=sp*.6;y2<h;y2+=sp*.62){x.beginPath();x.ellipse(w*.03,y2,Math.max(2,h*.009),Math.max(3,h*.016),0,0,7);x.fill()}}
+ if(v===1){x.globalCompositeOperation='source-over';x.fillStyle='rgba(160,30,30,.85)';x.fillRect(0,0,w,Math.max(3,h*.012))}
+ x.globalCompositeOperation='source-over';return c}
+function rnBake(W,H,sd){const c=rnCv(W,H),x=c.getContext('2d'),R=wkR(sd),u=Math.min(W,H)/100;rnWood(x,R,W,H);
+ const nw=W*.72,nh=H*.74,nr=(R()-.5)*.05,mags=[],n=4+Math.floor(R()*3);
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R()*.6,pw=W*(.24+R()*.08),ph=pw*1.3,spread=R()<.35,pk=rnPick(R),k=pk.k,po=pk.o;
+  mags.push({a,pw,ph,spread,k,po,over:i<1&&R()<.6,cx:W/2+Math.cos(a)*W*(.36+R()*.12),cy:H/2+Math.sin(a)*H*(.4+R()*.12),rot:(R()-.5)*.9})}
+ const drawMag=m=>{const p1=rnMag(R,m.pw,m.ph,m.k,m.po),p2=m.spread?rnMag(R,m.pw,m.ph,R()<.6?0:m.k===5?0:m.k,m.po):null;x.save();x.translate(m.cx,m.cy);x.rotate(m.rot);x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=u*2;x.shadowOffsetX=u*.6;x.shadowOffsetY=u*.9;
+  if(p2){x.drawImage(p2,-m.pw,-m.ph/2);x.drawImage(p1,0,-m.ph/2);x.shadowColor='transparent';const g=x.createLinearGradient(-m.pw*.06,0,m.pw*.06,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-m.pw*.06,-m.ph/2,m.pw*.12,m.ph)}
+  else x.drawImage(p1,-m.pw/2,-m.ph/2);x.restore()};
+ mags.filter(m=>!m.over).forEach(drawMag);
+ // the note: off-white sheet, folded in three, crumpled a little, with grain
+ {const nc=rnNote(R,nw,nh,Math.floor(R()*4),1);x.save();x.translate(W/2,H/2);x.rotate(nr);x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=u*2.4;x.shadowOffsetX=u*.5;x.shadowOffsetY=u*1;x.drawImage(nc,-nw/2,-nh/2);x.restore()}
+ mags.filter(m=>m.over).forEach(m=>{/* on top of the note only at a corner: a single page whose own corner just reaches over the sheet */m.spread=false;m.pw*=.85;m.ph=m.pw*1.3;const sx=R()<.5?-1:1,sy=R()<.5?-1:1,r=Math.hypot(m.pw,m.ph)/2;m.cx=W/2+sx*(nw/2+r*.62);m.cy=H/2+sy*(nh/2+r*.5);drawMag(m)});
+ // loose letters on the desk and the magazines, then sometimes scissors
+ const lz=3+Math.floor(R()*6);for(let i=0;i<lz;i++){const a=R()*Math.PI*2,q=rnQ(x,R,'ABCDEFGHIJKLMNOPRSTUVWYabcdeghkmnorstuwy'[Math.floor(R()*40)],u*(4+R()*4),1);rnScrap(x,q,W/2+Math.cos(a)*W*(.4+R()*.1),H/2+Math.sin(a)*H*(.42+R()*.08),(R()-.5)*1.6)}
+ if(R()<.4){const a=R()*Math.PI*2;rnScis(x,R,W/2+Math.cos(a)*W*.38,H/2+Math.sin(a)*H*.4,Math.min(W,H)*.34,R()*Math.PI*2)}
+ // the lamp: warm light from one corner, falling off into the room
+ const lx=R()<.5?W*.15:W*.85,g=x.createRadialGradient(lx,H*.1,0,W/2,H/2,Math.hypot(W,H)*.65);g.addColorStop(0,'rgba(255,230,180,.16)');g.addColorStop(.6,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ return{c,nw,nh}}
+function rnDesk(W,H,ln){if(!RNPKL.st)rnPack();const pn=Object.values(RNPK).reduce((a,v)=>a+v.length,0),k=W+'x'+H+':'+ln+':'+((S.wiki.rn||{}).wd??4)+':'+RNPH.length+'/'+RNPG.length+'/'+pn;let d=RNDK.get(k);if(!d){d=rnBake(W,H,((ln+3)*40503+977)>>>0);RNDK.set(k,d);while(RNDK.size>3)RNDK.delete(RNDK.keys().next().value)}
+ // bake the next line while the browser is idle, so the cut to it doesn't wait
+ const nk=W+'x'+H+':'+(ln+1)+':'+((S.wiki.rn||{}).wd??4)+':'+RNPH.length+'/'+RNPG.length+'/'+pn;if(!RNDK.has(nk)&&!rnDesk.q){rnDesk.q=1;const go=()=>{rnDesk.q=0;if(!RNDK.has(nk)){RNDK.set(nk,rnBake(W,H,((ln+4)*40503+977)>>>0));while(RNDK.size>3)RNDK.delete(RNDK.keys().next().value)}};
+  window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,120)}return d}
+// one letter's scrap: its typeface, paper and ink, tilt, torn edges (white paper core showing) and the odd crease
+function rnQ(x,R1,c,sz,up){const f=RNF[Math.floor(R1()*RNF.length)],pp=RNP[Math.floor(R1()*RNP.length)],ch=up?c.toUpperCase():c.toLowerCase(),s=sz*(.78+R1()*.45),font=(f[2]?f[2]+' ':'')+f[1]+' '+Math.round(s)+'px '+f[0];
+ x.font=font;const m=x.measureText(ch),cw=Math.max(m.width,s*.3),pad=s*(.1+R1()*.12);
+ const q={ch,font,bgc:pp[0],ink:pp[1],w:cw+pad*2,h:s*1.12+pad,s,rot:(R1()-.5)*.32,dy:(R1()-.5)*s*.18,cut:[R1(),R1(),R1(),R1(),R1(),R1()],sh:R1(),sd:(R1()*4294967295)>>>0};
+ // print styles: condensed or extended type, a printed background (halftone, a photo fragment, stripes, aged stock), and the letter solid,
+ // outlined, with a drop shadow, inlined or screened; a few are cut so tight the letter runs off the scrap
+ const S2=wkR(q.sd^0x5bd1e995),r1=S2(),r2=S2(),r3=S2();q.sx=r1<.18?.72+S2()*.14:r1<.3?1.12+S2()*.2:1;q.w=cw*q.sx+pad*2;q.fk=r2<.55?0:r2<.7?1:r2<.85?2:r2<.9?3:4;q.lk=r3<.6?0:r3<.72?1:r3<.84?2:r3<.92?3:4;q.tight=S2()<.14;q.h2=S2()*360;return q}
+const RNPT={};function rnPat(x){if(!RNPT.c){const h=rnCv(6,6),hx=h.getContext('2d');hx.fillStyle='#000';hx.beginPath();hx.arc(1.5,1.5,1.3,0,7);hx.arc(4.5,4.5,1.3,0,7);hx.fill();
+  const n=rnCv(96,96),nx=n.getContext('2d'),R=wkR(4242);for(let i=0;i<2600;i++){nx.fillStyle=R()<.5?'rgba(0,0,0,.9)':'rgba(255,255,255,.9)';nx.fillRect(R()*96,R()*96,1,1)}
+  const t=rnCv(8,8),tx=t.getContext('2d');tx.fillStyle='#000';tx.fillRect(0,0,8,3);RNPT.c={h,n,t}}
+ return{ht:x.createPattern(RNPT.c.h,'repeat'),nz:x.createPattern(RNPT.c.n,'repeat'),st:x.createPattern(RNPT.c.t,'repeat')}}
+function rnScrap(x,q,cx,cy,rot){const R=wkR(q.sd),hw=q.w/2,hh=q.h/2,c=q.cut,P=[[-hw+c[0]*hw*.12,-hh+c[1]*hh*.1],[hw-c[2]*hw*.12,-hh+c[3]*hh*.12],[hw-c[4]*hw*.1,hh-c[5]*hh*.1],[-hw+c[1]*hw*.12,hh-c[2]*hh*.12]];
+ const torn=R()<.4?1<<Math.floor(R()*4)|(R()<.35?1<<Math.floor(R()*4):0):0,cr=R()<.3,outer=[],inner=[];
+ for(let e=0;e<4;e++){const a=P[e],b=P[(e+1)%4];if(torn>>e&1){const n=9;for(let i=0;i<n;i++){const t=i/n,px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t,j=(R()-.5)*q.s*.07,nx=-(b[1]-a[1]),ny=b[0]-a[0],nl=Math.hypot(nx,ny)||1,ox=px+nx/nl*j,oy=py+ny/nl*j,ii=q.s*(.015+R()*.035);
+    outer.push([ox,oy]);inner.push([ox-ox/Math.hypot(ox,oy)*ii,oy-oy/Math.hypot(ox,oy)*ii])}}else{outer.push(a);inner.push(a)}}
+ const path=pts=>{x.beginPath();pts.forEach(([a,b],k)=>k?x.lineTo(a,b):x.moveTo(a,b));x.closePath()};
+ x.save();x.translate(cx,cy);x.rotate(rot);path(outer);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=q.s*.08;x.shadowOffsetX=q.s*.03;x.shadowOffsetY=q.s*.05;x.fillStyle=torn?'#f3efe5':q.bgc;x.fill();x.shadowColor='transparent';
+ if(torn){path(inner);x.fillStyle=q.bgc;x.fill()}
+ const fk=q.fk|0,lk=q.lk|0,PT=rnPat(x);if(fk){x.save();path(inner);x.clip();
+  if(fk===2){const g=x.createLinearGradient(-hw,-hh,hw,hh);g.addColorStop(0,'hsl('+q.h2+',45%,55%)');g.addColorStop(.5,'hsl('+(q.h2+40)+',35%,70%)');g.addColorStop(1,'hsl('+(q.h2+90)+',40%,35%)');x.fillStyle=g;x.fillRect(-hw,-hh,q.w,q.h)}
+  if(fk===4){x.fillStyle='rgba(120,80,30,.22)';x.fillRect(-hw,-hh,q.w,q.h)}
+  x.globalAlpha=fk===3?.22:fk===4?.35:.3;x.fillStyle=fk===3?PT.st:fk===4?PT.nz:PT.ht;x.fillRect(-hw,-hh,q.w,q.h);x.restore()}
+ if(q.sh<.25){x.save();path(inner);x.clip();x.globalAlpha=.12;x.fillStyle=q.ink;for(let k=0;k<3;k++)x.fillRect(-hw,-hh+(k+.5)*q.h/3,q.w,q.s*.012);x.restore()}/* a few scraps keep a trace of the page's ruled print */
+ x.save();if(q.tight){path(inner);x.clip();x.scale(1.18,1.18)}x.scale(q.sx||1,1);x.font=q.font;x.textAlign='center';x.textBaseline='middle';const ty=q.s*.04;
+ if(lk===2){x.fillStyle=rnShade(q.bgc.length===7?q.bgc:'#888888',-.45);x.fillText(q.ch,q.s*.05,ty+q.s*.05)}
+ if(lk===1){x.lineWidth=Math.max(1,q.s*.035);x.strokeStyle=q.ink;x.lineJoin='round';x.strokeText(q.ch,0,ty)}
+ else{x.fillStyle=q.ink;x.fillText(q.ch,0,ty);if(lk===3){x.lineWidth=Math.max(.8,q.s*.012);x.strokeStyle=q.bgc;x.strokeText(q.ch,0,ty)}
+  if(lk===4){x.globalCompositeOperation='source-atop';x.globalAlpha=.35;x.fillStyle=PT.ht;x.fillRect(-hw,-hh,q.w,q.h);x.globalAlpha=1;x.globalCompositeOperation='source-over'}}
+ x.restore();
+ // ink and paper texture over the whole scrap
+ x.save();path(outer);x.clip();x.globalAlpha=.1;x.fillStyle=PT.nz;x.fillRect(-hw,-hh,q.w,q.h);x.restore();
+ if(cr){x.save();path(outer);x.clip();x.translate(-hw,-hh);rnCrease(x,R,q.w,q.h,.9,1);x.restore()}
+ x.restore()}
+function rnPage(L,W,H,w,seed,z,slot){const o=WKL[L.id],x=o.x,rn=S.wiki.rn||{bg:4,cs:0,sc:1},bg=rn.bg|0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+ const ln=w.i>=0&&LYR.w[w.i]?LYR.w[w.i].ln:0;let box=[W*.86,H*.9];
+ if(bg===4){const dk=rnDesk(W,H,ln);x.drawImage(dk.c,0,0);box=[dk.nw*.9,dk.nh*.86]}
+ else if(bg===2){x.drawImage(rnNote(wkR(seed^0x77),W,H,[0,1,3][((ln%3)+3)%3],0),0,0);box=[W*.8,H*.84]}
+ else if(bg!==3){x.fillStyle=bg===1?'#0c0c0c':'#d8cdb4';x.fillRect(0,0,W,H);const R0=wkR(seed^0x9e37);/* paper grain and a few creases */
+  x.globalAlpha=bg===1?.05:.07;for(let i=0;i<700;i++){x.fillStyle=R0()<.5?'#000':'#fff';x.fillRect(R0()*W,R0()*H,1.5,1.5)}x.globalAlpha=1;rnCrease(x,wkR(seed^0x51ed),W,H,bg===1?.25:.6,3)}
  // the words of the current line up to the sung one (or just the stand-in word)
- let ws=[w.w];if(w.i>=0&&LYR.w[w.i]){const ln=LYR.w[w.i].ln,a=[];for(let j=w.i;j>=0&&LYR.w[j].ln===ln;j--)if(!LYR.w[j].sk)a.unshift([lyrClean(LYR.w[j].w),j]);ws=a.slice(-9);}else ws=[[w.w,w.i]];
- const base=Math.min(W,H)*.13*z,gap=base*.42,mxW=W*.86,items=ws.map(([t,j],k)=>{const last=k===ws.length-1,R1=wkR(((j+11)*2654435761)>>>0),sz=base*(last?1.18:1);
-  const ls=[...String(t||'')].filter(c=>c.trim()).slice(0,24).map(c=>{const f=RNF[Math.floor(R1()*RNF.length)],pp=RNP[Math.floor(R1()*RNP.length)],rc=R1(),up=rn.cs===1||rc<.55||c==='l'||c==='L',ch=up?c.toUpperCase():c.toLowerCase(),/* a lone small l reads as a capital I, so it is always a capital */
-   s=sz*(.78+R1()*.45),font=(f[2]?f[2]+' ':'')+f[1]+' '+Math.round(s)+'px '+f[0];x.font=font;const m=x.measureText(ch),cw=Math.max(m.width,s*.3),pad=s*(.1+R1()*.12);
-   return{ch,font,bgc:pp[0],ink:pp[1],w:cw+pad*2,h:s*1.12+pad,s,rot:(R1()-.5)*.32,dy:(R1()-.5)*s*.18,cut:[R1(),R1(),R1(),R1(),R1(),R1()],sh:R1()}});
+ let ws=[w.w];if(w.i>=0&&LYR.w[w.i]){const a=[];for(let j=w.i;j>=0&&LYR.w[j].ln===ln;j--)if(!LYR.w[j].sk)a.unshift([lyrClean(LYR.w[j].w),j]);ws=a.slice(-9);}else ws=[[w.w,w.i]];
+ const base=Math.min(W,H)*.13*z,gap=base*.42,mxW=box[0],items=ws.map(([t,j],k)=>{const last=k===ws.length-1,R1=wkR(((j+11)*2654435761)>>>0),sz=base*(last?1.18:1);
+  const ls=[...String(t||'')].filter(c=>c.trim()).slice(0,24).map(c=>{const rc=R1(),up=rn.cs===1||rc<.55||c==='l'||c==='L';/* a lone small l reads as a capital I, so it is always a capital */return rnQ(x,R1,c,sz,up)});
   return{ls,w:ls.reduce((a,q)=>a+q.w*.96,0),h:Math.max(...ls.map(q=>q.h),sz),last}});
- // wrap into rows, centre the block
+ // wrap into rows; if the block is still bigger than the note (or the frame), shrink it so nothing hangs off the edge
  const rows=[];let row=[],rw=0;items.forEach(it=>{if(row.length&&rw+gap+it.w>mxW){rows.push({it:row,w:rw});row=[];rw=0}rw+=(row.length?gap:0)+it.w;row.push(it)});if(row.length)rows.push({it:row,w:rw});
- const rh=rows.map(r=>Math.max(...r.it.map(i=>i.h))*1.08),tot=rh.reduce((a,b)=>a+b,0);let y=H/2-tot/2;const RJ=wkR(seed);
- rows.forEach((r,ri)=>{let xx=W/2-r.w/2;const cy=y+rh[ri]/2;r.it.forEach(it=>{it.ls.forEach(q=>{const jr=(RJ()-.5)*.06,cx=xx+q.w*.48;x.save();x.translate(cx,cy+q.dy);x.rotate(q.rot+jr);
-   // the scrap: a torn quadrilateral, with a soft shadow where it lifts off the page
-   const hw=q.w/2,hh=q.h/2,c=q.cut,pts=[[-hw+c[0]*hw*.12,-hh+c[1]*hh*.1],[hw-c[2]*hw*.12,-hh+c[3]*hh*.12],[hw-c[4]*hw*.1,hh-c[5]*hh*.1],[-hw+c[1]*hw*.12,hh-c[2]*hh*.12]];
-   x.beginPath();pts.forEach(([a,b],k)=>k?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=q.s*.08;x.shadowOffsetX=q.s*.03;x.shadowOffsetY=q.s*.05;x.fillStyle=q.bgc;x.fill();
-   x.shadowColor='transparent';if(q.sh<.25){x.globalAlpha=.12;x.fillStyle=q.ink;for(let k=0;k<3;k++)x.fillRect(-hw,-hh+(k+.5)*q.h/3,q.w,q.s*.012);x.globalAlpha=1}/* a few scraps keep a trace of the page's ruled print */
-   x.font=q.font;x.fillStyle=q.ink;x.textAlign='center';x.textBaseline='middle';x.fillText(q.ch,0,q.s*.04);x.restore();xx+=q.w*.96});xx+=gap});y+=rh[ri]});
- x.textAlign='left';x.textBaseline='alphabetic'}
+ const rh=rows.map(r=>Math.max(...r.it.map(i=>i.h))*1.08),tot=rh.reduce((a,b)=>a+b,0),wid=Math.max(1,...rows.map(r=>r.w)),fit=Math.min(1,box[0]/wid,box[1]/tot);
+ x.save();x.translate(W/2,H/2);x.scale(fit,fit);x.translate(-W/2,-H/2);let y=H/2-tot/2;const RJ=wkR(seed);
+ rows.forEach((r,ri)=>{let xx=W/2-r.w/2;const cy=y+rh[ri]/2;r.it.forEach(it=>{it.ls.forEach(q=>{const jr=(RJ()-.5)*.06;rnScrap(x,q,xx+q.w*.48,cy+q.dy,q.rot+jr);xx+=q.w*.96});xx+=gap});y+=rh[ri]});
+ x.restore();x.textAlign='left';x.textBaseline='alphabetic'}
 // scripture-style text written around the word (original phrasing in the King James manner; real verses come with the KJV source)
 const SCPL=['Zion','the holy land','Judah','Jerusalem','Bethel','Gilead','Sharon','the wilderness','Egypt','Jordan','the valley','the mountain','Babylon','the land'];
 const SCN2=['way','house','seed','gate','path','horn','cup','tent','field','vine','heart','hand','name','light'];
@@ -3483,10 +3807,10 @@ const SCGT=new Map();
 function scBake(rr){let t=SCGT.get(rr);if(t)return t.texture;t=new THREE.WebGLRenderTarget(1024,1024,{wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false});
  const m=new THREE.ShaderMaterial({vertexShader:FXVS,fragmentShader:SCBK_FS,depthTest:false,depthWrite:false}),prev=rr.getRenderTarget(),pm=FXM.material;
  rr.setRenderTarget(t);FXM.material=m;rr.render(FXQ,FXC);rr.setRenderTarget(prev);FXM.material=pm;m.dispose();SCGT.set(rr,t);return t.texture}
-const SCM=new THREE.ShaderMaterial({uniforms:{tD:{value:null},tG:{value:null},uZ:{value:1},uOff:{value:new THREE.Vector2()},uT:{value:0},uSeed:{value:0},uAmt:{value:.6},uShim:{value:.7},uBleed:{value:.6},uDark:{value:0},uBurn:{value:1},uRip:{value:0},uRes:{value:new THREE.Vector2(1280,720)}},
- vertexShader:FXVS,depthTest:false,depthWrite:false,fragmentShader:`uniform sampler2D tD,tG;uniform float uZ,uT,uSeed,uAmt,uShim,uBleed,uDark,uBurn,uRip;uniform vec2 uOff,uRes;varying vec2 vUv;
+const SCM=new THREE.ShaderMaterial({uniforms:{tD:{value:null},tG:{value:null},uZ:{value:1},uOff:{value:new THREE.Vector2()},uT:{value:0},uSeed:{value:0},uAmt:{value:.6},uShim:{value:.7},uBleed:{value:.6},uDark:{value:0},uBurn:{value:1},uRip:{value:0},uRes:{value:new THREE.Vector2(1280,720)},uHa:{value:new THREE.Vector4()},uHb:{value:new THREE.Vector4()},uHc:{value:new THREE.Vector4()}},
+ vertexShader:FXVS,depthTest:false,depthWrite:false,fragmentShader:`uniform sampler2D tD,tG;uniform float uZ,uT,uSeed,uAmt,uShim,uBleed,uDark,uBurn,uRip;uniform vec2 uOff,uRes;uniform vec4 uHa,uHb,uHc;varying vec2 vUv;
 float gm(vec3 c){float sat=(c.r-c.b)/max(c.r,.01),gr=c.g/max(c.r,.01);return smoothstep(.42,.6,sat)*smoothstep(.45,.62,gr)*(1.-smoothstep(.98,1.08,gr))*smoothstep(.22,.4,c.r);}
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float h(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 void main(){vec2 uv=(vUv-.5)/uZ+.5+uOff;vec3 c=texture2D(tD,uv).rgb;vec2 fc=uv*uRes;float m=gm(c);
  vec4 fz=uBleed+uShim>0.?texture2D(tG,fc/2048.+vec2(.13,.71)):vec4(.5);
  if(uBleed>0.){vec2 px=1./uRes;vec3 dk=c,av=c;float mg=m;
@@ -3494,8 +3818,8 @@ void main(){vec2 uv=(vUv-.5)/uZ+.5+uOff;vec3 c=texture2D(tD,uv).rgb;vec2 fc=uv*u
   float f=uBleed*(.25+.75*smoothstep(.3,.75,fz.b))*(1.-mg);c=mix(c,dk,f*.6);c=mix(c,av/5.,uBleed*.14*(1.-mg));}
  if(uShim>0.){float a=(fc.x*.55+fc.y)/uRes.y;float band=pow(.5+.5*sin(a*5.-uT*2.2),14.)+.45*pow(.5+.5*sin(a*11.-uT*3.1+1.7),20.);
  c=mix(c,c*(.9+.2*fz.r),m*.6*uShim);c+=m*uShim*band*vec3(1.,.92,.65)*.6;}
- if(uAmt>0.){float s=uSeed,A=uAmt;vec2 q=uv*vec2(uRes.x/uRes.y,1.);vec2 o1=vec2(h(vec2(s,1.)),h(vec2(s,2.))),o2=vec2(h(vec2(s,3.)),h(vec2(s,4.)));
- if(h(vec2(s,5.))>.5)q.x=-q.x;if(h(vec2(s,6.))>.5)q.y=-q.y;
+ if(uAmt>0.){float s=uSeed,A=uAmt;vec2 q=uv*vec2(uRes.x/uRes.y,1.);vec2 o1=uHa.xy,o2=uHa.zw;
+ if(uHb.x>.5)q.x=-q.x;if(uHb.y>.5)q.y=-q.y;
  vec4 P=texture2D(tG,q*.62+o1),G=texture2D(tG,fc/1024.+o2);
  float lum=dot(c,vec3(.3,.59,.11));c=mix(c,lum*vec3(1.08,.96,.78),A*.28);
  c*=1.+A*(P.r-.5);c*=1.+A*.6*(G.g-.5);
@@ -3503,16 +3827,16 @@ void main(){vec2 uv=(vUv-.5)/uZ+.5+uOff;vec3 c=texture2D(tD,uv).rgb;vec2 fc=uv*u
  float tide=smoothstep(.022,0.,abs(st-.6))+.6*smoothstep(.018,0.,abs(st-.7));c*=1.-A*.2*tide*vec3(.55,.75,1.);
  c*=mix(vec3(1.),vec3(.74,.54,.34),A*P.a);
  float ed=min(min(vUv.x,1.-vUv.x)*uRes.x/uRes.y,min(vUv.y,1.-vUv.y))+(P.b-.5)*.07;c*=mix(vec3(1.),vec3(.5,.32,.14),A*uBurn*smoothstep(.22,.0,ed));
- if(h(floor(fc/2.)+vec2(s*13.,s*51.))>.9993)c*=1.-.6*A;}
+ if(h(mod(floor(fc/2.),512.)+uHc.yz*512.)>.9993)c*=1.-.6*A;}
  if(uRip>0.){float s=uSeed,asp=uRes.x/uRes.y;vec2 a=vUv*vec2(asp,1.);
-  float tn=texture2D(tG,a*.8+vec2(h(vec2(s,7.)),h(vec2(s,8.)))).b,tf=texture2D(tG,a*3.1+vec2(h(vec2(s,9.)),.3)).g;
+  float tn=texture2D(tG,a*.8+uHb.zw).b,tf=texture2D(tG,a*3.1+vec2(uHc.x,.3)).g;
   float ed=min(min(vUv.x,1.-vUv.x)*asp,min(vUv.y,1.-vUv.y)),tear=.006+.055*uRip*smoothstep(.42,.85,tn)+.012*tf;
   float torn=step(ed,tear),rim=smoothstep(tear+.016,tear,ed)*(1.-torn);c=mix(c,c*vec3(.42,.26,.11),rim*.9);c=mix(c,vec3(.03,.025,.02),torn);
   }
  gl_FragColor=vec4(c,1.);}`});
-function scFinish(o,t,f0,rr,m){const u=SCM.uniforms,sc=S.wiki.sc;u.tG.value=scBake(rr);u.tD.value=o.tex;u.uSeed.value=((o.scs||0)>>>0)%9973;
+function scFinish(o,t,f0,rr,m){const u=SCM.uniforms,sc=S.wiki.sc;u.tG.value=scBake(rr);u.tD.value=o.tex;u.uSeed.value=((o.scs||0)>>>0)%9973;{const H=wkR((((o.scs||0)>>>0)^0x2545f491)>>>0);u.uHa.value.set(H(),H(),H(),H());u.uHb.value.set(H(),H(),H(),H());u.uHc.value.set(H(),H(),H(),0)}/* the page's random placements, worked out here once per cut: large seeds inside the shader lose precision on many GPUs and show as jumping noise */
  if(S.wiki.shm!==0){const ph=m.ph,sn=(a,b,c)=>Math.sin(ph+a)*.5+Math.sin(ph*2.13+b)*.3+Math.sin(ph*4.37+c)*.2;u.uZ.value=m.zz*m.cov;u.uOff.value.set(m.sx*m.SM*sn(0,1.3,4.1),m.sy*m.SM*sn(2.2,5.1,.7));u.uT.value=t}
- else{const R=wkR((((o.scs||0)>>>0)^0x9e3779b9^Math.imul(f0|0,2654435761))>>>0);u.uOff.value.set(m.sx*m.SM*(R()*2-1),m.sy*m.SM*(R()*2-1));u.uZ.value=m.zz*m.cov;u.uT.value=R()*100}// choppy: a new spot each step, like the other looks
+ else{const R=wkR((((o.scs||0)>>>0)^0x9e3779b9^Math.imul(f0|0,2654435761))>>>0);u.uOff.value.set(m.sx*m.SM*(R()*2-1),m.sy*m.SM*(R()*2-1));u.uZ.value=m.zz*m.cov;R();u.uT.value=Math.floor(t*6)/6}// choppy: the shake takes a new spot each step, like the other looks; the gold sheen steps along its sweep (six steps a second) rather than jumping about
  u.uAmt.value=clamp(scV('sc_age',.6),0,1);u.uShim.value=clamp(scV('sc_shim',.7),0,1);u.uBleed.value=clamp(scV('sc_bleed',.6),0,1);u.uDark.value=sc.bg>=2?1:0;u.uBurn.value=sc.bg===3?0:1;u.uRip.value=(sc.v||0)===1?clamp(scV('sc_rip',.6),0,1):0;u.uRes.value.set(o.c.width,o.c.height);return SCM}
 // ---- Variable Matrix › Wiki, when the page look is Scripture ----
 function scTab(el){const sc=S.wiki.sc;const segRow=(lab,opts,get,set,tip)=>{const r=mk('div','krow'),h=mk('b');h.textContent=lab;const g=mk('span','seg');if(tip)r.title=tip;
@@ -3532,10 +3856,17 @@ function scLook(el){const w=S.wiki,r=mk('div','krow'),h=mk('b');h.textContent='P
 // ---- Variable Matrix › Wiki ----
 function rnTab(el){const rn=S.wiki.rn;const seg=(lab,opts,get,set,tip)=>{const r=mk('div','krow'),h=mk('b');h.textContent=lab;const g=mk('span','seg');if(tip)r.title=tip;
   opts.forEach(([v,n])=>{const b=mk('button');b.type='button';b.textContent=n;const on=get()===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{set(v);refreshMod('mVars')};g.appendChild(b)});r.append(h,g);el.appendChild(r)};
- seg('Background',[[0,'Kraft'],[1,'Black'],[2,'Paper'],[3,'Clear']],()=>rn.bg,v=>rn.bg=v,'Clear is black that drops out where the layer blends in Normal mode, so only the cut-out letters show over the layers below');
+ seg('Background',[[4,'Desk'],[0,'Kraft'],[1,'Black'],[2,'Paper'],[3,'Clear']],()=>rn.bg,v=>rn.bg=v,'Desk: the note on a wooden desk among cut-up magazines, loose letters and now and then scissors (a new desk each lyric line). Clear is black that drops out where the layer blends in Normal mode, so only the cut-out letters show over the layers below');
+ if(rn.bg===4)seg('Table',[[4,'Mixed'],[0,'Teak'],[1,'Rustic'],[2,'Oak'],[3,'Walnut']],()=>rn.wd??4,v=>{rn.wd=v;RNDK.clear()},'The desk under the note. Mixed picks one per lyric line');
+ if(rn.bg===4){const r=mk('div','krow'),h=mk('b'),g=mk('div','row'),ad=mk('button'),cl=mk('button'),inp=mk('input'),n=RNPH.length+RNPG.length;h.textContent='Your magazines';inp.type='file';inp.accept='image/*';inp.multiple=true;inp.hidden=true;
+  ad.type=cl.type='button';ad.textContent=n?'Add more ('+RNPG.length+' pages, '+RNPH.length+' photos)':'Add scans and photos';ad.title='Use real pictures on the desk. Tall images (magazine scans) become whole pages; the rest go into the ads and articles. They stay in this tab only: not saved in presets, never uploaded';
+  cl.textContent='Clear';cl.disabled=!n;cl.title='Go back to the built-in pages and portraits';
+  ad.onclick=()=>inp.click();inp.onchange=async()=>{for(const f of[...inp.files].slice(0,48)){try{const b=await createImageBitmap(f),pg=b.height/b.width>1.15,k=Math.min(1,(pg?1000:640)/Math.max(b.width,b.height));let im=b;if(k<1){im=rnCv(b.width*k,b.height*k);im.getContext('2d').drawImage(b,0,0,im.width,im.height);b.close&&b.close()}(pg?RNPG:RNPH).push(im)}catch(e){}}
+   RNPH.splice(0,Math.max(0,RNPH.length-24));RNPG.splice(0,Math.max(0,RNPG.length-24));RNDK.clear();for(const id in WKL)WKL[id].key='';refreshMod('mVars');$('status').textContent=RNPG.length+' magazine pages and '+RNPH.length+' photos on the desk (kept in this tab only)'};
+  cl.onclick=()=>{RNPH.length=0;RNPG.length=0;RNDK.clear();for(const id in WKL)WKL[id].key='';refreshMod('mVars')};g.append(ad,cl,inp);r.append(h,g);el.appendChild(r)}
  seg('Letters',[[0,'Mixed case'],[1,'Capitals']],()=>rn.cs,v=>rn.cs=v);
  ['wk_zoom','wk_cut'].forEach(k=>el.appendChild(varRow(k)));el.appendChild(varRow('wk_drift'));wkShake(el);el.appendChild(varRow('wk_shs'));
- hint(el,'Ransom: each sung word is pasted after the ones before it in its line, every letter cut from a different magazine page. A letter keeps its look while its word is on the page; each cut only nudges the scraps. Text size, cut speed, drift and shake work as on the other looks.')}
+ hint(el,'Ransom: each sung word is pasted after the ones before it in its line, every letter cut from a different magazine page, some with torn edges or creases. On Desk the note lies among the magazines it was cut from; the letters always sit on top and are shrunk to stay on the note. A letter keeps its look while its word is on the page; each cut only nudges the scraps. Text size, cut speed, drift and shake work as on the other looks.')}
 function wikiTab(el){scLook(el);if(rnOn()){rnTab(el);return}if(scOn()){scTab(el);el.appendChild(varRow('wk_drift'));wkShake(el);el.querySelectorAll('.xyo label').forEach(l=>{if(/^Steps/.test(l.textContent))l.remove()});el.appendChild(varRow('wk_shs'));hint(el,'Scripture: every sung word cuts to an illuminated page with the word in gold leaf, centred. Each cut brings a new page: text, initial, border, painted subjects, colors and paper all change together, in time with the cut speed. Text size sets the size of the lettering, as on the Encyclopedia look. Everything runs on the same tick: with Smoothing off, shake, drift, shimmer and paper all step together on each cut; with Smoothing on they all move smoothly together. Nothing is ever drawn over the main text; ink bleed never touches the gold. Cut speed, text size, drift and shake work as on the Encyclopedia look.');return}const w=S.wiki,box=mk('div','krow');box.id='wkTab';const h=mk('b');h.textContent='Marker color';const sw=mk('div','sw');
  const opts=[['#fff200','Marker yellow'],['#39ff14','Marker green'],['#ff5ac8','Marker pink'],['#5ce1ff','Marker blue'],['#ff9f1a','Marker orange'],...(TPAL[S.theme]||[]).map(c=>[c,'Theme color']),...S.pal.map(c=>[c,'Palette color'])];
  const seen=new Set();opts.forEach(([c,n])=>{if(seen.has(c.toLowerCase()))return;seen.add(c.toLowerCase());const b=mk('button');b.type='button';b.style.background=c;b.title=n+' · '+c;b.setAttribute('aria-label',n+' '+c);b.classList.toggle('on',w.mk.toLowerCase()===c.toLowerCase());b.onclick=()=>{w.mk=c;refreshMod('mVars');lyrMark()};sw.appendChild(b)});
@@ -5204,7 +5535,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.0';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.1';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */
@@ -5287,18 +5618,18 @@ if(T.buf)setTimeout(tmpFromTrack,1500);
 // memory for this tab only (up to 80 steps).
 const UND={st:[],i:-1,busy:false,tm:0,lock:new Set()};
 try{(parseSafe(localStorage.getItem('kk-lock')||'[]')||[]).forEach(id=>{if(typeof id==='string')UND.lock.add(id)})}catch(e){}
-const LOCKM=['mVars','mVis','mFx','mAudio','mPal','mTheme','mViz','mTime'];
+const LOCKM=['mVars','mVis','mBg','mFx','mAudio','mPal','mTheme','mViz','mTime'];
 // which parts of the state each module owns
 const AUDK=Object.keys(DEF.aud).concat(['lfo']);
 function undOwn(id,o){const L=o.L||[],g=o.g||{};
  const vk=k=>id==='mFx'?k.startsWith('fx_'):id==='mVis'?k.startsWith('kv_'):id==='mVars'?!k.startsWith('fx_')&&!k.startsWith('kv_'):false;
  const sk=k=>id==='mFx'?k==='fx'||k==='fxo'||k==='mask':id==='mVis'?k==='kv':id==='mAudio'?AUDK.includes(k):id==='mVars'?!(k==='fx'||k==='fxo'||k==='mask'||k==='kv'||AUDK.includes(k)||k==='vars'):false;
- const gk=id==='mPal'?['pal']:id==='mTheme'?['theme','acc','facc','fauto','ui']:id==='mViz'?['lay','lord','al','cam','grid']:[];
+ const gk=id==='mPal'?['pal']:id==='mTheme'?['theme','acc','facc','fauto','ui']:id==='mViz'?['lay','lord','al','cam','grid']:id==='mBg'?['bgs']:[];
  return{vk,sk,gk,K:id==='mTime',C:id==='mViz'}}
 // put the locked modules' current settings into the snapshot being restored
 // copy one module's settings from the state 'cur' into the state 'to'
 function undCopy(id,to,cur){const w=undOwn(id,to);
-  w.gk.forEach(k=>{to.g=to.g||{};if(cur.g&&k in cur.g)to.g[k]=cur.g[k];else delete to.g[k]});if(w.K)to.K=cur.K;if(w.C){to.C=cur.C;to.cv=cur.cv}if(id==='mFx')to.X=cur.X;
+  w.gk.forEach(k=>{to.g=to.g||{};if(cur.g&&k in cur.g)to.g[k]=cur.g[k];else delete to.g[k]});if(w.K)to.K=cur.K;if(w.C){to.C=cur.C;to.cv=cur.cv}if(id==='mFx')to.X=cur.X;if(id==='mBg')to.B=cur.B;
   (to.L||[]).forEach((s,i)=>{const c=(cur.L||[])[i];if(!c||!s)return;Object.keys(c).forEach(k=>{if(k!=='vars'&&w.sk(k))s[k]=c[k]});Object.keys(s).forEach(k=>{if(k!=='vars'&&w.sk(k)&&!(k in c))delete s[k]});
    s.vars=s.vars||{};const cv=c.vars||{};Object.keys(s.vars).forEach(k=>{if(w.vk(k)&&!(k in cv))delete s.vars[k]});Object.keys(cv).forEach(k=>{if(w.vk(k))s.vars[k]=cv[k]})});return to}
 function undMerge(to,cur){UND.lock.forEach(id=>undCopy(id,to,cur));return to}
@@ -6184,7 +6515,7 @@ try{dlog('info','build '+'2026-12-11 02:15 UTC')}catch(e){}
 {const st=document.createElement('style');st.textContent='.pg button.pgtop{width:auto;padding:0 .4em;margin-left:.3em}.lr.ltop{padding-bottom:.35em;margin-bottom:.25em;border-bottom:1px dashed #555}.lr.ltop .lsel{width:auto;padding:0 .45em}.lr.ltop small{flex:1;min-width:0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85em}#fxTop{margin:.2em 0 .5em;padding:.4em .55em;border:1px dashed currentColor;font-size:.85em;line-height:1.35}';document.head.appendChild(st)}
 function lypTop(el){const r=mk('div','lr ltop'),s=mk('button','lsel'+(PG.mFx===3?' on':'')),e=mk('button','leye'+(LFX.on?' on':'')),n=mk('small'),k=withL(LFX,()=>fxOrd().length);
  s.textContent='FX';s.title='Edit the top FX layer in the Krack’d FX module: effects over the whole composition, above every layer';
- s.onclick=()=>{PG.mFx=3;refreshMod('mFx');const m=$('mFx');if(m){if(m.classList.contains('min')&&typeof modMin==='function')modMin(m,false);m.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})}};
+ s.onclick=()=>{PG.mFx=3;refreshMod('mFx');const m=$('mFx');if(m){modOpen('mFx');m.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})}};
  e.textContent=LFX.on?'On':'Off';e.title='Turn the top FX layer on or off';e.setAttribute('aria-pressed',LFX.on?'true':'false');e.onclick=()=>{LFX.on=LFX.on?0:1;lypUI();pgUI();updInfo()};
  n.textContent=k?k+' effect'+(k>1?'s':'')+' over everything':'Krack’d FX over everything';r.append(s,e,n);el.appendChild(r)}
 function topHint(){const f=$('fxList');if(!f)return;let h=$('fxTop');if(PG.mFx<3){if(h)h.remove();return}

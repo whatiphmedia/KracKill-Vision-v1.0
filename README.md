@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.0
+# KracKill$ Vision v1.3.1
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.0, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.1, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -428,7 +428,8 @@ An animated backdrop drawn on the graphics card, off by default. Switch it on in
 
 - Only the chosen background's own settings show, plus Speed, Brightness, Pulse with the music, Colors and Hue shift.
 - Every setting has a music source and amount, like the Variable Matrix.
-- It sits under all layers. Move it with its **BG** row in the layers panel or the position control in the module.
+- It sits under the bottom layer. The layer buttons in its header put it under another layer; you can also drag its **BG** row in the layers panel.
+- The module folds and locks like the others.
 - **Its FX** opens Krack'd FX on the **bg** page, so the background has its own filters.
 - It is saved with presets.
 
@@ -722,7 +723,12 @@ An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung wor
 
 #### Ransom look
 
-The line so far, spelled out in letters cut from magazines. Each letter sits on its own torn scrap with its own typeface, paper, ink and tilt; the newest word lands a little larger. Letters keep their look while their word is on screen. Settings: Background (Kraft, Black, Paper, Clear), Letters (mixed or capitals), Text size, Cut speed, drift and shake.
+The line so far, spelled out in letters cut from magazines. Each letter sits on its own scrap with its own typeface, paper, ink and tilt: printed halftones, photo fragments, outlined or shadowed letters, condensed or wide type, torn edges and creases. The newest word lands a little larger, and letters keep their look while their word is on screen.
+
+- **Desk** (the default background): the note, on lined writing paper (notebook, legal pad, torn spiral page or stationery) with folds and creases, lies on a wooden table (Teak, Rustic, Oak, Walnut or Mixed) among open magazines, loose letters and now and then a pair of scissors. A new desk is laid out for each lyric line; the letters always sit on top and shrink to stay on the note.
+- **Magazine pages** are laid out like real ones: stacked and mixed-type headlines, justified columns with drop caps, pull quotes, highlight boxes, captions, contents pages and covers, on topics from science and motoring to fashion, food and music, modern or vintage.
+- **Photos** come from a small public-domain pack (see [Credits and licences](#credits-and-licences)), fetched only once the Desk is used. **Add scans and photos** puts your own pictures on the pages: tall scans become whole pages, the rest go into the articles and ads. They stay in the tab: not saved in presets, never uploaded.
+- Other backgrounds: Kraft, Black, Paper (full-frame writing paper) and Clear. Also: Letters (mixed or capitals), Text size, Cut speed, drift and shake.
 
 ### Head layer
 
@@ -995,6 +1001,7 @@ To host your own copy:
 | UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
 | UnifrakturCook (j. 'mach' wust, after Peter Wiegel) and Grenze Gotisch (Omnibus-Type), Scripture capitals and k, x | SIL Open Font License 1.1 |
 | Depth Anything V2 Small (Lihe Yang et al.), int8 ONNX by onnx-community, Z depth effect | Apache-2.0 |
+| Magazine photos in `mags/` (Smithsonian Open Access, Library of Congress, NASA; list in `mags/CREDITS.md`), Ransom › Desk | Public domain / CC0 |
 | King James Version text (eBible.org, CrossWire Bible Society), Scripture look | Public domain |
 | Rajdhani (Indian Type Foundry), Share Tech Mono (Carrois Type Design), via @fontsource | SIL Open Font License 1.1 |
 | DSEG7 Classic Light (keshikan), session clock digits | SIL Open Font License 1.1 |
@@ -1017,6 +1024,12 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.1
+
+- **Backgrounds:** layer buttons in the header pick its place (bottom layer by default); the module folds and locks.
+- **Ransom:** Desk background with lined writing paper, four real-looking wooden tables, laid-out magazine pages with public-domain photos, scissors and loose letters; printed, torn and creased letter scraps; Add scans and photos.
+- **Scripture:** the gold sheen and paper no longer glitch on some graphics cards; in Choppy mode the sheen steps along its sweep instead of jumping.
 
 ### 1.3.0
 
