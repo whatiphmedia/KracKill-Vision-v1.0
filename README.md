@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.1.3
+# KracKill$ Vision v1.2.0
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.1.3, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.2.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -188,7 +188,8 @@ On the log axis, each band shows its **loudest FFT bin**. Bands narrower than on
 - **Y:** frequency (horizontal). It runs low to high and continues across all rows.
 - **Z:** time (depth). Older values recede.
 - **Volume form:** a true volume. Its layers are loudness levels stacked from quiet (bottom) to loud (top), each covering the full spectrum and time. A point lights only where the sound at its frequency and moment reaches its level, softly at the edge, so the volume fills up to the waveform's surface. Colour, glow and size are graded through the levels, so every point in the volume carries its own value: in RGB frequency colour the levels run through the band colours, in Palette colour through the palette. Wave height sets how far the sound fills up the levels. At the default settings the volume is a cube; Time length does not stretch it. Points the sound does not reach stay faintly lit, so the whole volume is always visible. It is drawn at half the Dots Y and Dots Z resolution, so its default 10 levels cost about as much as two and a half other forms.
-- **Centred forms:** every form is centred on the pivot, so turning, spinning and orbiting happen around its middle. On the forms with a time length (Volume, Plane, Tunnel, Helix), the time axis stretches both ways from the centre. The camera backs off by the distance their front end comes forward, so the framing of the front stays the same.
+- **Time length:** on Plane, Tunnel, Helix and the brightness Custom form the time axis grows back from a fixed front edge (now stays where it is), up to 200×, so a long Plane or Tunnel runs to a vanishing point. On Spiral it stretches the spiral downward into a vortex, centred in the view. Volume, Sphere and Ring don't use it: Time span sets how long the wave takes to travel through them.
+- **Clean edges:** Plane, Tunnel and Custom get no noise warp on their front and back edges (and Custom none on its sides), so a strip, a tunnel's openings and a picture keep their outline.
 
 ### 5. RGB frequency colour
 
@@ -249,7 +250,7 @@ The module has no header, so the window takes that height.
 - **One row of controls:** source, grid, views and reset camera share one row under the window, and the forms sit centred under it, both with equal margins either side. Color mode lives in Variable Matrix › Look; Spectrum display in Audio Input Calibration. On phones the margins tighten so both rows fit without scrolling (checked at 360, 390 and 430 px wide).
 
 - **Blend modes:** Normal, Add, Screen, Lighten, Darken, Multiply, Overlay, Soft light, Difference, Exclusion, Subtract, Color dodge.
-- **Camera:** drag to orbit, Shift-drag to pan, scroll to change distance. Camera settings in Variable Matrix › Camera can follow the music.
+- **Camera:** each layer has its own camera: view, Camera settings, shake and Cam lane path. Drag to orbit, Shift-drag to pan, scroll to change distance; this moves the selected layer's camera. Camera settings in Variable Matrix › Camera can follow the music.
 - **Per-layer state:** each layer has its own geometry, spectrum history, calibration, Vision, FX, mask and video settings.
 - **Frame rate:** the viewport runs at up to 60 fps, including on 120 / 144 Hz screens. Exports are not capped.
 
@@ -293,7 +294,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 
 | # | Control | Use |
 |---|---|---|
-| 1 | Auto-calibrate from file | Sets the input gain so the loaded file peaks at −1 dBFS, then sets the dB ceiling from its loudest band (never above 0 dB). The floor is left alone. |
+| 1 | Auto-calibrate from file | Sets the input gain so the file peaks at −1 dBFS, sets Tilt so the track's noise floor is level across the spectrum, puts the dB floor just under that noise floor and the ceiling at the peaks, so the picture reacts to the hits rather than the bed. |
 | 2 | Spectrum display | How the spectrum is scaled, for the selected layer (see [Spectrum display](#3-spectrum-display)). |
 | 3 | FFT window | Blackman or Hann. |
 | 4 | Spectrum graph | Each dot is a 1/12-octave band showing its loudest FFT bin. The coloured areas are the reactive bands. |
@@ -334,14 +335,15 @@ At the same moment a shockwave ripples from the left edge across the whole visua
   - **Blend mode:** Additive, Screen, Normal, Lighten, Multiply or Subtract. **Applies to:** Spheres (the default, as before), Lines, or Spheres and lines. What it doesn't apply to keeps its own blending: spheres Screen, lines additive. Normal hides what is behind; Multiply and Subtract darken, so they show over bright layers or effects. Lines draw when the grid style is lines, or dots and lines. Set per layer and saved in presets.
   - **Glow** is stored with the points and lines drawn at that moment. A glow burst lights only that slice, and the slice keeps its glow as it moves back along the time axis.
   - **Glow time fall-off** sets how fast that glow fades as it ages.
-- **Camera:** zoom, field of view, auto orbit, elevation offset, roll, shake.
+- **Camera:** zoom, field of view, auto orbit, elevation offset, roll, shake intensity, shake frequency (Hz) and shake randomness. Shake timing: Steps and Smoothing (as on the lyrics shake), Random timing (random fast, medium or slow, every beat, every bar, or on detected hits) and a seed. At each random event the shake is pushed up (to 2.5×) or pulled down by a random amount; the same seed gives the same pattern, so exports match the preview.
 - **Vision:** the Krack'd Vision sliders.
 - **FX:** the parameters of the filters that are turned on.
-- **Grid:** dot counts on Y (frequency) and Z (time), helix and spiral turns, Volume levels (4 to 24 loudness steps, 10 by default), and the wrap seam for tunnel, sphere and ring.
+- **Grid:** dot counts on Y (frequency) and Z (time), a Dots Y = semitone bands switch (one dot per note, on or off), Lines and dots (both directions, horizontal only or vertical only, keeping every Nth row or column), helix and spiral turns, Volume levels (4 to 24 loudness steps, 10 by default), and the wrap seam for tunnel, sphere and ring.
   - Mirror puts low frequencies at the seam and high frequencies opposite it.
   - Crossfade gives one full 20 Hz – 20 kHz sweep.
 - **Custom:** the image for the Custom form, per layer.
-  - Float value uses brightness as elevation; RGB value uses R, G, B as Y, X, Z positions.
+  - Float value uses brightness as elevation (Cut-out hides the dark background so the form keeps the picture's silhouette); RGB value uses R, G, B as Y, X, Z positions.
+  - **3D model (OBJ):** the dots wrap the model: time runs from the bottom (now) to the top, frequency round it, and each dot sits on the outer surface, so the grid stays even. The level pushes out along the surface. A preset carries the file when it is under 3 MB.
   - Backdrop shows the image behind the points.
   - Build spectrum drives the layer from the image instead of the audio.
 - **Video:** see [Video lanes](#video-lanes).
@@ -353,7 +355,7 @@ Any value can be typed: click the number.
 
 ![Shape](docs/pics/shape.png)
 
-Bend works on the forms with a length: Volume, Plane, Tunnel and Helix. The tab shows only the settings that apply to the selected layer's form, and every one can follow the music.
+The tab shows only the settings that apply to the selected layer's form, and every one can follow the music. Bend works on the forms with a length: Volume, Plane, Tunnel and Helix.
 
 | # | Setting | Use |
 |---|---|---|
@@ -361,12 +363,16 @@ Bend works on the forms with a length: Volume, Plane, Tunnel and Helix. The tab 
 | 2 | Bend X / Bend Y | Volume, Plane, Tunnel and Helix run front to back along Z. **Bend X** curves them up or down, **Bend Y** left or right. |
 | 3 | Bend position | Where the curve starts, from the front (newest) end. |
 | 4 | Bend falloff | How much of the length the curve takes. A short falloff gives a tight corner. |
-| 5 | Tunnel twist | Tunnel only. Turns the grid along the length, in degrees from front to back. |
-| 6 | End wiggle, Wiggle speed | Tunnel only. Sways the far end. |
+| 5 | Twist | Tunnel: turns the grid along the length, in degrees from front to back. Ring: turns the tube about its own centre line, more toward the back. |
+| 6 | End wiggle, Wiggle speed | Tunnel: sways the far end. Spiral: sways its centre end. |
+| 7 | Pole axis, Pole opening | Sphere only. Poles top and bottom or left and right; Pole opening 0 closes them. |
 
 - **Walls:** there is no separate Wall form. Stand the Plane up with a camera view and it is a wall; Bend X with the position near the end gives a cyc wall. Presets saved with the old Wall form load as Plane.
 - **Bends combine:** X and Y together bend along one diagonal arc.
-- **Tunnel view:** look down the tunnel with the Front view and bend it to make it turn.
+- **Tunnel view:** look down the tunnel with the Front view and bend it to make it turn. A long Time length gives a vanishing point with no exit.
+- **Sphere:** a true sphere (one size from the mean of Width, Height and Depth), its rows spaced by area so the dots spread evenly.
+- **Ring:** time runs both ways round it from the front (now) to the back; frequency climbs the tube from the bottom to the top on the outer and inner halves alike, so there are no seams. The level pushes out from the tube.
+- **Helix:** the level pushes the ribbon off its own surface, like the other forms.
 
 ### Krack'd Vision
 
@@ -385,7 +391,16 @@ A kaleidoscope filter over the visualizer. It is applied **before** Krack'd FX, 
 
 ![Krack'd FX](docs/pics/fx.png)
 
-These are post filters, run on top of Krack'd Vision, both live and in the export. The catalogue is a grouped, sorted list of 71 filters in ten groups: Adjust, Distortion, Blur, Pixelate, Lighting, Color, Stylize, Screen, Generate and Utils.
+These are post filters, run on top of Krack'd Vision, both live and in the export. The catalogue is a grouped, sorted list of 72 filters in ten groups: Adjust, Distortion, Blur, Pixelate, Lighting, Color, Stylize, Screen, Generate and Utils.
+
+**On every filter:** **Blend** (Normal, Add, Screen, Lighten, Darken, Multiply, Overlay, Soft light, Difference, Exclusion, Subtract, Color dodge) and **Effect mix** set how it lands on what is under it. Filters that react to beats have a **Trigger**: Beat, Level, any band, any stem or either LFO. The blurs have a **Blur area**: whole frame, tilt-shift band, center circle or vignette, with focus position, size, falloff and angle.
+
+- **Z depth (video):** Depth Anything V2 Small (27 MB, downloaded once and checksum-verified) works out depth for the layer's video on this computer, on the GPU where there is WebGPU. Views: depth map, fog, depth of field, keep near, keep far, parallax and relief light. Depth is kept per clip at its frame rate, so a loop plays from memory; **Bake** works out the whole clip at once (do it before an export).
+- **Vignette:** oval or circle, colour and centre. It replaces Lens circle; older presets load as a circle vignette.
+- **Reeded glass:** straight, circular, tile, wavy or centered circle.
+- **Pixel sort:** sorts by brightness, hue, saturation, red, green, blue, or the video of another layer.
+- **Slit-scan:** Standard, High or Max resolution, with smooth steps between frames.
+- **Bouncing text:** any installed font by name (or picked from the list where the browser allows it), weight, italic, letter spacing, outline, glow, spin, up to 8 copies, size pulse on the beat, trail and case.
 
 | # | Control | Use |
 |---|---|---|
@@ -438,7 +453,7 @@ The target cursor and the setting highlight give two levels of feedback: which m
 | 1 | Input | Demo, Mic, Tab audio, or an audio file. The startup mix loads on the first click or key press, unless you pick another input first, and plays once. |
 | 2 | Transport | Play/Pause, Loop, Clear loop. |
 | 3 | Split stems / model / Load stems… / Model files… | Splits the track into 4 stems with the chosen model: **Spleeter**, **SCNet** (cleaner), or with WebGPU **RoFormer + Spleeter** and **RoFormer + SCNet** (best). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
-| 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings (exports always use the full mix). |
+| 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings; while it is on, exports use that stem mix too (volume, mute and solo). |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
 | 6 | Game | (Computers only) Turns the mini game on or off. **Hide** on the strip puts it away until Game is pressed again. |
 | 7 | Ruler | Drag to scrub. It shows the whole track and marks the zoomed window. |
@@ -450,7 +465,7 @@ The target cursor and the setting highlight give two levels of feedback: which m
 | 13 | Keyframed setting | Chooses which setting the curve edits. |
 | 14 | ♪ | Adds the clip's audio to the output. |
 | 15 | Loop · A B C | **Loop** repeats the clip to the end of the track. **A B C** routes the clip to a layer, for preview and export. |
-| 16 | Camera lane | **+ Key**, **Path**, **↻ / ⇄** (loop / ping-pong) and **×** (clear). See [Camera path](#camera-path). |
+| 16 | Camera lane | The selected layer's camera path: **+ Key**, **Path**, **↻ / ⇄** (loop / ping-pong), **×** (clear) and **Path presets**. See [Camera path](#camera-path). |
 
 **Basics:**
 - Drag across any lane to set a loop.
@@ -468,6 +483,7 @@ The zoom ruler, video lanes and camera lane zoom together. The mix lane, stem la
 | Fit the whole track | `\` or Shift + Z, or **Fit** |
 | Pan | Shift + scroll, a sideways trackpad swipe, or Shift-drag on the zoom ruler |
 | Phones and tablets | Pinch on any lane to zoom, two fingers to pan |
+| Tempo grid | **♩** on the zoom lane steps through off, 1 beat, 1/2, 1/4 and 1/8 (Shift-click steps back). Lines mark bars, beats and the division from the tempo in Audio › Tempo; with Snap on, edits snap to the grid. |
 | Scrub | Drag on the zoom ruler |
 | Frame snap on / off | `S`, or **Snap** |
 | Free edit while snap is on | Hold Alt |
@@ -481,7 +497,10 @@ The zoom ruler, video lanes and camera lane zoom together. The mix lane, stem la
 
 #### Camera path
 
-The **Cam** lane under the video lanes keyframes the camera, in palette colour 5.
+The **Cam** lane under the video lanes keyframes the selected layer's camera, in palette colour 5. Each layer keeps its own path.
+
+- **Path presets:** 14 built-in moves (orbit, push in, pull out, crane, spiral in, figure eight, pendulum, flyover, low sweep, drift, rise and turn, hand-held wander and more) start from the current view at the playhead, over the loop if one is set, else 8 bars. **Save this path…** keeps your own in this browser.
+- **Key marks:** keys you set or move are solid; keys the app made (a preset) are hollow with a dot, and turn solid once you move them. The same marks are used on the keyframe lanes.
 
 - **Adding keys:** frame a view in the visualizer, put the playhead where it belongs, and press **+ Key**. A key stores the orbit angle, elevation, distance and pan. Pressing **+ Key** at an existing key's frame updates that key.
 - **Bracket:** keys sit inside a bracket and are timed relative to it.
@@ -641,11 +660,11 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 | 3 | Page text | **Stand-in** (default: made-up encyclopedia text around the word, never online) or **Wikipedia** (real article text, see below). **Copy credits** copies the list of articles shown. |
 | 4 | Cut speed | 1 to 20 cuts a second (7 by default). Every new word cuts; between words it keeps cutting at this speed. Cuts are hard, with no blur. |
 | 5 | Text size | Zooms the page. |
-| 6 | Drift | A slow push in or out on each cut, centred on the word. |
-| 7 | Shake | An XY pad: drag the dot right for more shake on X, up for more on Y (0 to 1 each, up to 5% of the frame each way). Double-click it, or press 0, for none; arrow keys nudge it. **Steps** samples the shake on every frame, 3 of every 4, every 2nd or every 4th frame (at the export frame rate) and holds it in between, for a choppy shake. **Smoothing** off jumps to a new random spot at each step instead of following the smooth wobble. Under the pad, Shake X and Shake Y each take an audio source and amount; a hollow ring shows the live shake when a source moves it. |
+| 6 | Drift | A slow push in or out on each cut, centred on the word. It follows Steps and Smoothing like the shake: smooth through the cut, or a new zoom each step. |
+| 7 | Shake | An XY pad: drag the dot right for more shake on X, up for more on Y (0 to 1 each, up to 5% of the frame each way). Double-click it, or press 0, for none; arrow keys nudge it. **Steps** samples the shake on every frame, 3 of every 4, every 2nd or every 4th frame (at the export frame rate) and holds it in between, for a choppy shake. **Smoothing** off jumps to a new random spot at each step instead of following the smooth wobble. Under the pad, Shake X and Shake Y each take an audio source and amount; a hollow ring shows the live shake when a source moves it. **Random timing**, **Seed** and **Shake randomness** work as on the camera. |
 | 8 | Shake speed | How fast the smooth wobble moves (0.1 to 20, 6 by default). |
 
-- **The word:** the lyric being sung (skipped words keep the previous one). With no lyrics, stand-in words show so the layer can be previewed. On every layout the marked word sits dead centre in the frame, its highlight sized to its own font; only the shake moves it off centre.
+- **The word:** the lyric being sung (skipped words keep the previous one). Letters of any script and curly apostrophes count as part of a word, and a word that is only a symbol (&, an emoji) shows as typed. With no lyrics, stand-in words show so the layer can be previewed. On every layout the marked word sits dead centre in the frame, its highlight sized to its own font; only the shake moves it off centre.
 - **Shake in exports:** it runs on the timeline's clock, so an export shakes exactly like the preview. The page is zoomed just enough to cover the furthest the controls can shake it, so its edge never shows; that zoom only changes when you move the controls.
 - **A layer like any other:** it takes the layer's blend mode, Krack'd Vision and Krack'd FX, live and in exports. Cut speed, Text size, Drift, Shake and Shake speed can follow the music like any variable.
 - **Light:** a page is drawn once per cut, only the lines on screen, into one small canvas per layer, capped at 1280 px (720 on phones, 1920 for exports). Between cuts only the zoom, drift and shake change (two shader numbers). Typesetting a page takes about 0.4 ms.
@@ -683,7 +702,8 @@ An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung wor
 | Gold shimmer, Paper age, Ink bleed | A burnished sheen sweeping the gold; yellowing, stains, foxing, folds and burnt edges; ink feathering into the paper (never on the gold). |
 | Drift, Shake, Smoothing | As on the Encyclopedia look. |
 
-- **One tick:** every cut brings a new page: text, initial, border, colours and paper change together. With Smoothing off, shake, drift and shimmer step on the same cut; with it on, they all move smoothly together.
+- **One tick:** every cut brings a new page: text, initial, border, colours and paper change together. Between cuts, shake, drift, shimmer and paper move on the same Steps as every other look: with Smoothing off they jump to a new spot each step; with it on they move smoothly.
+- **Lettering:** the Fraktur capitals N, Y, K, X, Z, I and J and the small k and x, which read as other letters, come from UnifrakturCook and Grenze Gotisch (both SIL Open Font License).
 - **Nothing over the text:** only vines and leaves may pass under other border pieces; nothing covers the main text.
 - **Light:** border sets are drawn in a background worker from a small rotating pool, so a cut only redraws the text and the initial (about 2 ms). Shimmer, aging and ink bleed are one shader pass; each switches off fully at 0. Exports draw every page in full, in step.
 
@@ -890,10 +910,10 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Measure | Detail |
 |---|---|
 | Local processing | Audio, video and images are read from your computer and never uploaded. |
-| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer and SCNet model folders on Hugging Face, and Wikipedia's API address (used only when Lyrics › Page text is set to Wikipedia). |
+| Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer, SCNet and Depth Anything model folders on Hugging Face, and Wikipedia's API address (used only when Lyrics › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
-| Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer and SCNet model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
-| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB) and SCNet (13 MB) are saved once in the working folder you chose; on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
+| Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer, SCNet and Depth Anything model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
+| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB), SCNet (13 MB) and Depth Anything V2 Small (27 MB) are saved once in the working folder you chose (or the browser's private storage for this site); on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
 | Head layer | The mouth module and dictionary load from this site (or the repository at a fixed commit) and must match their published SHA-256. Built on GitHub Actions from `tools/mouth`. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
@@ -956,6 +976,8 @@ To host your own copy:
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
 | UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
+| UnifrakturCook (j. 'mach' wust, after Peter Wiegel) and Grenze Gotisch (Omnibus-Type), Scripture capitals and k, x | SIL Open Font License 1.1 |
+| Depth Anything V2 Small (Lihe Yang et al.), int8 ONNX by onnx-community, Z depth effect | Apache-2.0 |
 | King James Version text (eBible.org, CrossWire Bible Society), Scripture look | Public domain |
 | Rajdhani (Indian Type Foundry), Share Tech Mono (Carrois Type Design), via @fontsource | SIL Open Font License 1.1 |
 | DSEG7 Classic Light (keshikan), session clock digits | SIL Open Font License 1.1 |
@@ -977,6 +999,18 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.2.0
+
+- **Shapes:** Plane lifts like a terrain; Time length grows back from a fixed front (up to 200×) for vanishing-point planes and tunnels; no noise on Plane, Tunnel and Custom edges; true, evenly spread Sphere with pole axis and pole opening; seamless Ring with twist; Helix pushes off its surface; Spiral stretches down with Time length and wiggles; Custom cut-out and 3D model (OBJ) forms.
+- **Cameras:** one per layer; realistic shake with frequency, randomness, steps, smoothing, random timing and seed (shared with the lyrics shake); camera path presets and saved paths; auto keys hollow, yours solid.
+- **Krack'd FX:** blend and mix on every filter; trigger source on beat filters; blur areas; Z depth (Depth Anything V2 Small); Vignette replaces Lens circle; new types and controls on Reeded glass, Pixel sort, Slit-scan, Bouncing text, Shockwave and a dozen others; Datamosh blocks to a quarter of the frame.
+- **Audio:** sources scale to their full range; adaptive beat and hit detection; drums read as hits and bass as sustained low end, and a near-empty stem no longer copies another; auto-calibrate sets tilt and floor from the noise floor; default bands cover 20 Hz to 20 kHz; exports follow Audio input preview.
+- **Timeline:** tempo grid (1 to 1/8 beat) with snapping.
+- **Visualizer:** horizontal-only or vertical-only lines and dots; Dots Y = semitone bands is an on/off switch; line opacity 100% by default.
+- **Lyrics:** drift follows Steps and Smoothing; Scripture changes only on the steps like the other looks; legible Scripture capitals; words with accents, other scripts and symbols no longer drop out.
+- **Header:** Liquid ether is more visible when idle.
+- **Stability:** one bad frame no longer stops the render loop.
 
 ### 1.1.3
 
