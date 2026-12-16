@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.2.0
+# KracKill$ Vision v1.3.0
 
-A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia or illuminated scripture), sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
+A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.2.0, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -25,12 +25,14 @@ Audio, video and images are processed on your computer and are never uploaded.
    - [Variable Matrix [DNA]](#variable-matrix-dna)
    - [Krack'd Vision](#krackd-vision)
    - [Krack'd FX](#krackd-fx)
+   - [Backgrounds](#backgrounds)
    - [Color Palette Select](#color-palette-select)
    - [Krack'd Theme](#krackd-theme)
    - [Timeline & Waveform](#timeline--waveform)
    - [Lyrics](#lyrics)
    - [Lyrics layer](#lyrics-layer)
      - [Scripture look](#scripture-look)
+     - [Ransom look](#ransom-look)
    - [Head layer](#head-layer)
    - [Export Module](#export-module)
    - [Header](#header)
@@ -188,7 +190,7 @@ On the log axis, each band shows its **loudest FFT bin**. Bands narrower than on
 - **Y:** frequency (horizontal). It runs low to high and continues across all rows.
 - **Z:** time (depth). Older values recede.
 - **Volume form:** a true volume. Its layers are loudness levels stacked from quiet (bottom) to loud (top), each covering the full spectrum and time. A point lights only where the sound at its frequency and moment reaches its level, softly at the edge, so the volume fills up to the waveform's surface. Colour, glow and size are graded through the levels, so every point in the volume carries its own value: in RGB frequency colour the levels run through the band colours, in Palette colour through the palette. Wave height sets how far the sound fills up the levels. At the default settings the volume is a cube; Time length does not stretch it. Points the sound does not reach stay faintly lit, so the whole volume is always visible. It is drawn at half the Dots Y and Dots Z resolution, so its default 10 levels cost about as much as two and a half other forms.
-- **Time length:** on Plane, Tunnel, Helix and the brightness Custom form the time axis grows back from a fixed front edge (now stays where it is), up to 200×, so a long Plane or Tunnel runs to a vanishing point. On Spiral it stretches the spiral downward into a vortex, centred in the view. Volume, Sphere and Ring don't use it: Time span sets how long the wave takes to travel through them.
+- **Time length:** on Plane, Tunnel, Helix and the brightness Custom form the time axis grows back from a fixed front edge (now stays where it is), up to 200×, so a long Plane or Tunnel runs to a vanishing point. Volume, Sphere and Ring don't use it: Time span sets how long the wave takes to travel through them.
 - **Clean edges:** Plane, Tunnel and Custom get no noise warp on their front and back edges (and Custom none on its sides), so a strip, a tunnel's openings and a picture keep their outline.
 
 ### 5. RGB frequency colour
@@ -244,7 +246,7 @@ The module has no header, so the window takes that height.
 | 6 | Grid style | Each press moves the selected layer to the next grid style: all dots (three dots), all lines (three stacked lines), then dots and lines (a small dot grid). The icon shows the current style. |
 | 7 | Views | Preset camera views: centre, front, back, top, bottom, both sides. |
 | 8 | Reset camera | The small camera inside a counter-clockwise arrow. Returns the camera to the Front view. |
-| 9 | Forms | Volume, Plane, Tunnel, Sphere, Ring, Helix, Spiral, Custom (shaped by an image). Switching between forms morphs the points smoothly; switching to or from Volume, which has its own point layout, changes at once. |
+| 9 | Forms | Volume, Plane, Tunnel, Sphere, Ring, Helix, Custom (shaped by an image). Switching between forms morphs the points smoothly; switching to or from Volume, which has its own point layout, changes at once. |
 | 10 | Release the krack | One-press random look for the selected layer. See below. |
 
 - **One row of controls:** source, grid, views and reset camera share one row under the window, and the forms sit centred under it, both with equal margins either side. Color mode lives in Variable Matrix › Look; Spectrum display in Audio Input Calibration. On phones the margins tighten so both rows fit without scrolling (checked at 360, 390 and 430 px wide).
@@ -269,7 +271,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 | What it sets | How |
 |---|---|
 | Krack'd FX | Clears the layer's filters, then turns on one to four random filters. Each gets one setting that reacts to band 1 or band 4. |
-| Form and grid | A random form (never Custom) and a random grid style: dots, lines, or both. Helix and Spiral get random turns; Tunnel, Sphere and Ring get a random wrap seam. |
+| Form and grid | A random form (never Custom) and a random grid style: dots, lines, or both. Helix gets random turns; Tunnel, Sphere and Ring get a random wrap seam. |
 | Blend mode | The Look tab's blend mode: Additive, Screen, Normal or Lighten, applied to what the grid style draws (spheres, lines, or both). |
 | Colour | RGB frequency colour or Palette colour. With Palette, a random palette from Color Palette Select (built-in or saved). |
 | Workspace grid | On or off. The grid is shared by all layers. |
@@ -338,7 +340,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 - **Camera:** zoom, field of view, auto orbit, elevation offset, roll, shake intensity, shake frequency (Hz) and shake randomness. Shake timing: Steps and Smoothing (as on the lyrics shake), Random timing (random fast, medium or slow, every beat, every bar, or on detected hits) and a seed. At each random event the shake is pushed up (to 2.5×) or pulled down by a random amount; the same seed gives the same pattern, so exports match the preview.
 - **Vision:** the Krack'd Vision sliders.
 - **FX:** the parameters of the filters that are turned on.
-- **Grid:** dot counts on Y (frequency) and Z (time), a Dots Y = semitone bands switch (one dot per note, on or off), Lines and dots (both directions, horizontal only or vertical only, keeping every Nth row or column), helix and spiral turns, Volume levels (4 to 24 loudness steps, 10 by default), and the wrap seam for tunnel, sphere and ring.
+- **Grid:** dot counts on Y (frequency) and Z (time), a Dots Y = semitone bands switch (one dot per note, on or off), Lines and dots (both directions, horizontal only or vertical only, keeping every Nth row or column), helix turns, Volume levels (4 to 24 loudness steps, 10 by default), and the wrap seam for tunnel, sphere and ring.
   - Mirror puts low frequencies at the seam and high frequencies opposite it.
   - Crossfade gives one full 20 Hz – 20 kHz sweep.
 - **Custom:** the image for the Custom form, per layer.
@@ -364,7 +366,7 @@ The tab shows only the settings that apply to the selected layer's form, and eve
 | 3 | Bend position | Where the curve starts, from the front (newest) end. |
 | 4 | Bend falloff | How much of the length the curve takes. A short falloff gives a tight corner. |
 | 5 | Twist | Tunnel: turns the grid along the length, in degrees from front to back. Ring: turns the tube about its own centre line, more toward the back. |
-| 6 | End wiggle, Wiggle speed | Tunnel: sways the far end. Spiral: sways its centre end. |
+| 6 | End wiggle, Wiggle speed | Tunnel and Helix: sway the far end, growing gently along the length so it never folds over itself. |
 | 7 | Pole axis, Pole opening | Sphere only. Poles top and bottom or left and right; Pole opening 0 closes them. |
 
 - **Walls:** there is no separate Wall form. Stand the Plane up with a camera view and it is a wall; Bend X with the position near the end gives a cyc wall. Presets saved with the old Wall form load as Plane.
@@ -372,7 +374,8 @@ The tab shows only the settings that apply to the selected layer's form, and eve
 - **Tunnel view:** look down the tunnel with the Front view and bend it to make it turn. A long Time length gives a vanishing point with no exit.
 - **Sphere:** a true sphere (one size from the mean of Width, Height and Depth), its rows spaced by area so the dots spread evenly.
 - **Ring:** time runs both ways round it from the front (now) to the back; frequency climbs the tube from the bottom to the top on the outer and inner halves alike, so there are no seams. The level pushes out from the tube.
-- **Helix:** the level pushes the ribbon off its own surface, like the other forms.
+- **Helix:** a twisted plane. **Twist** sets the turns along its length (0 is a flat plane); the level pushes the ribbon off its own surface.
+- **Edges:** on every form except Sphere, Ring and Volume, noise moves points only along the surface normal, so the outline stays clean.
 
 ### Krack'd Vision
 
@@ -418,6 +421,16 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 **Top FX layer:** the module's **top** page (or **FX** in the layer panel) holds a separate chain applied to the whole composition, after layers A B C are blended. It is always on top and can't be reordered; Krack'd FX is its only setting, and Variable Matrix's **top** page (FX tab only) makes its filters follow the music. Each layer keeps its own chain. It costs nothing while it has no filters on.
 
 **Resolution:** filter sizes are measured against a 720-line picture and scaled to the output, so an effect looks the same in the preview, the viewport and every export size and aspect ratio. The export preview and, on computers, the viewport render at 720 lines at least, so both match the export. The waveform's lines are drawn heavier in larger renders so they keep the same weight (on phones, the weight they have in the viewport).
+
+### Backgrounds
+
+An animated backdrop drawn on the graphics card, off by default. Switch it on in the **Backgrounds** module and pick one from the dropdown: Aurora, Plasma, Silk, Light rays, Galaxy, Dot grid, Ripple grid, Floating lines, Iridescence, Dither waves, Light tunnel, Topography, Orb, Grainy gradient, Pixel snow, Lightning, Beams, Radar or Paint swirl.
+
+- Only the chosen background's own settings show, plus Speed, Brightness, Pulse with the music, Colors and Hue shift.
+- Every setting has a music source and amount, like the Variable Matrix.
+- It sits under all layers. Move it with its **BG** row in the layers panel or the position control in the module.
+- **Its FX** opens Krack'd FX on the **bg** page, so the background has its own filters.
+- It is saved with presets.
 
 ### Color Palette Select
 
@@ -499,7 +512,7 @@ The zoom ruler, video lanes and camera lane zoom together. The mix lane, stem la
 
 The **Cam** lane under the video lanes keyframes the selected layer's camera, in palette colour 5. Each layer keeps its own path.
 
-- **Path presets:** 14 built-in moves (orbit, push in, pull out, crane, spiral in, figure eight, pendulum, flyover, low sweep, drift, rise and turn, hand-held wander and more) start from the current view at the playhead, over the loop if one is set, else 8 bars. **Save this path…** keeps your own in this browser.
+- **Path presets:** 22 built-in moves (orbit, push in, pull out, crane, spiral in, figure eight, pendulum, flyover, low sweep, drift, rise and turn, arc, truck, pedestal, whip pans, corkscrew, hand-held wander and more) start 15% further back, from the current view at the playhead, over the loop if one is set, else 8 bars. Every preset ends where it starts, so it loops without a cut. **Save this path…** keeps your own in this browser.
 - **Key marks:** keys you set or move are solid; keys the app made (a preset) are hollow with a dot, and turn solid once you move them. The same marks are used on the keyframe lanes.
 
 - **Adding keys:** frame a view in the visualizer, put the playhead where it belongs, and press **+ Key**. A key stores the orbit angle, elevation, distance and pan. Pressing **+ Key** at an existing key's frame updates that key.
@@ -649,7 +662,7 @@ The words of the vocal, each with a start and end time. They drive [Lyrics layer
 
 ![Lyrics layer](docs/pics/wikilayer.png)
 
-A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Lyrics, where **Page look** picks **Encyclopedia** (below) or **Scripture** (see [Scripture look](#scripture-look)).
+A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Lyrics, where **Page look** picks **Encyclopedia** (below), **Scripture** (see [Scripture look](#scripture-look)) or **Ransom** (see [Ransom look](#ransom-look)).
 
 ![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
 
@@ -706,6 +719,10 @@ An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung wor
 - **Lettering:** the Fraktur capitals N, Y, K, X, Z, I and J and the small k and x, which read as other letters, come from UnifrakturCook and Grenze Gotisch (both SIL Open Font License).
 - **Nothing over the text:** only vines and leaves may pass under other border pieces; nothing covers the main text.
 - **Light:** border sets are drawn in a background worker from a small rotating pool, so a cut only redraws the text and the initial (about 2 ms). Shimmer, aging and ink bleed are one shader pass; each switches off fully at 0. Exports draw every page in full, in step.
+
+#### Ransom look
+
+The line so far, spelled out in letters cut from magazines. Each letter sits on its own torn scrap with its own typeface, paper, ink and tilt; the newest word lands a little larger. Letters keep their look while their word is on screen. Settings: Background (Kraft, Black, Paper, Clear), Letters (mixed or capitals), Text size, Cut speed, drift and shake.
 
 ### Head layer
 
@@ -988,6 +1005,7 @@ The interface effects were written for this app after these references:
 
 - React Bits Target Cursor, Tech Text and Faulty Terminal
 - React Bits Pro Twilight Lines
+- React Bits Backgrounds (reactbits.dev), for the Backgrounds module: original GLSL written after them, no code copied
 - Holo Mosaic (from the auto malign plugin), Gradient Blinds and Liquid Ether
 
 ---
@@ -999,6 +1017,17 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.0
+
+- **Backgrounds:** new module with 19 reactive GLSL backgrounds, every setting mappable to audio, its own FX page and a movable BG layer.
+- **Shapes:** Spiral merged into Helix, now a twisted plane with a wiggle that no longer overlaps; noise along the surface normal keeps edges on every form except Sphere, Ring and Volume; smaller default sphere size.
+- **Krack'd FX:** Sphere particles (dust emitted from the spheres, with float, swirl, gate and flash) and Motion blur (blend frames or light trails).
+- **Z depth:** every frame is processed up front, like stems.
+- **Cameras:** 22 path presets, 15% further back, all looping without a cut.
+- **Krack'd Vision:** sliders grouped and tidied.
+- **Lyrics:** Ransom look.
+- **Layers:** dragging a row no longer breaks the layer order.
 
 ### 1.2.0
 
