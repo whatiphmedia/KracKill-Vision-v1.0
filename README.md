@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.2
+# KracKill$ Vision v1.3.3
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.2, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.3, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -33,7 +33,7 @@ Audio, video and images are processed on your computer and are never uploaded.
    - [Lyrics layer](#lyrics-layer)
      - [Scripture look](#scripture-look)
      - [Ransom look](#ransom-look)
-     - [Magazine look](#magazine-look)
+     - [Magazine pages](#magazine-pages)
    - [Head layer](#head-layer)
    - [Export Module](#export-module)
    - [Header](#header)
@@ -664,7 +664,7 @@ The words of the vocal, each with a start and end time. They drive [Lyrics layer
 
 ![Lyrics layer](docs/pics/wikilayer.png)
 
-A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Lyrics, where **Page look** picks **Encyclopedia** (below), **Scripture** (see [Scripture look](#scripture-look)) **Ransom** (see [Ransom look](#ransom-look)) or **Magazine** (see [Magazine look](#magazine-look)).
+A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Lyrics, where **Page look** picks **Encyclopedia** (below), **Scripture** (see [Scripture look](#scripture-look)) or **Ransom** (see [Ransom look](#ransom-look), with its Magazine pages style).
 
 ![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
 
@@ -727,13 +727,14 @@ An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung wor
 The line so far, spelled out in letters cut from magazines. Each letter sits on its own scrap with its own typeface, paper, ink and tilt: printed halftones, photo fragments, outlined or shadowed letters, condensed or wide type, torn edges and creases. The newest word lands a little larger, and letters keep their look while their word is on screen.
 
 - **Desk** (the default background): the note, on lined writing paper (notebook, legal pad, torn spiral page or stationery) with natural folds and creases, lies on a wooden table (Teak, Rustic, Oak, Walnut or Mixed) among open and torn-out magazine pages, loose letters and now and then a pair of scissors. The table and the note stay for the lyric line; the magazines, how they lie, the letters and the scissors change on every cut. The sung letters always sit on top and shrink to stay on the note.
+- **Desk amounts:** Magazines (from a bare desk to a desk covered in pages), Note size (down to no note: then each word sits on its own torn paper strip), Loose letters, Clippings and scissors, and Letter backing (from full paper scraps to bare letters). Each can follow the music.
 - **Magazine pages** are laid out like real ones: stacked and mixed-type headlines, justified columns with drop caps, pull quotes, highlight boxes, captions, contents pages and covers, on topics from science and motoring to fashion, food and music, modern or vintage.
 - **Photos** come from a small public-domain pack (see [Credits and licences](#credits-and-licences)), fetched only once the Desk is used. **Add scans and photos** puts your own pictures on the pages: tall scans become whole pages, the rest go into the articles and ads. They stay in the tab: not saved in presets, never uploaded.
 - Other backgrounds: Kraft, Black, Paper (full-frame writing paper) and Clear. Also: Letters (mixed or capitals), Text size, Cut speed, drift and shake.
 
-#### Magazine look
+#### Magazine pages
 
-Every cut is a new full magazine page: a cover, a newspaper front, a contents page, a fashion spread, an editorial, a split colour panel, stacked masthead letters or a photo grid. Each cut picks a topic, a layout and photos, writes the article in that topic's own words, and sets the line so far as its headline, cover line or pull quote, with the sung word highlighted in the marker colour (set on the Encyclopedia look). Photo captions describe the photo. Settings: Era (Modern, Mixed, Vintage), Text size, Cut speed, drift and shake.
+A Ransom style (Style › Magazine pages). Every cut is a new full magazine page: a cover, a newspaper front, a contents page, a fashion spread, an editorial, a split colour panel, stacked masthead letters or a photo grid. Each cut picks a topic, a layout and photos, writes the article in that topic's own words, and sets the line so far as its headline, cover line or pull quote, with the sung word highlighted in the marker colour (set on the Encyclopedia look). Photo captions describe the photo. Settings: Era (Modern, Mixed, Vintage), Text size, Cut speed, drift and shake.
 
 ### Head layer
 
@@ -1029,6 +1030,10 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.3
+
+- **Ransom:** the desk no longer bounces on each cut; amount controls for magazines, note size, loose letters, clippings and letter backing; with no note, words sit on torn paper strips; Magazine is now a Ransom style.
 
 ### 1.3.2
 
