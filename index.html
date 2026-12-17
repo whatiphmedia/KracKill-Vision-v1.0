@@ -3805,7 +3805,7 @@ function rnDeskCut(x,W,H,ln,seed,m){if(!RNPKL.st)rnPack();const N=rnNoteFor(W,H,
  {const cl=clamp(P.wk_clip??.4,0,1),nc=Math.round(cl*(2+R()*5));// clippings: oblongs cut from the magazine pages, lying loose with a little shadow
   for(let i=0;i<nc&&PG.length;i++){const pg=PG[Math.floor(R()*PG.length)],cw=pg.w*(.18+R()*.22),ch=pg.h*(.07+R()*.12),sx=R()*(pg.w-cw),sy=R()*(pg.h-ch),a=R()*Math.PI*2,rr=.3+R()*.2;
    const kx=W/2+Math.cos(a)*W*rr,ky=H/2+Math.sin(a)*H*(rr+.08),kr=(R()-.5)*1.4;x.save();x.translate(kx,ky);x.rotate(kr);shadow(.9);x.drawImage(pg.c,sx,sy,cw,ch,-cw/2,-ch/2,cw,ch);x.restore();rnMR(m,kx,ky,cw,ch,kr)}
-  const RL=wkR(((ln+5)*2246822519)>>>0);if(RL()<cl){const a=RL()*Math.PI*2,sd=(RL()*4294967295)>>>0,sx=W/2+Math.cos(a)*W*.38,sy=H/2+Math.sin(a)*H*.4,ss=Math.min(W,H)*.34,sa=RL()*Math.PI*2;// one pair of scissors per lyric line, in the same place all linernScis(x,wkR(sd),sx,sy,ss,sa);
+  const RL=wkR(((ln+5)*2246822519)>>>0);if(RL()<cl){const a=RL()*Math.PI*2,sd=(RL()*4294967295)>>>0,sx=W/2+Math.cos(a)*W*.38,sy=H/2+Math.sin(a)*H*.4,ss=Math.min(W,H)*.34,sa=RL()*Math.PI*2;/* one pair of scissors per lyric line, in the same place all line */rnScis(x,wkR(sd),sx,sy,ss,sa);
    if(m){m.save();m.globalCompositeOperation='destination-out';rnScis(m,wkR(sd),sx,sy,ss,sa);m.restore()}}}// the same scissors cut out of the paper mask
  const lx=W*N.lx,g=x.createRadialGradient(lx,H*.1,0,W/2,H/2,Math.hypot(W,H)*.65);g.addColorStop(0,'rgba(255,230,180,.14)');g.addColorStop(.6,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,W,H);
  return N}
