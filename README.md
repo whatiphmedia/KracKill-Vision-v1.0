@@ -668,7 +668,7 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 **Shared by Encyclopedia and every Magazine style** (each can follow the music):
 
 - **Color amount:** from black and white to full colour.
-- **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, soft water stains, foxing, small wrinkles and thumb marks (the same paper texture as Scripture pages). It moves with the page and changes with each lyric line.
+- **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, soft water stains, foxing, small wrinkles and thumb marks (the same paper texture as Scripture pages). It moves with the page and changes with each lyric line. On the Ransom desk it touches only paper; the wood and scissors get the colour and the darker frame edges only.
 - **Subjects (chance of pictures):** how often pages carry photos. On Encyclopedia, some pages get an article thumbnail from the photo pack; on Modern pages and the Ransom desk, photos give way to plain tinted panels; Vintage switches to its text pages.
 
 ![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
@@ -736,7 +736,7 @@ Magazine has three styles (Style › Ransom, Modern, Vintage).
 
 The line so far, spelled out in letters cut from magazines. Each letter sits on its own scrap with its own typeface, paper, ink and tilt: printed halftones, photo fragments, outlined or shadowed letters, condensed or wide type, torn edges and creases. The newest word lands a little larger, and letters keep their look while their word is on screen.
 
-- **Desk** (the default background): the note, on lined writing paper (notebook, legal pad, torn spiral page or stationery) with natural folds and creases, lies on a wooden table (Teak, Rustic, Oak, Walnut or Mixed) among open and torn-out magazine pages, loose letters and now and then a pair of scissors. The table and the note stay for the lyric line; the magazines, how they lie, the letters and the scissors change on every cut. The sung letters always sit on top and shrink to stay on the note.
+- **Desk** (the default background): the note, on lined writing paper (notebook, legal pad, torn spiral page or stationery) with natural folds and creases, lies on a wooden table (Teak, Rustic, Oak, Walnut or Mixed) among open and torn-out magazine pages, loose letters and now and then a pair of scissors. The table, the note and the scissors (one pair at most) stay for the lyric line; the magazines, how they lie and the letters change on every cut. The sung letters always sit on top and shrink to stay on the note.
 - **Desk amounts:** Magazines (from a bare desk to a desk covered in pages), Note size (down to no note: then each word sits on its own torn paper strip), Loose letters, Clippings and scissors, and Letter backing (from full paper scraps to bare letters). Each can follow the music.
 - **The desk's magazine pages** are laid out like real ones: stacked and mixed-type headlines, justified columns with drop caps, pull quotes, highlight boxes, captions, contents pages and covers, on topics from science and motoring to fashion, food, health and music.
 - **Photos** come from the magazine pack (see [Credits and licences](#credits-and-licences)), fetched only once the Desk, Modern or Vintage is used. **Add scans and photos** puts your own pictures on the pages: tall scans become whole pages, the rest go into the articles and ads. They stay in the tab: not saved in presets, never uploaded.
@@ -1053,6 +1053,8 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 - **Lyrics:** Color amount, Paper aging (grunge paper) and Subjects for Encyclopedia and every Magazine style; Encyclopedia pages can show a photo thumbnail.
 - **Magazine:** the look is now Magazine, with styles Ransom, Modern and Vintage.
 - **Vintage:** pages change on every cut again (a cached photo list kept it on the contents page); much faster cuts.
+- **Speed:** every look now draws a cut within one 60 fps frame at maximum settings (20 cuts per second, all amounts up, Center the sung word on), in preview and export; Center the sung word paints only what is on screen; Scripture's illuminated initials are cached.
+- **Ransom:** Paper aging touches only paper (the note, pages, letters, strips); the desk and scissors get colour and the vignette only. One pair of scissors per lyric line.
 
 ### 1.3.5
 
