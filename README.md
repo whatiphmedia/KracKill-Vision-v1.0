@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.6
+# KracKill$ Vision v1.3.7
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.6, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.7, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -492,7 +492,7 @@ The zoom ruler, video lanes and camera lane zoom together. The mix lane, stem la
 
 | Action | Keys and gestures |
 |---|---|
-| Zoom in / out around the playhead | `=` / `−`, or the **+** / **−** buttons |
+| Zoom in / out around the playhead | `=` / `−`, or the **+** / **−** buttons: 0.2 steps, faster while held |
 | Zoom around the pointer | Scroll or Ctrl/⌘ + scroll over any lane (trackpad pinch on a Mac) |
 | Fit the whole track | `\` or Shift + Z, or **Fit** |
 | Pan | Shift + scroll, a sideways trackpad swipe, or Shift-drag on the zoom ruler |
@@ -667,8 +667,8 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 
 **Shared by Encyclopedia and every Magazine style** (each can follow the music):
 
-- **Color amount:** from black and white to full colour.
-- **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, soft water stains, foxing, small wrinkles and thumb marks (the same paper texture as Scripture pages). It moves with the page and changes with each lyric line. On the Ransom desk it touches only paper; the wood and scissors get the colour and the darker frame edges only.
+- **Color amount:** from black and white to full colour. It comes after the aging. The sung word keeps its colour unless **Sung word** is set to follow Color amount.
+- **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, soft water stains, foxing, small wrinkles and thumb marks (the same paper texture as Scripture pages). It changes with each cut. On Magazine styles it also sets the ink bleed; Modern pages age like old office prints instead (faded CMYK ink, photo colour smudged into the margins, inky fingerprints). On the Ransom desk it touches only paper; the wood and scissors get the colour and the darker frame edges only.
 - **Subjects (chance of pictures):** how often pages carry photos. On Encyclopedia, some pages get an article thumbnail from the photo pack; on Modern pages and the Ransom desk, photos give way to plain tinted panels; Vintage switches to its text pages.
 
 ![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
@@ -680,8 +680,8 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 | 3 | Page text | **Stand-in** (default: made-up encyclopedia text around the word, never online) or **Wikipedia** (real article text, see below). **Copy credits** copies the list of articles shown. |
 | 4 | Cut speed | 1 to 20 cuts a second (7 by default). Every new word cuts; between words it keeps cutting at this speed. Cuts are hard, with no blur. |
 | 5 | Text size | Zooms the page. |
-| 6 | Drift | A slow push in or out on each cut, centred on the word. It follows Steps and Smoothing like the shake: smooth through the cut, or a new zoom each step. |
-| 7 | Shake | An XY pad: drag the dot right for more shake on X, up for more on Y (0 to 1 each, up to 5% of the frame each way). Double-click it, or press 0, for none; arrow keys nudge it. **Steps** samples the shake on every frame, 3 of every 4, every 2nd or every 4th frame (at the export frame rate) and holds it in between, for a choppy shake. **Smoothing** off jumps to a new random spot at each step instead of following the smooth wobble. Under the pad, Shake X and Shake Y each take an audio source and amount; a hollow ring shows the live shake when a source moves it. **Random timing**, **Seed** and **Shake randomness** work as on the camera. |
+| 6 | Drift | A slow push in or out on each cut, centred on the word. With Smoothing on it moves smoothly through the cut; with it off it holds one zoom for the whole cut and changes only on the cuts. |
+| 7 | Shake | An XY pad. The centre is no shake; the further the dot is from the centre, the more shake on X and Y (0 to 1 each, up to 5% of the frame each way). Double-click it, or press 0, to centre it; arrow keys nudge it. With shake on, the pad draws the viewport (a small frame) moving as it really shakes and drifts. **Steps** and **Smoothing** sit at the top of the lyric variables, under **Motion**: Steps samples the shake on every frame, 3 of every 4, every 2nd or every 4th frame (at the export frame rate) and holds it in between; Smoothing off jumps to a new random spot at each step instead of following the smooth wobble. Under the pad, Shake X and Shake Y each take an audio source and amount; a hollow ring shows the live shake when a source moves it. **Random timing**, **Seed** and **Shake randomness** work as on the camera. |
 | 8 | Shake speed | How fast the smooth wobble moves (0.1 to 20, 6 by default). |
 
 - **The word:** the lyric being sung (skipped words keep the previous one). Letters of any script and curly apostrophes count as part of a word, and a word that is only a symbol (&, an emoji) shows as typed. With no lyrics, stand-in words show so the layer can be previewed. On every layout the marked word sits dead centre in the frame, its highlight sized to its own font; only the shake moves it off centre.
@@ -1047,6 +1047,17 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.7
+
+- **Lyrics:** aging comes before colour, on every look, and changes with each cut. The sung word keeps its highlight; a **Sung word** toggle lets Color amount apply to it too.
+- **Motion:** Steps and Smoothing now sit at the top of the lyric variables. With Smoothing off, drift holds through each cut.
+- **Shake pad:** centred by default (no shake), and it draws the live viewport while shaking.
+- **Magazine:** ink bleed follows Paper aging. Modern ages like old office prints: faded CMYK ink, photo colour smudging into the margins, inky fingerprints. On dark boxes or photos the sung word turns white with an outline. Center the sung word at full stays tight at any text size.
+- **Ransom:** below a note size that fits the line, the words switch to torn strips.
+- **Scripture:** border vines and leaves stay inside the margins; none are cut off at the page edge or the text block.
+- **Edit lanes:** zoom moves in 0.2 steps and speeds up while held; fast Ctrl/⌘ scrolling zooms a little faster, then resets.
+- **Speed:** the photo pack keeps only a small working set decoded (about 136 MB instead of 520 MB on desktop).
 
 ### 1.3.6
 
