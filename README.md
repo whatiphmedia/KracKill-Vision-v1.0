@@ -668,8 +668,8 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 **Shared by Encyclopedia and every Magazine style** (each can follow the music):
 
 - **Color amount:** from black and white to full colour.
-- **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, water stains, foxing and faint creases. It moves with the page and changes with each lyric line.
-- **Subjects (chance of pictures):** how often pages carry photos. On Encyclopedia, some pages get an article thumbnail from the photo pack; on Modern pages and the Ransom desk, photos give way to type blocks; Vintage switches to its text pages.
+- **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, soft water stains, foxing, small wrinkles and thumb marks (the same paper texture as Scripture pages). It moves with the page and changes with each lyric line.
+- **Subjects (chance of pictures):** how often pages carry photos. On Encyclopedia, some pages get an article thumbnail from the photo pack; on Modern pages and the Ransom desk, photos give way to plain tinted panels; Vintage switches to its text pages.
 
 ![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
 
