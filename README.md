@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.5
+# KracKill$ Vision v1.3.6
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.5, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.6, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -32,8 +32,7 @@ Audio, video and images are processed on your computer and are never uploaded.
    - [Lyrics](#lyrics)
    - [Lyrics layer](#lyrics-layer)
      - [Scripture look](#scripture-look)
-     - [Ransom look](#ransom-look)
-     - [Magazine pages](#magazine-pages)
+     - [Magazine look](#magazine-look)
    - [Head layer](#head-layer)
    - [Export Module](#export-module)
    - [Header](#header)
@@ -664,7 +663,13 @@ The words of the vocal, each with a start and end time. They drive [Lyrics layer
 
 ![Lyrics layer](docs/pics/wikilayer.png)
 
-A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Lyrics, where **Page look** picks **Encyclopedia** (below), **Scripture** (see [Scripture look](#scripture-look)) or **Ransom** (see [Ransom look](#ransom-look), with its Magazine pages style).
+A layer source that fills the frame with pages cutting on every sung word, with the word marked. Set a layer's source to **Lyrics** in the visualizer; the settings are in Variable Matrix › Lyrics, where **Page look** picks **Encyclopedia** (below), **Scripture** (see [Scripture look](#scripture-look)) or **Magazine** (see [Magazine look](#magazine-look): Ransom, Modern or Vintage).
+
+**Shared by Encyclopedia and every Magazine style** (each can follow the music):
+
+- **Color amount:** from black and white to full colour.
+- **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, water stains, foxing and faint creases. It moves with the page and changes with each lyric line.
+- **Subjects (chance of pictures):** how often pages carry photos. On Encyclopedia, some pages get an article thumbnail from the photo pack; on Modern pages and the Ransom desk, photos give way to type blocks; Vintage switches to its text pages.
 
 ![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
 
@@ -722,24 +727,28 @@ An illuminated manuscript page in blackletter (UnifrakturMaguntia), the sung wor
 - **Nothing over the text:** only vines and leaves may pass under other border pieces; nothing covers the main text.
 - **Light:** border sets are drawn in a background worker from a small rotating pool, so a cut only redraws the text and the initial (about 2 ms). Shimmer, aging and ink bleed are one shader pass; each switches off fully at 0. Exports draw every page in full, in step.
 
-#### Ransom look
+#### Magazine look
+
+Magazine has three styles (Style › Ransom, Modern, Vintage).
+
+**Ransom**
+
 
 The line so far, spelled out in letters cut from magazines. Each letter sits on its own scrap with its own typeface, paper, ink and tilt: printed halftones, photo fragments, outlined or shadowed letters, condensed or wide type, torn edges and creases. The newest word lands a little larger, and letters keep their look while their word is on screen.
 
 - **Desk** (the default background): the note, on lined writing paper (notebook, legal pad, torn spiral page or stationery) with natural folds and creases, lies on a wooden table (Teak, Rustic, Oak, Walnut or Mixed) among open and torn-out magazine pages, loose letters and now and then a pair of scissors. The table and the note stay for the lyric line; the magazines, how they lie, the letters and the scissors change on every cut. The sung letters always sit on top and shrink to stay on the note.
 - **Desk amounts:** Magazines (from a bare desk to a desk covered in pages), Note size (down to no note: then each word sits on its own torn paper strip), Loose letters, Clippings and scissors, and Letter backing (from full paper scraps to bare letters). Each can follow the music.
-- **Magazine pages** are laid out like real ones: stacked and mixed-type headlines, justified columns with drop caps, pull quotes, highlight boxes, captions, contents pages and covers, on topics from science and motoring to fashion, food, health and music.
-- **Photos** come from the magazine pack (see [Credits and licences](#credits-and-licences)), fetched only once the Desk or Magazine pages are used. **Add scans and photos** puts your own pictures on the pages: tall scans become whole pages, the rest go into the articles and ads. They stay in the tab: not saved in presets, never uploaded.
+- **The desk's magazine pages** are laid out like real ones: stacked and mixed-type headlines, justified columns with drop caps, pull quotes, highlight boxes, captions, contents pages and covers, on topics from science and motoring to fashion, food, health and music.
+- **Photos** come from the magazine pack (see [Credits and licences](#credits-and-licences)), fetched only once the Desk, Modern or Vintage is used. **Add scans and photos** puts your own pictures on the pages: tall scans become whole pages, the rest go into the articles and ads. They stay in the tab: not saved in presets, never uploaded.
 - Other backgrounds: Kraft, Black, Paper (full-frame writing paper) and Clear. Also: Letters (mixed or capitals), Text size, Cut speed, drift and shake.
 
-#### Magazine pages
+**Modern and Vintage**
 
-A Ransom style (Style › Magazine pages). Every cut is a new magazine page with the line so far as its headline and the sung word marked.
+Every cut is a new magazine page with the line so far as its headline and the sung word marked.
 
 - **Modern:** a cover, a newspaper front, a contents page, a fashion spread, an editorial, a split colour panel, stacked masthead letters or a photo grid. Each cut picks a topic, a layout and photos, writes the article in that topic's words, and marks the sung word in the marker colour.
-- **Vintage:** pages set like a 1924 home magazine, taken from The Delineator: its paper, ink, type, running heads, wide-spaced titles, bylines, ruled columns, contents pages, coupon ads and fashion plates, with its own illustrations and article text. The sung word is printed in red ink. Wide frames show an open spread; tall frames show one page. The vintage set (about 1 MB) downloads the first time it is used.
-- **Mixed:** mostly modern, with a vintage page now and then.
-- **Center the sung word** moves and enlarges the page so the word sits mid-frame. Also: Marker colour, Text size, Cut speed, drift and shake.
+- **Vintage:** pages set like a 1924 home magazine, taken from The Delineator: its paper, ink, type, running heads, wide-spaced titles, bylines, ruled columns, contents pages, coupon ads and fashion plates, with its own illustrations and article text. The sung word is printed in red ink. Wide frames show an open spread; tall frames show one page. The vintage set (about 1 MB) downloads the first time it is used; body text is set once and reused, so each cut stays light.
+- **Center the sung word** moves and enlarges the page so the word sits mid-frame. Also: Marker colour (Modern), Text size, Cut speed, drift and shake.
 
 ### Head layer
 
@@ -1013,9 +1022,9 @@ To host your own copy:
 | UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
 | UnifrakturCook (j. 'mach' wust, after Peter Wiegel) and Grenze Gotisch (Omnibus-Type), Scripture capitals and k, x | SIL Open Font License 1.1 |
 | Depth Anything V2 Small (Lihe Yang et al.), int8 ONNX by onnx-community, Z depth effect | Apache-2.0 |
-| Magazine photos in `mags/` (Smithsonian Open Access, The Met Open Access, Library of Congress, NASA; list in `mags/CREDITS.md`), Ransom desk and Magazine pages | Public domain / CC0 |
+| Magazine photos in `mags/` (Smithsonian Open Access, The Met Open Access, Library of Congress, NASA; list in `mags/CREDITS.md`), Magazine look | Public domain / CC0 |
 | Stock photos in `mags/` (Pexels, Kaboompics, Unsplash; marked in `mags/CREDITS.md`) | Each site's free licence (not public domain) |
-| The Delineator, 1924 (Internet Archive scan): illustrations, article text and paper grain in `mags/`, Magazine pages › Vintage | Public domain |
+| The Delineator, 1924 (Internet Archive scan): illustrations, article text and paper grain in `mags/`, Magazine › Vintage | Public domain |
 | King James Version text (eBible.org, CrossWire Bible Society), Scripture look | Public domain |
 | Rajdhani (Indian Type Foundry), Share Tech Mono (Carrois Type Design), via @fontsource | SIL Open Font License 1.1 |
 | DSEG7 Classic Light (keshikan), session clock digits | SIL Open Font License 1.1 |
@@ -1038,6 +1047,12 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.6
+
+- **Lyrics:** Color amount, Paper aging (grunge paper) and Subjects for Encyclopedia and every Magazine style; Encyclopedia pages can show a photo thumbnail.
+- **Magazine:** the look is now Magazine, with styles Ransom, Modern and Vintage.
+- **Vintage:** pages change on every cut again (a cached photo list kept it on the contents page); much faster cuts.
 
 ### 1.3.5
 
