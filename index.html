@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://huggingface.co/onnx-community/depth-anything-v2-small/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.3.1</title>
+<title>KracKill$ Vision v1.3.2</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -229,7 +229,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.1</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.2</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -297,7 +297,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.3.1');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.3.2');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -595,7 +595,7 @@ const VCORE=VARS.filter(v=>v[5]!=='FX'&&v[5]!=='BG').map(v=>v[0]);FXL.forEach(f=
 // ---- layers a, b, c: everything below in LST is per layer; S keeps app-wide settings and exposes the bound layer's keys ----
 const LST=()=>({cam:{az:0,el:0,dist:4.4,px:0,py:0},shk:{shr:1,shm:1,rt:0,sd:0},ldir:0,lgap:1,nxp:120,lfo:[{sh:0,rt:4,hz:1,ph:0},{sh:1,rt:2,hz:.5,ph:0}],shape:'tunnel',lines:false,dots:1,cmode:0,blend:'screen',blendTo:'pts',nx:120,ny:1,nz:160,lv:10,seam:'mirror',cust:{mode:'float',h:.8,src:'',name:'',spec:0,ss:.1,bg:0,cut:0,obj:'',objn:''},sph:{ax:0,gap:0},kv:{on:0,geo:0,mode:0,proj:0,loop:0,time:0,speed:2,retro:0},turns:2,gain:0,tilt:0,disp:0,win:'blackman',floor:-150,ceil:-12,decay:.08,sens:1,attack:.9,comp:0,lowCut:20,highCut:20000,
  bands:[{on:1,lo:20,hi:120,c:'#ff4d6d',g:1,r:.5},{on:1,lo:120,hi:500,c:'#ffb703',g:1,r:.5},{on:1,lo:500,hi:2000,c:'#4ade80',g:1,r:.5},{on:1,lo:2000,hi:6000,c:'#38bdf8',g:1,r:.5},{on:1,lo:6000,hi:20000,c:'#a78bfa',g:1,r:.5},{on:0,lo:60,hi:250,c:'#f472b6',g:1,r:.5}],
- link:[1,1,1,1,0],lvl:{g:1,r:.5},bt:{g:1,r:.5},vars:{},fx:{},fxo:[],fxt:{},mask:{mode:0,inv:0,fall:.03,size:1,sh:[]},vid:{src:'wave',fit:0,mk:0,mm:0,inv:0},wiki:{mk:'#fff200',st:[1,1,1,1,1],shr:1,shm:1,rt:0,sd:0,lk:0,sc:{bg:0,col:0,src:0,wg:1,v:0},rn:{bg:4,cs:0,sc:1,wd:4}},head:{sty:0,col:0,wd:1,fn:0,dir:0,wcol:'#7dff9a',vb:0,gz:0,ws:0}});
+ link:[1,1,1,1,0],lvl:{g:1,r:.5},bt:{g:1,r:.5},vars:{},fx:{},fxo:[],fxt:{},mask:{mode:0,inv:0,fall:.03,size:1,sh:[]},vid:{src:'wave',fit:0,mk:0,mm:0,inv:0},wiki:{mk:'#fff200',st:[1,1,1,1,1],shr:1,shm:1,rt:0,sd:0,lk:0,sc:{bg:0,col:0,src:0,wg:1,v:0},rn:{bg:4,cs:0,sc:1,wd:4},mg:{era:1}},head:{sty:0,col:0,wd:1,fn:0,dir:0,wcol:'#7dff9a',vb:0,gz:0,ws:0}});
 const LK=Object.keys(LST());
 const S={grid:true,pal:['#14004d','#00aaff','#29ffa0','#ffe600','#ff2bd6'],theme:'MONO',acc:'',facc:'',fauto:true,outVol:1,
  lay:[{on:1,bl:0,op:1},{on:0,bl:1,op:1},{on:0,bl:2,op:1}],lord:[0,1,2],al:0,// lord: layer stack, top to bottom
@@ -1688,7 +1688,7 @@ const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(esc
 function varsDiff(v){const o={};for(const k in v){const d=DEFV[k];if(!d||JSON.stringify(v[k])!==JSON.stringify(d))o[k]=v[k]}return o}
 function fixSt(s,i){s=s&&typeof s==='object'?s:{};const o=LST(),d=LST(),b=Array.isArray(s.bands)?s.bands:[];{const c=s.cam&&typeof s.cam==='object'?s.cam:{};o.cam={az:num(c.az,-1e4,1e4,0),el:num(c.el,-1.5,1.5,0),dist:num(c.dist,1,14,4.4),px:num(c.px,-50,50,0),py:num(c.py,-50,50,0)}}
  o.shape=s.shape==='wall'?'plane':s.shape==='spiral'?'helix':SHP.some(x=>x[0]===s.shape)?s.shape:i===1?'sphere':'tunnel';o.lines=!!s.lines;o.dots=s.dots===0&&o.lines?0:1;o.cmode=int(s.cmode,0,2,i===1?1:0);o.blend=BL[s.blend]?s.blend:'screen';o.blendTo=['pts','lns','both'].includes(s.blendTo)?s.blendTo:'pts';
- o.nx=int(s.nx,16,256,d.nx);o.nz=int(s.nz,8,320,d.nz);o.ldir=int(s.ldir,0,2,0);{const k=s.shk&&typeof s.shk==='object'?s.shk:{};o.shk={shr:[1,2,3,4].includes(k.shr)?k.shr:1,shm:k.shm===0?0:1,rt:int(k.rt,0,5,0),sd:int(k.sd,0,9999,0)}}o.nxp=int(s.nxp,16,256,d.nx);o.lgap=int(s.lgap,1,16,1);o.lv=int(s.lv,4,24,d.lv);{const w=s.wiki&&typeof s.wiki==='object'?s.wiki:{};o.wiki={mk:isHex(w.mk)?w.mk:d.wiki.mk,st:Array.isArray(w.st)&&w.st.length===5?w.st.map(v=>v?1:0):d.wiki.st.slice(),shr:[1,2,3,4].includes(w.shr)?w.shr:1,shm:w.shm===0?0:1,rt:int(w.rt,0,5,0),sd:int(w.sd,0,9999,0),lk:[1,2].includes(w.lk)?w.lk:0,rn:(q=>({wd:[0,1,2,3,4].includes(q.wd)?q.wd:4,bg:[0,1,2,3,4].includes(q.bg)?q.bg:4,cs:[0,1].includes(q.cs)?q.cs:0,sc:q.sc===0?0:1}))(w.rn&&typeof w.rn==='object'?w.rn:{}),sc:(q=>({bg:[0,1,2,3].includes(q.bg)?q.bg:0,col:[0,1,2].includes(q.col)?q.col:0,src:q.src===1?1:0,wg:q.wg===0?0:1,v:[0,1,2].includes(q.v)?q.v:0}))(w.sc&&typeof w.sc==='object'?w.sc:{})};if(!o.wiki.st.some(v=>v))o.wiki.st[0]=1}
+ o.nx=int(s.nx,16,256,d.nx);o.nz=int(s.nz,8,320,d.nz);o.ldir=int(s.ldir,0,2,0);{const k=s.shk&&typeof s.shk==='object'?s.shk:{};o.shk={shr:[1,2,3,4].includes(k.shr)?k.shr:1,shm:k.shm===0?0:1,rt:int(k.rt,0,5,0),sd:int(k.sd,0,9999,0)}}o.nxp=int(s.nxp,16,256,d.nx);o.lgap=int(s.lgap,1,16,1);o.lv=int(s.lv,4,24,d.lv);{const w=s.wiki&&typeof s.wiki==='object'?s.wiki:{};o.wiki={mk:isHex(w.mk)?w.mk:d.wiki.mk,st:Array.isArray(w.st)&&w.st.length===5?w.st.map(v=>v?1:0):d.wiki.st.slice(),shr:[1,2,3,4].includes(w.shr)?w.shr:1,shm:w.shm===0?0:1,rt:int(w.rt,0,5,0),sd:int(w.sd,0,9999,0),lk:[1,2,3].includes(w.lk)?w.lk:0,mg:(q=>({era:int(q.era,0,2,1)}))(w.mg&&typeof w.mg==='object'?w.mg:{}),rn:(q=>({wd:[0,1,2,3,4].includes(q.wd)?q.wd:4,bg:[0,1,2,3,4].includes(q.bg)?q.bg:4,cs:[0,1].includes(q.cs)?q.cs:0,sc:q.sc===0?0:1}))(w.rn&&typeof w.rn==='object'?w.rn:{}),sc:(q=>({bg:[0,1,2,3].includes(q.bg)?q.bg:0,col:[0,1,2].includes(q.col)?q.col:0,src:q.src===1?1:0,wg:q.wg===0?0:1,v:[0,1,2].includes(q.v)?q.v:0}))(w.sc&&typeof w.sc==='object'?w.sc:{})};if(!o.wiki.st.some(v=>v))o.wiki.st[0]=1}
 {const h=s.head&&typeof s.head==='object'?s.head:{};o.head={sty:h.sty?1:0,col:h.col?1:0,vb:[0,1,2].includes(h.vb)?h.vb:0,gz:h.gz?1:0,ws:h.ws?1:0,wd:h.wd===0?0:1,fn:Number.isInteger(h.fn)&&h.fn>=0&&h.fn<7?h.fn:0,dir:[0,1,2].includes(h.dir)?h.dir:0,wcol:isHex(h.wcol)?h.wcol:'#7dff9a'}}o.lfo=d.lfo.map((x,i)=>{const q=Array.isArray(s.lfo)&&s.lfo[i]&&typeof s.lfo[i]==='object'?s.lfo[i]:{};return{sh:int(q.sh,0,7,x.sh),rt:int(q.rt,0,9,x.rt),hz:num(q.hz,.01,20,x.hz),ph:num(q.ph,0,1,x.ph)}});o.turns=num(s.turns,0,8,d.turns);o.seam=s.seam==='blend'?'blend':'mirror';
  Object.assign(o,{gain:num(s.gain,-24,36,0),tilt:num(s.tilt,-6,9,0),disp:int(s.disp,0,2,0),win:s.win==='hann'?'hann':'blackman',floor:num(s.floor,FINF,-20,FINF),ceil:num(s.ceil,-80,0,d.ceil),decay:num(s.decay,.002,.08,d.decay),
   sens:num(s.sens,.3,3,d.sens),attack:num(s.attack,.1,1,d.attack),comp:num(s.comp,0,1,0),lowCut:num(s.lowCut,20,2000,20),highCut:num(s.highCut,2000,20000,20000)});
@@ -1845,7 +1845,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.3.1 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.3.2 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -2948,9 +2948,9 @@ function wikiDraw(Wp,Hp,rr){const L=CUR,EXW=rr!==R,cap=rr!==R?1920:MOB.matches?7
  let o=WKL[L.id];if(!o){const c=mk('canvas');o=WKL[L.id]={c,x:c.getContext('2d'),tex:new THREE.CanvasTexture(c),key:'',t0:-1e9,idx:null,n:0,dz:1,dx:0,dy:0}}
  if(o.c.width!==W||o.c.height!==H){o.c.width=W;o.c.height=H;o.tex.dispose();o.tex=new THREE.CanvasTexture(o.c);o.key=''}
  const t=T.buf?KT:performance.now()/1000,w=wikiWord(t),rate=clamp(P.wk_cut||7,1,20),z=clamp(P.wk_zoom||1,.3,3.75),st=(S.wiki&&S.wiki.st)||[1,1,1,1,1],mark=(S.wiki&&S.wiki.mk)||'#fff200';
- const slot=Math.floor(t*rate),key=w.i+'|'+slot+'|'+W+'x'+H+'|'+z.toFixed(2)+'|'+mark+'|'+st.join('')+(scOn()?'|sc'+JSON.stringify(S.wiki.sc)+SCQ.font:rnOn()?'|rn'+JSON.stringify(S.wiki.rn):'');
+ const slot=Math.floor(t*rate),key=w.i+'|'+slot+'|'+W+'x'+H+'|'+z.toFixed(2)+'|'+mark+'|'+st.join('')+(scOn()?'|sc'+JSON.stringify(S.wiki.sc)+SCQ.font:rnOn()?'|rn'+JSON.stringify(S.wiki.rn):mgOn()?'|mg'+JSON.stringify(S.wiki.mg)+'|'+(S.wiki.mk||''):'');
  if(key!==o.key){o.key=key;const seed=((w.i+7)*92821+slot*68917)>>>0,R=wkR(seed),on=st.map((v,i)=>v?i:-1).filter(i=>i>=0),style=on[Math.floor(R()*on.length)]??0;
-  if(scOn())scPage(L,W,H,w.w,seed,z,slot,EXW);else if(rnOn())rnPage(L,W,H,w,seed,z,slot);else{wkAhead(w);wikiPage(L,W,H,w.w,style,seed,z,mark)}o.tex.needsUpdate=true;o.ts=slot/rate;o.dz=R()<.5?1:-1;o.dx=(R()-.5)*2;o.dy=(R()-.5)*2}
+  if(scOn())scPage(L,W,H,w.w,seed,z,slot,EXW);else if(rnOn())rnPage(L,W,H,w,seed,z,slot);else if(mgOn())mgPage(L,W,H,w,seed,z,slot);else{wkAhead(w);wikiPage(L,W,H,w.w,style,seed,z,mark)}o.tex.needsUpdate=true;o.ts=slot/rate;o.dz=R()<.5?1:-1;o.dx=(R()-.5)*2;o.dy=(R()-.5)*2}
  const u=WKM.uniforms,dr=clamp(P.wk_drift??.3,0,1);// shake: up to 5% of the frame each way on X and Y, set by the XY pad. Smoothing on: a smooth wobble (three sines, so it never repeats visibly);
  // off: a new random spot every step. Steps: the smooth shake sampled on every frame, on 3 of every 4 (every 4th holds the one before), on every
  // 2nd (half) or every 4th (quarter), counted at the export frame rate and held in between, like animation on twos and fours. Either way it is two
@@ -3341,7 +3341,7 @@ const SCFIX=[['data:font/woff2;base64,d09GMgABAAAAAEOAABEAAAAAdpgAAEMgAAEAAAAAAA
 function scFont(){if(!SCQ.font){SCQ.font=1;try{const fs=[new FontFace('KKMag','url('+SCFONT+')')].concat(SCFIX.map(([u,r])=>new FontFace('KKMag','url('+u+')',{unicodeRange:r})));
   Promise.all(fs.map(f=>f.load())).then(a=>{a.forEach(ff=>document.fonts.add(ff));SCQ.font=2;for(const id in WKL)WKL[id].key=''}).catch(()=>{SCQ.font=3})}catch(e){SCQ.font=3}}
  return SCQ.font===2?'KKMag, "UnifrakturMaguntia", serif':'Georgia, serif'}
-const scOn=()=>!!(S.wiki&&S.wiki.lk===1),rnOn=()=>!!(S.wiki&&S.wiki.lk===2);
+const scOn=()=>!!(S.wiki&&S.wiki.lk===1),rnOn=()=>!!(S.wiki&&S.wiki.lk===2);// mgOn (Magazine) is defined with its page
 // ================= Lyrics › Ransom look: the line so far, spelled in letters cut from magazines =================
 // Each sung word is pasted onto the page after the ones before it in its line, every letter on its own scrap (its own typeface, size, paper,
 // ink and tilt). A letter keeps its look for as long as its word is on the page (seeded from the word), so cuts only nudge the scraps;
@@ -3366,13 +3366,9 @@ const RNDK=new Map();
 function rnCv(w,h){const c=mk('canvas');c.width=Math.max(2,Math.round(w));c.height=Math.max(2,Math.round(h));return c}
 function rnShade(hex,f){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=v=>Math.round(clamp(f<0?v*(1+f):v+(255-v)*f,0,255));return'rgb('+m(r)+','+m(g)+','+m(b)+')'}
 // a fold or crease: a straight line through a clipped area, one side a touch darker, with a fine highlight along it
-function rnCrease(x,R,w,h,str,n){for(let i=0;i<n;i++){const v=R()<.5,a=R()*(v?w:h),b=a+(R()-.5)*(v?w:h)*.5,p=v?[[a,-2],[b,h+2]]:[[-2,a],[w+2,b]];
-  x.save();x.beginPath();x.moveTo(p[0][0],p[0][1]);x.lineTo(p[1][0],p[1][1]);if(v){x.lineTo(w+2,h+2);x.lineTo(w+2,-2)}else{x.lineTo(w+2,h+2);x.lineTo(-2,h+2)}x.closePath();x.fillStyle='rgba(0,0,0,'+(str*.07*(.5+R()))+')';x.fill();
-  x.lineWidth=Math.max(1,w/600);x.strokeStyle='rgba(0,0,0,'+str*.22+')';x.beginPath();x.moveTo(p[0][0],p[0][1]);x.lineTo(p[1][0],p[1][1]);x.stroke();
-  x.strokeStyle='rgba(255,255,255,'+str*.45+')';x.beginPath();x.moveTo(p[0][0]+(v?1.5:0),p[0][1]+(v?0:1.5));x.lineTo(p[1][0]+(v?1.5:0),p[1][1]+(v?0:1.5));x.stroke();x.restore()}}
 // a run of stand-in article text, cut to the column width
-function rnText(x,R,X,Y,cw,ch,fs,col){x.fillStyle=col;const lh=fs*1.32,cpw=fs*.48;for(let y=Y+fs;y<Y+ch;y+=lh){let s='',n=0;const max=Math.floor(cw/cpw)-(R()<.08?Math.floor(R()*14):0);
-  while(s.length<max&&n++<40)s+=(s?' ':'')+RNW[Math.floor(R()*RNW.length)];x.fillText(s.slice(0,max),X,y,cw)}}
+function rnText(x,R,X,Y,cw,ch,fs,col,t){x.fillStyle=col;const lh=fs*1.32,cpw=fs*.48;let buf=[];const nw=()=>{if(!buf.length)buf=mzSentT(R,t||'life').split(' ');return buf.shift()};for(let y=Y+fs;y<Y+ch;y+=lh){let s='',n=0;const max=Math.floor(cw/cpw)-(R()<.08?Math.floor(R()*14):0);
+  while(s.length<max&&n++<40)s+=(s?' ':'')+nw();x.fillText(s.slice(0,max),X,y,cw)}}
 // a painted studio portrait (or one of your photos), cropped to the box
 // a picture box: one of your photos or the magazine pack's, cropped to the box; with none, a plain tinted field with the topic set large in
 // it, so the page still reads as a designed page (nothing is drawn to look like a photo)
@@ -3399,7 +3395,7 @@ const RNT={sci:['SCIENCE',['The Race to Mars','Inside the Quantum Lab','What the
 const RNTK=Object.keys(RNT),RNPK={},RNNP=['The Daily Ledger','Evening Courier','The Weekly Dispatch','Metro Herald'],RNMH=['VELOUR','MODE','ÉLAN','GLOSS','MUSE'],
  RNCS=[['#b3122e','#fff'],['#1f3fbf','#fff'],['#111111','#f2f2f2'],['#e6b31e','#111'],['#0f7a6d','#fff'],['#f2a7c0','#111'],['#ff5a1f','#111'],['#6b2fa3','#fff']];
 // what a page is: its topic, its kind (article, ad or cover), whether it is vintage, and its stock
-function rnPick(R){const wp=RNTK.filter(k=>RNPK[k]&&RNPK[k].length),t=(wp.length&&R()<.7?wp:RNTK)[Math.floor(R()*(wp.length&&R()<.7?wp:RNTK).length)]||'life',r=R(),old=R()<.3,col=R()<.25?RNCS[Math.floor(R()*RNCS.length)]:null;
+function rnPick(R){const wp=RNTK.filter(k=>RNPK[k]&&RNPK[k].length),use=wp.length&&R()<.85?wp:RNTK,t=use[Math.floor(R()*use.length)]||'life',r=R(),old=R()<.3,col=R()<.25?RNCS[Math.floor(R()*RNCS.length)]:null;
  let k=0;if(t==='auto')k=r<.5?1:0;else if(t==='fash'||t==='model')k=r<.35?3:r<.65?5:0;else if((t==='life'||t==='news')&&r<.15)k=2;return{k,o:{t,old,col}}}
 // vintage tone on a box: grey it, then warm it to sepia, with a coarse halftone
 function rnAge(x,X,Y,w,h,ht){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(X,Y,w,h);
@@ -3412,9 +3408,9 @@ const RNPKL={st:0};
 async function rnPack(){if(RNPKL.st)return;RNPKL.st=1;const bases=['mags/','https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/main/mags/'];let m=null,base='';
  for(const b of bases){try{const r=await fetch(b+'mags.json',{cache:'force-cache'});if(r.ok){m=await r.json();base=b;break}}catch(e){}}
  if(!m||!Array.isArray(m.files)){RNPKL.st=3;return}RNPKL.st=2;const q=m.files.filter(f=>f&&/^[\w.-]+\.webp$/.test(f.f)).sort(()=>Math.random()-.5);let got=0;
- const one=async f=>{try{const r=await fetch(base+f.f,{cache:'force-cache'});if(!r.ok)return;const bm=await createImageBitmap(await r.blob());(f.t||[]).forEach(t=>{if(typeof t==='string'&&RNT[t])(RNPK[t]=RNPK[t]||[]).push(bm)});got++;if(got%12===0){RNDK.clear();for(const id in WKL)WKL[id].key=''}}catch(e){}};
+ const one=async f=>{try{const r=await fetch(base+f.f,{cache:'force-cache'});if(!r.ok)return;const bm=await createImageBitmap(await r.blob());if(typeof f.d==='string')try{bm._d=f.d.slice(0,120)}catch(e){}(f.t||[]).forEach(t=>{if(typeof t==='string'&&RNT[t])(RNPK[t]=RNPK[t]||[]).push(bm)});got++;if(got%12===0){RNDK.clear();for(const id in WKL)WKL[id].key=''}}catch(e){}};
  const run=async()=>{while(q.length)await one(q.shift())};await Promise.all([run(),run(),run(),run()]);RNDK.clear();for(const id in WKL)WKL[id].key='';dlog('info','Magazine photos: '+got+' loaded')}
-function rnTopicPhoto(x,R,X,Y,w,h,t){const P=RNPK[t];if(P&&P.length&&!(RNPH.length&&R()<.3))return rnImg(x,P[Math.floor(R()*P.length)],R,X,Y,w,h);rnPhoto(x,R,X,Y,w,h,t)}
+function rnTopicPhoto(x,R,X,Y,w,h,t){const P=RNPK[t];if(P&&P.length&&!(RNPH.length&&R()<.3)){const im=P[Math.floor(R()*P.length)];RNLD=im._d||'';return rnImg(x,im,R,X,Y,w,h)}{const all=Object.values(RNPK).flat();if(all.length&&!RNPH.length){const im=all[Math.floor(R()*all.length)];RNLD=im._d||'';return rnImg(x,im,R,X,Y,w,h)}}RNLD='';rnPhoto(x,R,X,Y,w,h,t)}
 // an editorial page for a topic: classic, photo-led, newspaper or cover
 function rnArt(x,R,pw,ph,u,o,PT){if(!o.old&&!(o.t==='news'&&R()<.4)){mzPage(x,R,pw,ph,{t:o.t,acc:o.col?o.col[0]:null});return}const T=RNT[o.t],old=o.old,col=o.col,bgc=col?col[0]:old?'#efe3c4':(R()<.5?'#fbfaf6':'#f4f1ea'),ink=col?col[1]:old?'#2a2118':'#1a1714',
  acc=col?(col[1]==='#fff'?'#ffe14d':'#b3122e'):R()<.45?'hsl('+R()*360+',75%,'+(old?32:44)+'%)':ink,hl=T[1][Math.floor(R()*T[1].length)],sf=old||R()<.5,HF=sf?(old?'"Times New Roman",serif':'Georgia,"Times New Roman",serif'):'"Helvetica Neue",Helvetica,Arial,sans-serif',HW=sf?'700':'800',BF='Georgia,"Times New Roman",serif';
@@ -3461,27 +3457,31 @@ function mzFlow(x,cols,P,st){let ci=0,y=cols[0].y,first=true;const f=st.fam.repl
   for(let i=0;i<L.length;i++){if(y+lh>C().y+C().h+1){if(!next())return{ci,y};if(i<dl)dl=0}const ox=(i<dl?dw:0)+(i===0&&!first&&st.ind?st.sz*1.4:0);x.font=f;x.fillStyle=st.col;mzLine(x,L[i],C().x+ox,y+st.sz,C().w-ox,f,st.just);y+=lh}
   y+=st.ind?0:lh*.5;first=false}return{ci,y,done:1}}
 // a stacked headline: lines balanced, every line the same size, fitted to the width (or capped); cond squeezes it like a condensed face
-function mzHead(x,s,X,Y,W,st){const f0=st.fam,wsA=String(s).split(' '),n=Math.min(wsA.length,st.lines||Math.max(1,Math.min(4,Math.ceil(wsA.length/2)))),L=[];let k=0;for(let i=0;i<n;i++){const c=Math.round((wsA.length-k)/(n-i));L.push(wsA.slice(k,k+c).join(' '));k+=c}
- const tx=st.up?L.map(l=>l.toUpperCase()):L,cd=st.cond||1,mw=Math.max(...tx.map(l=>mzM(x,f0.replace('%',(100)+'px'),l)))*cd,sz=Math.min(st.max||1e9,W/mw*100),f=f0.replace('%',(sz)+'px'),lh=sz*(st.lh||.92);x.font=f;x.textBaseline='alphabetic';x.textAlign=st.al||'left';
- tx.forEach((l,i)=>{x.save();x.translate(st.al==='right'?X+W:st.al==='center'?X+W/2:X,Y+sz*.8+i*lh);x.scale(cd,1);x.fillStyle=st.cols?st.cols[i%st.cols.length]:st.col;x.fillText(l,0,0);x.restore()});x.textAlign='left';return lh*(tx.length-1)+sz*.95}
+function mzHead(x,s,X,Y,W,st){const f0=st.fam,wsA=String(s).split(' '),n=Math.min(wsA.length,st.lines||Math.max(1,Math.min(4,Math.ceil(wsA.length/2)))),L=[],K0=[];let k=0;for(let i=0;i<n;i++){const c=Math.round((wsA.length-k)/(n-i));L.push(wsA.slice(k,k+c).join(' '));K0.push(k);k+=c}
+ const tx=st.up?L.map(l=>l.toUpperCase()):L,cd=st.cond||1,mw=Math.max(...tx.map(l=>mzM(x,f0.replace('%',(100)+'px'),l)))*cd,sz0=Math.min(st.max||1e9,W/mw*100)*(st.z?Math.min(1,st.z):1),sz=st.maxH?Math.min(sz0,st.maxH/((st.lh||.92)*(tx.length-1)+.95)):sz0,f=f0.replace('%',(sz)+'px'),lh=sz*(st.lh||.92);x.font=f;x.textBaseline='alphabetic';x.textAlign=st.al||'left';
+ tx.forEach((l,i)=>{x.save();x.translate(st.al==='right'?X+W:st.al==='center'?X+W/2:X,Y+sz*.8+i*lh);x.scale(cd,1);const col=st.cols?st.cols[i%st.cols.length]:st.col,wl=l.split(' ');
+  if(st.mk>=0&&st.mk>=K0[i]&&st.mk<K0[i]+wl.length){// the sung word, on a highlighter stroke like the Encyclopedia look
+   const sp=mzM(x,f,' '),tw=mzM(x,f,l);let xx=st.al==='right'?-tw:st.al==='center'?-tw/2:0;x.textAlign='left';
+   wl.forEach((wd,j)=>{const ww=mzM(x,f,wd);if(K0[i]+j===st.mk){x.fillStyle=st.mkc||'#fff200';x.fillRect(xx-sz*.07,-sz*.8,ww+sz*.14,sz*1.0);x.fillStyle='#111'}else x.fillStyle=col;x.fillText(wd,xx,0);xx+=ww+sp})}
+  else{x.fillStyle=col;x.fillText(l,0,0)}x.restore()});x.textAlign='left';return lh*(tx.length-1)+sz*.95}
 function mzQuote(x,s,X,Y,W,st){const sz=st.sz,f=(st.fam||'italic 400 % Georgia,serif').replace('%',(sz)+'px');x.fillStyle=st.acc;x.font='700 '+sz*3.2+'px Georgia,serif';x.fillText('“',X-sz*.15,Y+sz*2.1);
  x.font=f;x.fillStyle=st.col;const L=mzWrap(x,s,f,()=>W);L.forEach((l,i)=>x.fillText(l.ws.join(' '),X,Y+sz*2.6+i*sz*1.18));const h=sz*2.6+L.length*sz*1.18;if(st.rule){x.fillStyle=st.acc;x.fillRect(X,Y+h+sz*.2,W*.22,Math.max(1,sz*.08))}return h+sz*.6}
 function mzBox(x,s,X,Y,W,st){const sz=st.sz,f=(st.fam||'400 % "Helvetica Neue",Arial,sans-serif').replace('%',(sz)+'px'),p=sz*1.1,L=mzWrap(x,s,f,()=>W-p*2),h=L.length*sz*1.3+p*2;
  if(st.fill){x.fillStyle=st.fill;x.fillRect(X,Y,W,h)}if(st.line){x.strokeStyle=st.line;x.lineWidth=Math.max(1,sz*.22);x.strokeRect(X,Y,W,h)}x.font=f;x.fillStyle=st.col;L.forEach((l,i)=>x.fillText(l.ws.join(' '),X+p,Y+p+sz*.95+i*sz*1.3));
  if(st.to){x.strokeStyle=st.line||st.fill;x.lineWidth=Math.max(1,sz*.12);x.beginPath();x.moveTo(X+(st.to[0]<X?0:W),Y);x.lineTo(st.to[0],st.to[1]);x.stroke()}return h}
-function mzCap(x,s,X,Y,W,u,col){const f='700 '+u*1.35+'px "Helvetica Neue",Arial,sans-serif';x.font=f;x.fillStyle=col;mzWrap(x,s,f,()=>W).slice(0,4).forEach((l,i)=>x.fillText(l.ws.join(' '),X,Y+u*1.35+i*u*1.7))}
+var RNLD='';function mzCap(x,s,X,Y,W,u,col){s=RNLD||s;const f='700 '+u*1.35+'px "Helvetica Neue",Arial,sans-serif';x.font=f;x.fillStyle=col;mzWrap(x,s,f,()=>W).slice(0,4).forEach((l,i)=>x.fillText(l.ws.join(' '),X,Y+u*1.35+i*u*1.7))}
 function mzBW(x,X,Y,w,h){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(X,Y,w,h);x.globalCompositeOperation='source-over';x.restore()}
 function mzPic(x,R,X,Y,w,h,t,o){if(o&&o.fr){x.fillStyle=o.fr;const d=o.d||w*.04;x.fillRect(X-d,Y-d,w+d*2,h+d*2)}rnTopicPhoto(x,R,X,Y,w,h,t);if(o&&o.bw)mzBW(x,X,Y,w,h)}
 function mzFolio(x,pw,ph,u,n,name,acc,ink,R){x.fillStyle=acc;x.fillRect(u*6,ph-u*5.4,u*3,u*1.8);x.fillStyle=ink;x.font='700 '+u*1.3+'px "Helvetica Neue",Arial,sans-serif';x.fillText(String(n),u*6.6,ph-u*4.1);x.globalAlpha=.7;x.fillText(name,u*11,ph-u*4.1);x.globalAlpha=1}
 // the words a page sets: from the caller (lyrics), else written for the topic
-function mzCopy(R,o){const T=RNT[o.t]||RNT.life,c=o.c||{},pick=a=>a[Math.floor(R()*a.length)];return{kick:c.kick||T[0],head:c.head||pick(T[1]),deck:c.deck||mzSent(R)+' '+mzSent(R),quote:c.quote||mzSent(R).split(' ').slice(0,9+Math.floor(R()*5)).join(' ').replace(/[,.?]$/,'')+'.',cap:c.cap||mzSent(R),body:c.body||null}}
+function mzCopy(R,o){const t=RNT[o.t]?o.t:'life',T=RNT[t],c=o.c||{},ly=c.lyr&&c.lyr.length?c.lyr.join(' '):'';return{t,kick:c.kick||T[0],head:c.head||mzHeadT(R,t),deck:c.deck||mzSentT(R,t)+' '+mzSentT(R,t),quote:c.quote||(ly&&ly.split(' ').length>2&&R()<.5?mzCap1(ly)+'.':mzSentT(R,t)),cap:c.cap||mzSentT(R,t),body:c.body||null,mk:c.mk??-1,mkc:c.mkc||'#fff200',z:c.z||1,lyr:c.lyr||null}}
 const MZA=['#f2c230','#e3122e','#3c8f99','#ff6a1f','#1f4fd8','#16a37f','#d6336c'];
 function mzPage(x,R,pw,ph,o,tp){const u=pw/100,acc=o.acc||MZA[Math.floor(R()*MZA.length)],ink='#111',paper=R()<.6?'#ffffff':'#f7f6f2',C=mzCopy(R,o),SANS='"Helvetica Neue",Helvetica,Arial,sans-serif',COND='Impact,"Arial Narrow","Helvetica Neue",sans-serif',SER='Georgia,"Times New Roman",serif',DID='Didot,"Bodoni 72","Bodoni MT",Georgia,serif';
- const body=(cols,n,just,drop,sub)=>mzFlow(x,cols,C.body||mzParas(R,n||8,sub),{fam:'400 % '+(R()<.5?SER:SANS),sz:u*1.62,lh:1.42,col:'#222',just,ind:R()<.4,drop:drop?{fam:'700 % '+(R()<.5?DID:SANS),col:drop}:null,sub:{col:acc===MZA[0]?ink:acc}});
+ const body=(cols,n,just,drop,sub)=>mzFlow(x,cols,C.body||mzParasT(R,n||8,sub,C.t,C.lyr),{fam:'400 % '+(R()<.5?SER:SANS),sz:u*1.62,lh:1.42,col:'#222',just,ind:R()<.4,drop:drop?{fam:'700 % '+(R()<.5?DID:SANS),col:drop}:null,sub:{col:acc===MZA[0]?ink:acc}});
  x.fillStyle=paper;x.fillRect(0,0,pw,ph);x.textAlign='left';x.textBaseline='alphabetic';const name=['Issue '+(10+Math.floor(R()*80)),'Goodlife Magazine','The Edit','Modern Weekly'][Math.floor(R()*4)];
- const T=tp===undefined?Math.floor(R()*7):tp;
+ const T=tp===undefined?Math.floor(R()*8):tp;RNLD='';const MK={mk:C.mk,mkc:C.mkc,z:C.z};
  if(T===0){// stacked black headline, standfirst, framed photo, highlight box with a connector
-  const hc=R()<.35?acc:ink,hh=mzHead(x,C.head,u*7,u*7,pw*.58,{fam:'400 % '+COND,up:1,cond:.92,lh:.86,col:hc,lines:3});const y1=u*9+hh;
+  const hc=R()<.35?acc:ink,hh=mzHead(x,C.head,u*7,u*7,pw*.58,{...MK,fam:'400 % '+COND,up:1,cond:.92,lh:.86,col:hc,lines:3});const y1=u*9+hh;
   x.font='700 '+u*2.3+'px '+SANS;x.fillStyle=ink;mzWrap(x,C.deck,x.font,()=>pw*.26).slice(0,6).forEach((l,i)=>x.fillText(l.ws.join(' '),u*7,y1+u*2.6+i*u*2.9));
   const py=ph*.52,pw2=pw*.5,phh=ph*.33;mzPic(x,R,pw*.43,py,pw2,phh,o.t,{fr:acc,d:u*1.4,bw:R()<.6});
   mzPic(x,R,u*7,y1+u*21,pw*.24,ph*.17,o.t,{bw:1});mzCap(x,C.cap,u*7,y1+u*22+ph*.17,pw*.24,u,ink);
@@ -3489,35 +3489,41 @@ function mzPage(x,R,pw,ph,o,tp){const u=pw/100,acc=o.acc||MZA[Math.floor(R()*MZA
   const bh=mzBox(x,C.quote,pw*.12,ph*.8,pw*.32,{sz:u*2.1,line:acc,col:ink,fill:paper,to:[pw*.43,py+phh*.7]});mzFolio(x,pw,ph,u,12+Math.floor(R()*80),name,acc,ink,R)}
  else if(T===1){// fashion serif: picture down one side, a mixed headline (small word, one huge italic word, the rest), drop cap columns
   const L=R()<.5,px=L?0:pw*.5;mzPic(x,R,px,0,pw*.5,ph,o.t,{bw:R()<.4});const X=L?pw*.55:u*6,W=pw*.39,ws=C.head.split(' ');let big=ws.reduce((a,w)=>w.length>a.length?w:a,'');const pre=ws.slice(0,ws.indexOf(big)).join(' '),post=ws.slice(ws.indexOf(big)+1).join(' ');
-  let y=u*8;x.fillStyle=ink;if(pre){x.font='italic 400 '+u*4.4+'px '+DID;x.fillText(pre,X,y+u*4,W);y+=u*5}y+=mzHead(x,big,X,y,W,{fam:'italic 700 % '+DID,col:R()<.4?acc:ink,max:u*16,lines:1});if(post){x.font='400 '+u*5.2+'px '+DID;x.fillStyle=ink;x.fillText(post.toUpperCase(),X,y+u*5.6,W);y+=u*7}
+  let y=u*8;x.fillStyle=ink;if(C.mk>=0){y+=mzHead(x,C.head,X,y,W,{...MK,fam:'italic 700 % '+DID,col:ink,max:u*16,lines:Math.min(3,ws.length)})+u*2}else{if(pre){x.font='italic 400 '+u*4.4+'px '+DID;x.fillText(pre,X,y+u*4,W);y+=u*5}y+=mzHead(x,big,X,y,W,{fam:'italic 700 % '+DID,col:R()<.4?acc:ink,max:u*16,lines:1});if(post){x.font='400 '+u*5.2+'px '+DID;x.fillStyle=ink;x.fillText(post.toUpperCase(),X,y+u*5.6,W);y+=u*7}}
   x.font='italic 400 '+u*2+'px '+SER;x.fillStyle='#333';mzWrap(x,C.deck,x.font,()=>W).slice(0,4).forEach((l,i)=>x.fillText(l.ws.join(' '),X,y+u*3+i*u*2.6));y+=u*14;
   body([{x:X,y,w:W*.48,h:ph-y-u*9},{x:X+W*.52,y,w:W*.48,h:ph-y-u*9}],7,1,acc,0);
   x.fillStyle='#fff';x.font='italic 700 '+u*5+'px '+DID;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=u;x.fillText(C.kick.charAt(0)+C.kick.slice(1).toLowerCase()+'—',px+u*5,ph-u*7,pw*.42);x.shadowColor='transparent';mzFolio(x,pw,ph,u,30+Math.floor(R()*60),name,acc,ink,R)}
  else if(T===2){// newspaper nameplate, a big black-and-white picture with giant accent type over it, caption bar, columns
   x.textAlign='center';x.fillStyle=ink;x.font='700 '+u*6.4+'px '+DID;x.fillText(['The Metro Times','The Sunday Edit','The Coastline Post','The Night Review'][Math.floor(R()*4)].toUpperCase(),pw/2,u*11,pw-u*12);x.fillRect(u*6,u*5,pw-u*12,u*.25);x.fillRect(u*6,u*13,pw-u*12,u*.25);
   x.font='400 '+u*1.2+'px '+SANS;x.fillText(C.kick+'  ·  '+name.toUpperCase(),pw/2,u*15.4,pw-u*12);x.textAlign='left';const py=u*18,phh=ph*.55;mzPic(x,R,u*6,py,pw-u*12,phh,o.t,{bw:1});
-  x.save();x.globalAlpha=.88;x.globalCompositeOperation='multiply';const hw=C.head.split(' '),big=(hw.length<=4?hw:hw.slice(0,3)).join(' ');mzHead(x,big,pw*.22,py+u*2,pw*.56,{fam:'900 % '+COND,up:1,col:acc,lines:Math.min(4,big.split(' ').length),lh:1});x.restore();
-  x.fillStyle='rgba(0,0,0,.82)';x.fillRect(u*6,py+phh-u*4,pw-u*12,u*4);x.fillStyle='#fff';x.font='700 '+u*1.3+'px '+SANS;x.fillText(C.cap.toUpperCase(),u*8,py+phh-u*1.6,pw-u*16);
+  x.save();x.globalAlpha=.88;x.globalCompositeOperation='multiply';const hw=C.head.split(' '),off=hw.length<=5?0:hw.length-4,big=hw.slice(off).join(' ');mzHead(x,big,pw*.22,py+u*2,pw*.56,{maxH:phh-u*6,mk:C.mk-off,mkc:C.mkc,z:C.z,fam:'900 % '+COND,up:1,col:acc,lines:Math.min(4,big.split(' ').length),lh:1});x.restore();
+  x.fillStyle='rgba(0,0,0,.82)';x.fillRect(u*6,py+phh-u*4,pw-u*12,u*4);x.fillStyle='#fff';x.font='700 '+u*1.3+'px '+SANS;x.fillText((RNLD||C.cap).toUpperCase(),u*8,py+phh-u*1.6,pw-u*16);
   const y=py+phh+u*3;x.fillStyle=acc===MZA[0]?ink:acc;x.font='700 '+u*2.4+'px '+SANS;if('letterSpacing' in x)x.letterSpacing=u*.4+'px';x.fillText(C.kick,u*6,y+u*4,pw*.4);if('letterSpacing' in x)x.letterSpacing='0px';
   body([{x:pw*.52,y,w:pw*.42,h:ph-y-u*7}],4,1,0,0);mzFolio(x,pw,ph,u,2+Math.floor(R()*9),name,acc,ink,R)}
  else if(T===3){// contents: a dark band with the title, then rows of big numbers, titles and thumbnails, vertical edge label
-  const dk=R()<.5;x.fillStyle=dk?'#0e1a2b':acc;x.fillRect(0,0,pw,ph*.3);x.fillStyle=dk?'#fff':ink;mzHead(x,'Contents',u*7,u*6,pw*.62,{fam:'800 % '+SANS,up:1,cond:.9,lines:1});
+  const dk=R()<.5;x.fillStyle=dk?'#0e1a2b':acc;x.fillRect(0,0,pw,ph*.3);x.fillStyle=dk?'#fff':ink;mzHead(x,C.mk>=0?C.head:'Contents',u*7,u*6,pw*.62,{...MK,fam:'800 % '+SANS,up:1,cond:.9,lines:C.mk>=0?2:1,max:C.mk>=0?u*7:u*11,maxH:ph*.3-u*12});
   x.font='400 '+u*1.7+'px '+SANS;x.fillText(C.kick+' · '+name,u*7,ph*.27,pw*.6);const n=5;for(let i=0;i<n;i++){const y=ph*.34+i*ph*.122;x.fillStyle=dk?acc:ink;x.font='800 '+u*6+'px '+COND;x.fillText(String(8+i*14+Math.floor(R()*6)).padStart(2,'0'),u*7,y+u*6);
-   x.fillStyle=ink;x.font='700 '+u*2.4+'px '+SANS;const T2=RNT[RNTK[Math.floor(R()*RNTK.length)]];x.fillText(T2[1][Math.floor(R()*T2[1].length)].toUpperCase(),u*20,y+u*2.6,pw*.48);x.font='400 '+u*1.55+'px '+SER;x.fillStyle='#444';mzWrap(x,mzSent(R),x.font,()=>pw*.46).slice(0,2).forEach((l,j)=>x.fillText(l.ws.join(' '),u*20,y+u*5.2+j*u*2.1));
+   x.fillStyle=ink;x.font='700 '+u*2.4+'px '+SANS;const T2=RNT[RNTK[Math.floor(R()*RNTK.length)]];x.fillText(T2[1][Math.floor(R()*T2[1].length)].toUpperCase(),u*20,y+u*2.6,pw*.48);x.font='400 '+u*1.55+'px '+SER;x.fillStyle='#444';mzWrap(x,mzSentT(R,o.t),x.font,()=>pw*.46).slice(0,2).forEach((l,j)=>x.fillText(l.ws.join(' '),u*20,y+u*5.2+j*u*2.1));
    mzPic(x,R,pw*.72,y,pw*.21,ph*.1,RNTK[Math.floor(R()*RNTK.length)],{bw:R()<.3});x.fillStyle='#ddd';x.fillRect(u*7,y+ph*.112,pw*.86,u*.15)}
   x.save();x.translate(pw-u*3,ph*.55);x.rotate(-Math.PI/2);x.fillStyle=acc===MZA[0]?ink:acc;x.font='700 '+u*1.6+'px '+SANS;x.fillText(C.kick+' — '+name.toUpperCase(),0,0);x.restore()}
  else if(T===4){// split: colour panel with a giant letter and the headline, then a picture, a big quote and columns
   const pc=R()<.5?acc:'#111',tc=pc==='#111'||pc===MZA[1]||pc===MZA[4]?'#fff':ink;x.fillStyle=pc;x.fillRect(0,0,pw*.44,ph);x.fillStyle=tc;x.globalAlpha=.9;x.font='900 '+pw*.34+'px '+DID;x.fillText(C.head[0].toUpperCase(),u*4,ph*.36);x.globalAlpha=1;
-  mzHead(x,C.head,u*6,ph*.42,pw*.34,{fam:'800 % '+SANS,up:1,col:tc,cond:.95,lines:3});x.font='400 '+u*1.8+'px '+SER;x.fillStyle=tc;mzWrap(x,C.deck,x.font,()=>pw*.32).slice(0,6).forEach((l,i)=>x.fillText(l.ws.join(' '),u*6,ph*.72+i*u*2.5));
+  mzHead(x,C.head,u*6,ph*.42,pw*.34,{...MK,fam:'800 % '+SANS,up:1,col:tc,cond:.95,lines:3});x.font='400 '+u*1.8+'px '+SER;x.fillStyle=tc;mzWrap(x,C.deck,x.font,()=>pw*.32).slice(0,6).forEach((l,i)=>x.fillText(l.ws.join(' '),u*6,ph*.72+i*u*2.5));
   mzPic(x,R,pw*.48,u*6,pw*.46,ph*.34,o.t,{});const qh=mzQuote(x,C.quote,pw*.5,ph*.34+u*8,pw*.43,{sz:u*3,acc:pc===ink?acc:pc,col:ink,rule:1});
   body([{x:pw*.48,y:ph*.34+u*10+qh,w:pw*.21,h:ph*.58-qh-u*16},{x:pw*.73,y:ph*.34+u*10+qh,w:pw*.21,h:ph*.58-qh-u*16}],6,1,0,0);mzFolio(x,pw,ph,u,40+Math.floor(R()*50),name,acc,ink,R)}
  else if(T===5){// stacked masthead letters down one half, picture behind, a round flash and short headline stack
   mzPic(x,R,pw*.3,0,pw*.7,ph,o.t,{});x.fillStyle=paper;x.fillRect(0,0,pw*.36,ph);const wd=(C.kick.length>4?C.kick:'MAGAZINE').replace(/[^A-Z]/gi,'').toUpperCase().slice(0,8),rows=Math.ceil(wd.length/2);
   for(let i=0;i<rows;i++){x.fillStyle=i%2?acc:ink;x.font='900 '+ph/rows*.95+'px '+COND;x.fillText(wd.substr(i*2,2),u*3,(i+1)*ph/rows*.96,pw*.62)}
   x.fillStyle=acc===MZA[0]?ink:'#111';x.beginPath();x.arc(pw*.8,ph*.5,u*8,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='800 '+u*3.6+'px '+SANS;x.fillText((10+Math.floor(R()*4)*10)+'%',pw*.8,ph*.5,u*14);x.font='400 '+u*1.6+'px '+SANS;x.fillText('OFF',pw*.8,ph*.5+u*3);x.textAlign='left';
-  mzHead(x,C.head,pw*.66,ph*.7,pw*.3,{fam:'800 % '+SANS,up:1,col:'#fff',lines:3,al:'right'})}
+  (x.shadowColor='rgba(0,0,0,.65)',x.shadowBlur=u*2.2,mzHead(x,C.head,pw*.66,ph*.7,pw*.3,{...MK,fam:'800 % '+SANS,up:1,col:'#fff',lines:3,al:'right'}),x.shadowColor='transparent')}
+ else if(T===7){// cover: a full-bleed photo, the masthead, cover lines, the lyric as the main line, a barcode
+  mzPic(x,R,0,0,pw,ph,o.t,{});const g=x.createLinearGradient(0,ph*.4,0,ph);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=g;x.fillRect(0,0,pw,ph);
+  const mc=R()<.5?'#ffffff':acc,mh=mzHead(x,RNMH[Math.floor(R()*RNMH.length)],u*5,u*3,pw-u*10,{fam:'900 % '+DID,col:mc,lines:1,al:'center',max:u*22,maxH:ph*.2});
+  x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=u;for(let i=0;i<2;i++){const yy=u*3+mh+u*6+i*u*8;x.fillStyle=i?mc:'#fff';x.font='800 '+u*2.7+'px '+SANS;x.fillText(mzHeadT(R,RNTK[Math.floor(R()*RNTK.length)]).toUpperCase(),u*5,yy,pw*.44);x.fillStyle='#fff';x.font='400 '+u*1.7+'px '+SER;x.fillText(mzSentT(R,o.t),u*5,yy+u*2.7,pw*.44)}
+  mzHead(x,C.head,u*5,ph*.56,pw*.72,{...MK,fam:'800 % '+SANS,up:1,col:'#fff',lines:Math.min(3,Math.max(1,C.head.split(' ').length)),max:u*12,maxH:ph*.3});x.shadowColor='transparent';
+  x.fillStyle='#fff';x.fillRect(pw-u*18,ph-u*12,u*14,u*9);x.fillStyle='#000';for(let i=0;i<26;i++)if(R()<.6)x.fillRect(pw-u*17+i*u*.46,ph-u*11,u*(R()<.5?.2:.35),u*6)}
  else{// photo grid: a headline across the top, a mosaic of pictures with captions and one highlight box in the accent
-  const hh=Math.min(u*24,mzHead(x,C.head,u*7,u*7,pw*.86,{fam:'800 % '+SANS,up:1,col:ink,cond:.9,lines:2,max:u*11})),t0=u*7+hh+u*2;x.fillStyle=acc;x.fillRect(u*7,t0,u*12,u*.8);const Y0=t0+u*4;
+  const hh=Math.min(u*24,mzHead(x,C.head,u*7,u*7,pw*.86,{...MK,fam:'800 % '+SANS,up:1,col:ink,cond:.9,lines:2,max:u*11})),t0=u*7+hh+u*2;x.fillStyle=acc;x.fillRect(u*7,t0,u*12,u*.8);const Y0=t0+u*4;
   const g=[[u*7,Y0,pw*.5,ph*.3],[pw*.6,Y0,pw*.33,ph*.145],[pw*.6,Y0+ph*.155,pw*.33,ph*.145],[u*7,Y0+u*4+ph*.3,pw*.32,ph*.2]],bw=R()<.5;g.forEach(([X,Y,w,h])=>mzPic(x,R,X,Y,w,h,o.t,{bw}));
   mzCap(x,C.cap,u*7,Y0+u*.8+ph*.3,pw*.5,u,ink);const by=Y0+u*4+ph*.3;mzBox(x,C.quote,pw*.42,by,pw*.51,{sz:u*2.4,fill:acc,col:acc===MZA[0]?ink:'#fff'});
   body([{x:pw*.42,y:by+u*16,w:pw*.24,h:ph-by-u*24},{x:pw*.69,y:by+u*16,w:pw*.24,h:ph-by-u*24}],5,1,0,0);mzFolio(x,pw,ph,u,60+Math.floor(R()*40),name,acc,ink,R)}}
@@ -3543,7 +3549,7 @@ function rnMag(R,pw,ph,kind,o){o=o||{t:'life',old:0,col:null};const c=rnCv(pw,ph
  // gloss, a soft page curl at one edge and the odd crease
  let g=x.createLinearGradient(0,0,pw,ph);const gp=.2+R()*.5;g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(gp,'rgba(255,255,255,'+(o.old?.03:.13)+')');g.addColorStop(Math.min(1,gp+.12),'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,pw,ph);
  g=x.createLinearGradient(0,0,pw*.08,0);g.addColorStop(0,'rgba(0,0,0,.18)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,pw*.08,ph);
- if(R()<.6)rnCrease(x,R,pw,ph,.8,1+Math.floor(R()*2));
+
  // holes where letters were cut out
  if(R()<.55){x.globalCompositeOperation='destination-out';const n=2+Math.floor(R()*5);for(let i=0;i<n;i++){const hw=u*(4+R()*7),hh=u*(5+R()*6),hx=u*8+R()*(pw-u*16-hw),hy=u*10+R()*(ph-u*20-hh);x.save();x.translate(hx+hw/2,hy+hh/2);x.rotate((R()-.5)*.25);x.fillRect(-hw/2,-hh/2,hw,hh);x.restore()}x.globalCompositeOperation='source-over'}
  return c}
@@ -3608,8 +3614,7 @@ function rnNote(R,w,h,v,holes){const c=rnCv(w,h),x=c.getContext('2d'),sp=Math.ma
  if(v!==3){x.strokeStyle='rgba(215,60,80,.55)';x.beginPath();x.moveTo(ml,0);x.lineTo(ml,h);x.stroke();if(v===1){x.beginPath();x.moveTo(ml+x.lineWidth*3,0);x.lineTo(ml+x.lineWidth*3,h);x.stroke()}}
  // grain, then two folds and a few creases
  x.globalAlpha=.05;for(let i=0;i<w*h/1100;i++){x.fillStyle=R()<.5?'#000':'#fff';x.fillRect(R()*w,R()*h,1.4,1.4)}x.globalAlpha=1;
- [1/3,2/3].forEach(f=>{const y=h*f,g=x.createLinearGradient(0,y-h*.06,0,y+h*.06);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.48,'rgba(0,0,0,.09)');g.addColorStop(.5,'rgba(255,255,255,.5)');g.addColorStop(.52,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,y-h*.06,w,h*.12)});
- rnCrease(x,R,w,h,.55,3+Math.floor(R()*4));
+ if(R()<.75)rnFolds(x,w,h,R()<.5);rnPaperize(x,R,w,h,.62);
  x.globalCompositeOperation='destination-out';
  if(v===0&&holes){const r=Math.max(3,h*.022);[.17,.5,.83].forEach(f=>{x.beginPath();x.arc(w*.04,h*f,r,0,7);x.fill()})}
  if(v===2){// torn from the spiral: a ragged strip down the left, with the bits left by the wire holes
@@ -3617,27 +3622,6 @@ function rnNote(R,w,h,v,holes){const c=rnCv(w,h),x=c.getContext('2d'),sp=Math.ma
   for(let y2=sp*.6;y2<h;y2+=sp*.62){x.beginPath();x.ellipse(w*.03,y2,Math.max(2,h*.009),Math.max(3,h*.016),0,0,7);x.fill()}}
  if(v===1){x.globalCompositeOperation='source-over';x.fillStyle='rgba(160,30,30,.85)';x.fillRect(0,0,w,Math.max(3,h*.012))}
  x.globalCompositeOperation='source-over';return c}
-function rnBake(W,H,sd){const c=rnCv(W,H),x=c.getContext('2d'),R=wkR(sd),u=Math.min(W,H)/100;rnWood(x,R,W,H);
- const nw=W*.72,nh=H*.74,nr=(R()-.5)*.05,mags=[],n=4+Math.floor(R()*3);
- for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R()*.6,pw=W*(.24+R()*.08),ph=pw*1.3,spread=R()<.35,pk=rnPick(R),k=pk.k,po=pk.o;
-  mags.push({a,pw,ph,spread,k,po,over:i<1&&R()<.6,cx:W/2+Math.cos(a)*W*(.36+R()*.12),cy:H/2+Math.sin(a)*H*(.4+R()*.12),rot:(R()-.5)*.9})}
- const drawMag=m=>{const p1=rnMag(R,m.pw,m.ph,m.k,m.po),p2=m.spread?rnMag(R,m.pw,m.ph,R()<.6?0:m.k===5?0:m.k,m.po):null;x.save();x.translate(m.cx,m.cy);x.rotate(m.rot);x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=u*2;x.shadowOffsetX=u*.6;x.shadowOffsetY=u*.9;
-  if(p2){x.drawImage(p2,-m.pw,-m.ph/2);x.drawImage(p1,0,-m.ph/2);x.shadowColor='transparent';const g=x.createLinearGradient(-m.pw*.06,0,m.pw*.06,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-m.pw*.06,-m.ph/2,m.pw*.12,m.ph)}
-  else x.drawImage(p1,-m.pw/2,-m.ph/2);x.restore()};
- mags.filter(m=>!m.over).forEach(drawMag);
- // the note: off-white sheet, folded in three, crumpled a little, with grain
- {const nc=rnNote(R,nw,nh,Math.floor(R()*4),1);x.save();x.translate(W/2,H/2);x.rotate(nr);x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=u*2.4;x.shadowOffsetX=u*.5;x.shadowOffsetY=u*1;x.drawImage(nc,-nw/2,-nh/2);x.restore()}
- mags.filter(m=>m.over).forEach(m=>{/* on top of the note only at a corner: a single page whose own corner just reaches over the sheet */m.spread=false;m.pw*=.85;m.ph=m.pw*1.3;const sx=R()<.5?-1:1,sy=R()<.5?-1:1,r=Math.hypot(m.pw,m.ph)/2;m.cx=W/2+sx*(nw/2+r*.62);m.cy=H/2+sy*(nh/2+r*.5);drawMag(m)});
- // loose letters on the desk and the magazines, then sometimes scissors
- const lz=3+Math.floor(R()*6);for(let i=0;i<lz;i++){const a=R()*Math.PI*2,q=rnQ(x,R,'ABCDEFGHIJKLMNOPRSTUVWYabcdeghkmnorstuwy'[Math.floor(R()*40)],u*(4+R()*4),1);rnScrap(x,q,W/2+Math.cos(a)*W*(.4+R()*.1),H/2+Math.sin(a)*H*(.42+R()*.08),(R()-.5)*1.6)}
- if(R()<.4){const a=R()*Math.PI*2;rnScis(x,R,W/2+Math.cos(a)*W*.38,H/2+Math.sin(a)*H*.4,Math.min(W,H)*.34,R()*Math.PI*2)}
- // the lamp: warm light from one corner, falling off into the room
- const lx=R()<.5?W*.15:W*.85,g=x.createRadialGradient(lx,H*.1,0,W/2,H/2,Math.hypot(W,H)*.65);g.addColorStop(0,'rgba(255,230,180,.16)');g.addColorStop(.6,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,W,H);
- return{c,nw,nh}}
-function rnDesk(W,H,ln){if(!RNPKL.st)rnPack();const pn=Object.values(RNPK).reduce((a,v)=>a+v.length,0),k=W+'x'+H+':'+ln+':'+((S.wiki.rn||{}).wd??4)+':'+RNPH.length+'/'+RNPG.length+'/'+pn;let d=RNDK.get(k);if(!d){d=rnBake(W,H,((ln+3)*40503+977)>>>0);RNDK.set(k,d);while(RNDK.size>3)RNDK.delete(RNDK.keys().next().value)}
- // bake the next line while the browser is idle, so the cut to it doesn't wait
- const nk=W+'x'+H+':'+(ln+1)+':'+((S.wiki.rn||{}).wd??4)+':'+RNPH.length+'/'+RNPG.length+'/'+pn;if(!RNDK.has(nk)&&!rnDesk.q){rnDesk.q=1;const go=()=>{rnDesk.q=0;if(!RNDK.has(nk)){RNDK.set(nk,rnBake(W,H,((ln+4)*40503+977)>>>0));while(RNDK.size>3)RNDK.delete(RNDK.keys().next().value)}};
-  window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,120)}return d}
 // one letter's scrap: its typeface, paper and ink, tilt, torn edges (white paper core showing) and the odd crease
 function rnQ(x,R1,c,sz,up){const f=RNF[Math.floor(R1()*RNF.length)],pp=RNP[Math.floor(R1()*RNP.length)],ch=up?c.toUpperCase():c.toLowerCase(),s=sz*(.78+R1()*.45),font=(f[2]?f[2]+' ':'')+f[1]+' '+Math.round(s)+'px '+f[0];
  x.font=font;const m=x.measureText(ch),cw=Math.max(m.width,s*.3),pad=s*(.1+R1()*.12);
@@ -3669,14 +3653,109 @@ function rnScrap(x,q,cx,cy,rot){const R=wkR(q.sd),hw=q.w/2,hh=q.h/2,c=q.cut,P=[[
  x.restore();
  // ink and paper texture over the whole scrap
  x.save();path(outer);x.clip();x.globalAlpha=.1;x.fillStyle=PT.nz;x.fillRect(-hw,-hh,q.w,q.h);x.restore();
- if(cr){x.save();path(outer);x.clip();x.translate(-hw,-hh);rnCrease(x,R,q.w,q.h,.9,1);x.restore()}
+ if(cr){x.save();path(outer);x.clip();x.translate(-hw,-hh);rnPaperize(x,R,q.w,q.h,.8,.22);x.restore()}
  x.restore()}
+// ---- paper relief: creases and crumples like the Scripture paper, generated once (512 px, tiles seamlessly) and laid over any sheet with
+// an overlay blend at a new offset, angle and scale each time, so no two sheets crease alike. Grey 128 leaves the paper as it is; lighter and
+// darker are the lit and shaded sides of each crease.
+let RNRF=null;
+function rnRelief(){if(RNRF)return RNRF;const N=512,h=new Float32Array(N*N);
+ const oct=[[2,.5,0],[4,.33,.37],[8,.17,.71]];// cycles per tile, weight, offset
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(const[m,a,o]of oct){const n=rnVN(x*m/2+o*97,y*m/2+o*53);v+=a*(1-Math.abs(2*n-1))}h[y*N+x]=v}
+ const c=rnCv(N,N),X=c.getContext('2d'),im=X.createImageData(N,N),D=im.data;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const xl=h[y*N+((x+N-1)&511)],xr=h[y*N+((x+1)&511)],yu=h[((y+N-1)&511)*N+x],yd=h[((y+1)&511)*N+x];
+  const s=(xl-xr)*.8+(yu-yd)*1.1,g=Math.max(0,Math.min(255,128+s*1100)),o=(y*N+x)*4;D[o]=D[o+1]=D[o+2]=g;D[o+3]=255}
+ X.putImageData(im,0,0);return RNRF=c}
+function rnPaperize(x,R,w,h,amt,scale){const P=x.createPattern(rnRelief(),'repeat');if(P&&P.setTransform&&typeof DOMMatrix==='function')P.setTransform(new DOMMatrix().translate(R()*512,R()*512).rotate(R()*360).scale(scale||Math.max(.5,Math.max(w,h)/520)));
+ x.save();x.globalCompositeOperation='overlay';x.globalAlpha=amt;x.fillStyle=P;x.fillRect(0,0,w,h);x.restore()}
+// a sheet folded in three: the middle panel tilts away from the lamp, each fold a soft ridge with a lit and a shaded side
+function rnFolds(x,w,h,dir){[1/3,2/3].forEach((f,i)=>{const y=h*f,g=x.createLinearGradient(0,y-h*.025,0,y+h*.025);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.46,'rgba(0,0,0,'+(i?.07:.1)+')');g.addColorStop(.5,'rgba(255,255,255,.35)');g.addColorStop(.56,'rgba(0,0,0,.04)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,y-h*.025,w,h*.05)});
+ x.fillStyle='rgba(0,0,0,'+(dir?.045:.03)+')';x.fillRect(0,h/3,w,h/3)}
+
+// ---- words for the pages: each topic has its own people, places, things and verbs, so an article about cars talks about engines and the
+// track, and one about space talks about orbits and the crew. Sentences come from a few dozen patterns; with the vocabulary and the seeds
+// the combinations run to millions, so pages read differently cut after cut.
+const MZV={
+ sci:{n:['rocket','telescope','laboratory','satellite','experiment','orbit','signal','mission','discovery','launch'],a:['distant','quiet','bold','impossible','bright','cold','careful'],p:['engineers','astronomers','researchers','the crew','scientists'],pl:['the launch pad','deep space','the control room','the observatory','the Moon'],v:['tracked','launched','measured','mapped','tested'],x:['curiosity','precision','patience','wonder']},
+ auto:{n:['engine','coupe','roadster','pit stop','chassis','race','sedan','garage','gearbox'],a:['fast','gleaming','restored','roaring','low','vintage','hand-built'],p:['drivers','mechanics','the pit crew','collectors','racers'],pl:['the track','the open road','the garage','the paddock','the coast road'],v:['rebuilt','raced','polished','tuned','restored'],x:['speed','craft','freedom','nerve']},
+ pol:{n:['vote','council','campaign','debate','ballot','speech','budget'],a:['close','heated','long','quiet','historic','narrow'],p:['voters','delegates','organisers','neighbours','the council'],pl:['city hall','the capital','the town square','the chamber'],v:['debated','counted','argued','signed','delayed'],x:['trust','change','the future','compromise']},
+ news:{n:['storm','bridge','market','strike','festival','stadium','flood','rescue'],a:['sudden','long-awaited','record','late-night','unexpected'],p:['residents','commuters','crews','officials','witnesses'],pl:['downtown','the harbour','the east side','the coast','the old quarter'],v:['reopened','cleared','gathered','rebuilt','reported'],x:['recovery','patience','momentum','relief']},
+ life:{n:['kitchen','garden','weekend','home','café','table','balcony'],a:['slow','sunlit','simple','cosy','bright','unhurried'],p:['families','neighbours','hosts','friends'],pl:['the countryside','the city','the coast','the back garden'],v:['shared','planted','cooked','restored','painted'],x:['rest','ritual','comfort','home']},
+ fash:{n:['collection','coat','silhouette','runway','fabric','tailoring','palette','jacket'],a:['sharp','bold','soft','tailored','vivid','minimal','oversized'],p:['designers','stylists','models','editors'],pl:['Paris','the runway','the atelier','the street','Milan'],v:['cut','styled','layered','draped','tailored'],x:['confidence','colour','attitude','ease']},
+ model:{n:['portrait','shoot','campaign','casting','lens','pose','close-up'],a:['striking','candid','quiet','luminous','fearless','unguarded'],p:['photographers','models','the crew','stylists'],pl:['the studio','the set','backstage','the beach'],v:['shot','posed','framed','lit','cast'],x:['presence','light','trust','stillness']},
+ money:{n:['market','deal','startup','budget','portfolio','rate','ledger','fund'],a:['steady','risky','quiet','bullish','lean','cautious'],p:['investors','founders','traders','savers'],pl:['the trading floor','the boardroom','Main Street','the exchange'],v:['invested','signed','traded','saved','priced'],x:['risk','value','growth','timing']},
+ food:{n:['roast','menu','kitchen','feast','bakery','recipe','harvest','supper'],a:['slow','smoky','fresh','golden','rich','seasonal'],p:['chefs','bakers','diners','growers'],pl:['the market','the kitchen','the farm','the night market'],v:['cooked','baked','served','plated','foraged'],x:['flavour','tradition','generosity','salt']},
+ nature:{n:['forest','river','valley','wildlife','canopy','herd','coastline','cub'],a:['wild','ancient','quiet','endangered','vast','shy'],p:['rangers','biologists','keepers','hikers'],pl:['the valley','the reserve','the rainforest','the zoo','the gorge'],v:['tracked','protected','counted','watched','released'],x:['patience','balance','survival','wonder']},
+ music:{n:['record','guitar','chorus','tour','studio','stage','setlist','single'],a:['loud','raw','late','electric','soulful','stripped-back'],p:['musicians','fans','producers','the band'],pl:['the studio','the stage','the club','the road'],v:['recorded','played','mixed','toured','wrote'],x:['rhythm','feeling','noise','soul']},
+ night:{n:['club','party','skyline','bar','crowd','dance floor','after-party'],a:['neon','late','crowded','electric','secret','sweaty'],p:['dancers','bartenders','regulars','the crowd'],pl:['downtown','the rooftop','the club','the alley'],v:['danced','mixed','lit','gathered','closed'],x:['energy','freedom','the night','release']},
+ art:{n:['painting','gallery','portrait','sculpture','collection','canvas','weathervane'],a:['luminous','forgotten','bold','delicate','restored','hand-carved'],p:['curators','painters','collectors','visitors'],pl:['the museum','the gallery','the studio','the archive'],v:['painted','restored','hung','catalogued','carved'],x:['beauty','memory','craft','light']},
+ history:{n:['archive','expedition','photograph','century','invention','voyage','era','flight'],a:['forgotten','early','famous','remarkable','lost','first'],p:['historians','archivists','pioneers','explorers'],pl:['the archive','the frontier','the old town','the museum'],v:['recorded','discovered','preserved','mapped','flew'],x:['memory','courage','progress','change']}};
+const MZS=['{P} {v} the {a} {n} in {pl}.','Nobody expected the {n} to matter this much.','By {t}, {p} had {v} every {n} in {pl}.','It is a {a} {n}, and {p} know it.','{Pl} has never seen a {n} quite like this one.','The {n} is {a}, {a2} and impossible to ignore.','What began as a {a} {n} became the talk of {pl}.','For {p}, the {n} has always been about {x}.','{N} years on, the {n} still draws {p} to {pl}.','“We only wanted something {a},” says one of the {p}.','Ask {p} about the {n} and they talk about {x}.','There is no {n} without {x}, and {p} learned that early.','In {pl}, the {a} {n} arrived without warning.','The {n2} came later; first came the {n}.','Some {p} call it {x}; others call it luck.','On a {a} morning, {p} {v} the {n} one last time.','The {a} {n} is back, and {pl} is paying attention.','Every {n} tells a story, and this one is about {x}.','{P} still remember the {n}: {a}, {a2}, unforgettable.','It took {N} years, {N2} {p} and one {a} {n}.'];
+const MZH=['The {A} {N}','Inside the {N}','{Pl}, {A}','Why {P} Love the {N}','The Return of the {N}','{K} {N}s Worth Knowing','How the {N} Changed {Pl}','A {A} Year for {P}','The {N} Issue','Notes on {X}','{A}, {A2}, {N}','The Last {N}','After the {N}'];
+const mzCap1=s=>s.replace(/(^|[.!?]\s+|“)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const mzTitle=s=>s.replace(/\b([a-z])(\w*)/g,(m,a,b,i)=>(i>0&&/^(the|of|and|a|in|on|for|to|at)$/.test(a+b))?a+b:a.toUpperCase()+b);
+function mzFill(R,t,pat){const V=MZV[t]||MZV.life,pk=a=>a[Math.floor(R()*a.length)];const n=pk(V.n);let n2=pk(V.n);if(n2===n)n2=pk(V.n);const a=pk(V.a);let a2=pk(V.a);if(a2===a)a2=pk(V.a);
+ const map={n,n2,a,a2,p:pk(V.p),pl:pk(V.pl),v:pk(V.v),x:pk(V.x),t:pk(['dawn','noon','midnight','the weekend','spring','the last day']),N:String(2+Math.floor(R()*48)),N2:String(3+Math.floor(R()*40)),K:String(3+Math.floor(R()*9))};
+ return pat.replace(/\{(\w+?)(2)?\}/g,(m,k,two)=>{const lk=k.toLowerCase()+(two||''),v=map[lk]!==undefined?map[lk]:map[k.toLowerCase()];if(v===undefined)return m;return k[0]===k[0].toUpperCase()&&isNaN(v)?v.charAt(0).toUpperCase()+v.slice(1):v})}
+function mzSentT(R,t){return mzCap1(mzFill(R,t,MZS[Math.floor(R()*MZS.length)]))}
+function mzHeadT(R,t){return R()<.45&&RNT[t]?RNT[t][1][Math.floor(R()*RNT[t][1].length)]:mzTitle(mzFill(R,t,MZH[Math.floor(R()*MZH.length)]))}
+function mzParasT(R,n,sub,t,lyr){const P=[];for(let i=0;i<n;i++){if(sub&&i>1&&R()<.22)P.push({h:mzTitle(mzFill(R,t,['The {n}','On {x}','In {pl}','The {a} part','What {p} say'][Math.floor(R()*5)]))});let s='';const k=2+Math.floor(R()*4);
+  for(let j=0;j<k;j++){let q=mzSentT(R,t);if(lyr&&lyr.length&&R()<.3){const w=lyr[Math.floor(R()*lyr.length)];q=q.replace(/\b(the) (\w+)/,'$1 '+w)}s+=(j?' ':'')+q}P.push({p:s})}return P}
+
+// ---- Ransom › Desk, cut by cut: the table and the note stay for the line; the magazines, how they lie, the loose letters and the scissors
+// change on every cut. Pages come from a rotating set made ahead while the browser is idle, so a cut only arranges and draws them.
+const RNPL={k:'',pages:[],q:0};
+function rnPoolPage(pw,ph,sd){const R=wkR(sd),pk=rnPick(R),spread=R()<.35,p1=rnMag(R,pw,ph,pk.k,pk.o),p2=spread?rnMag(R,pw,ph,pk.k===5||pk.k===3?0:pk.k,pk.o):null,W=spread?pw*2:pw,c=rnCv(W,ph),x=c.getContext('2d');
+ if(p2){x.drawImage(p2,0,0);x.drawImage(p1,pw,0);const g=x.createLinearGradient(pw*.9,0,pw*1.1,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.32)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(pw*.9,0,pw*.2,ph)}else x.drawImage(p1,0,0);
+ rnPaperize(x,R,W,ph,pk.o.old?.38:.2);
+ // a page torn out of its magazine: one ragged edge, the white core of the paper showing along it
+ const torn=!spread&&R()<.35;if(torn){const e=R()<.5;x.globalCompositeOperation='destination-in';x.beginPath();x.moveTo(e?pw*.03:0,0);x.lineTo(e?pw:pw*.97,0);let y=0;
+  if(e){x.lineTo(pw,ph);x.lineTo(pw*.03,ph);while(y<ph){x.lineTo(pw*(.005+R()*.03),ph-y);y+=ph*(.01+R()*.025)}}else{while(y<ph){x.lineTo(pw*(.97+R()*.025),y);y+=ph*(.01+R()*.025)}x.lineTo(pw*.97,ph);x.lineTo(0,ph);x.lineTo(0,0)}
+  x.closePath();x.fill();x.globalCompositeOperation='source-over'}
+ return{c,w:W,h:ph,mag:!torn,old:pk.o.old}}
+function rnPoolFill(pw,ph,n,base){for(let i=0;i<n;i++){RNPL.pages.push(rnPoolPage(pw,ph,(base+RNPL.pages.length*7919+i*104729)>>>0));if(RNPL.pages.length>18)RNPL.pages.shift()}}
+function rnPool(W,H,seed){const pw=Math.round(W*.27),ph=Math.round(pw*1.3),k=pw+'x'+ph+':'+Object.values(RNPK).reduce((a,v)=>a+v.length,0)+':'+RNPH.length+'/'+RNPG.length;
+ if(RNPL.k!==k){RNPL.k=k;RNPL.pages=[]}if(RNPL.pages.length<8)rnPoolFill(pw,ph,8-RNPL.pages.length,seed);
+ // keep the set moving: two fresh pages after each cut, made while the browser is idle
+ if(!RNPL.q){RNPL.q=1;const go=()=>{RNPL.q=0;if(RNPL.k===k)rnPoolFill(pw,ph,2,(seed*31+RNPL.pages.length)>>>0)};window.requestIdleCallback?requestIdleCallback(go,{timeout:800}):setTimeout(go,60)}return{pw,ph}}
+const RNNT=new Map();
+function rnNoteFor(W,H,ln){const k=W+'x'+H+':'+ln;let n=RNNT.get(k);if(n)return n;const R=wkR(((ln+3)*40503+977)>>>0),nw=W*.72,nh=H*.74,v=Math.floor(R()*4),c=rnNote(R,nw,nh,v,1);
+ n={c,nw,nh,rot:(R()-.5)*.05,wood:(S.wiki.rn&&S.wiki.rn.wd<4)?S.wiki.rn.wd:Math.floor(R()*4),lx:R()<.5?.15:.85};RNNT.set(k,n);while(RNNT.size>3)RNNT.delete(RNNT.keys().next().value);return n}
+function rnDeskCut(x,W,H,ln,seed){if(!RNPKL.st)rnPack();const N=rnNoteFor(W,H,ln),R=wkR((seed^0x51f15e)>>>0),u=Math.min(W,H)/100,{pw,ph}=rnPool(W,H,seed),P=RNPL.pages;
+ x.drawImage(rnWoodTex(N.wood,W,H),0,0);
+ const order=P.map((p,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(a=>P[a[1]]),n=Math.min(order.length,4+Math.floor(R()*3)),shadow=(b)=>{x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=u*b;x.shadowOffsetX=u*.5;x.shadowOffsetY=u*.8};
+ const put=(p,cx,cy,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot);if(p.mag){x.fillStyle='#dcd7cc';x.fillRect(-p.w/2+u*.35,-p.h/2+u*.45,p.w,p.h);x.fillStyle='#ebe7de';x.fillRect(-p.w/2+u*.18,-p.h/2+u*.22,p.w,p.h)}
+  shadow(1.8);x.drawImage(p.c,-p.w/2,-p.h/2);x.restore()};
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R()*.7;put(order[i],W/2+Math.cos(a)*W*(.34+R()*.12),H/2+Math.sin(a)*H*(.36+R()*.14),(R()-.5)*.9)}
+ x.save();x.translate(W/2,H/2);x.rotate(N.rot);shadow(2.2);x.drawImage(N.c,-N.nw/2,-N.nh/2);x.restore();
+ // one page over a corner of the note
+ if(order.length>n&&R()<.55){const p=order[n],sx=R()<.5?-1:1,sy=R()<.5?-1:1,r=Math.hypot(p.w,p.h)/2;put(p,W/2+sx*(N.nw/2+r*.6),H/2+sy*(N.nh/2+r*.45),(R()-.5)*.8)}
+ const lz=3+Math.floor(R()*6);for(let i=0;i<lz;i++){const a=R()*Math.PI*2,q=rnQ(x,R,'ABCDEFGHIJKLMNOPRSTUVWYabcdeghkmnorstuwy'[Math.floor(R()*40)],u*(4+R()*4),1);rnScrap(x,q,W/2+Math.cos(a)*W*(.4+R()*.1),H/2+Math.sin(a)*H*(.42+R()*.08),(R()-.5)*1.6)}
+ if(R()<.4){const a=R()*Math.PI*2;rnScis(x,R,W/2+Math.cos(a)*W*.38,H/2+Math.sin(a)*H*.4,Math.min(W,H)*.34,R()*Math.PI*2)}
+ const lx=W*N.lx,g=x.createRadialGradient(lx,H*.1,0,W/2,H/2,Math.hypot(W,H)*.65);g.addColorStop(0,'rgba(255,230,180,.14)');g.addColorStop(.6,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ return N}
+
+// ================= Lyrics › Magazine look: a full magazine page on every cut, set from the lyrics =================
+// Each cut picks a topic, a layout and photos, writes the article in that topic's words and sets the line so far as the headline (or cover
+// line, or pull quote) with the sung word highlighted in the marker colour. Seeds come from the word and the cut, so pages don't repeat.
+const mgOn=()=>!!(S.wiki&&S.wiki.lk===3);
+function mgPage(L,W,H,w,seed,z,slot){const o=WKL[L.id],x=o.x,R=wkR(seed^0x6d61),mg=S.wiki.mg||{era:1};x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+ let ws=[[w.w,w.i]];if(w.i>=0&&LYR.w[w.i]){const ln=LYR.w[w.i].ln,a=[];for(let j=w.i;j>=0&&LYR.w[j].ln===ln;j--)if(!LYR.w[j].sk)a.unshift([lyrClean(LYR.w[j].w),j]);ws=a.slice(-7)}
+ const words=ws.map(q=>q[0]).filter(Boolean),head=words.join(' ')||w.w||'',wp=RNTK.filter(k=>RNPK[k]&&RNPK[k].length),t=(wp.length&&R()<.7?wp:RNTK)[Math.floor(R()*(wp.length&&R()<.7?wp:RNTK).length)]||'life';
+ const old=mg.era===2||(mg.era===1&&R()<.2),tp=Math.floor(R()*8);
+ mzPage(x,R,W,H,{t,c:{head,mk:words.length-1,mkc:S.wiki.mk||'#fff200',z,lyr:words},acc:old?'#8a3b1e':null},tp);
+ if(old){rnAge(x,0,0,W,H,null);x.save();x.globalCompositeOperation='multiply';x.fillStyle='rgba(236,218,176,.5)';x.fillRect(0,0,W,H);x.restore()}
+ rnPaperize(x,R,W,H,old?.26:.09,Math.max(W,H)/480);x.textAlign='left';x.textBaseline='alphabetic'}
+function mgTab(el){const mg=S.wiki.mg;const r=mk('div','krow'),h=mk('b');h.textContent='Era';const g=mk('span','seg');
+ [[0,'Modern'],[1,'Mixed'],[2,'Vintage']].forEach(([v,n])=>{const b=mk('button');b.type='button';b.textContent=n;const on=mg.era===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{mg.era=v;refreshMod('mVars')};g.appendChild(b)});r.append(h,g);el.appendChild(r);
+ ['wk_zoom','wk_cut'].forEach(k=>el.appendChild(varRow(k)));el.appendChild(varRow('wk_drift'));wkShake(el);el.appendChild(varRow('wk_shs'));
+ hint(el,'Magazine: every cut is a new magazine page (a new topic, layout, photos and article) with the line so far set as its headline and the sung word highlighted in the marker colour (set it on the Encyclopedia look). Photos come from the magazine pack, or your own via Ransom › Desk › Add scans and photos. Text size, cut speed, drift and shake work as on the other looks.')}
 function rnPage(L,W,H,w,seed,z,slot){const o=WKL[L.id],x=o.x,rn=S.wiki.rn||{bg:4,cs:0,sc:1},bg=rn.bg|0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
  const ln=w.i>=0&&LYR.w[w.i]?LYR.w[w.i].ln:0;let box=[W*.86,H*.9];
- if(bg===4){const dk=rnDesk(W,H,ln);x.drawImage(dk.c,0,0);box=[dk.nw*.9,dk.nh*.86]}
+ if(bg===4){const dk=rnDeskCut(x,W,H,ln,seed);box=[dk.nw*.9,dk.nh*.86]}
  else if(bg===2){x.drawImage(rnNote(wkR(seed^0x77),W,H,[0,1,3][((ln%3)+3)%3],0),0,0);box=[W*.8,H*.84]}
  else if(bg!==3){x.fillStyle=bg===1?'#0c0c0c':'#d8cdb4';x.fillRect(0,0,W,H);const R0=wkR(seed^0x9e37);/* paper grain and a few creases */
-  x.globalAlpha=bg===1?.05:.07;for(let i=0;i<700;i++){x.fillStyle=R0()<.5?'#000':'#fff';x.fillRect(R0()*W,R0()*H,1.5,1.5)}x.globalAlpha=1;rnCrease(x,wkR(seed^0x51ed),W,H,bg===1?.25:.6,3)}
+  x.globalAlpha=bg===1?.05:.07;for(let i=0;i<700;i++){x.fillStyle=R0()<.5?'#000':'#fff';x.fillRect(R0()*W,R0()*H,1.5,1.5)}x.globalAlpha=1;rnPaperize(x,wkR(seed^0x51ed),W,H,bg===1?.3:.55)}
  // the words of the current line up to the sung one (or just the stand-in word)
  let ws=[w.w];if(w.i>=0&&LYR.w[w.i]){const a=[];for(let j=w.i;j>=0&&LYR.w[j].ln===ln;j--)if(!LYR.w[j].sk)a.unshift([lyrClean(LYR.w[j].w),j]);ws=a.slice(-9);}else ws=[[w.w,w.i]];
  const base=Math.min(W,H)*.13*z,gap=base*.42,mxW=box[0],items=ws.map(([t,j],k)=>{const last=k===ws.length-1,R1=wkR(((j+11)*2654435761)>>>0),sz=base*(last?1.18:1);
@@ -3850,8 +3929,8 @@ function scTab(el){const sc=S.wiki.sc;const segRow=(lab,opts,get,set,tip)=>{cons
  if((sc.v||0)===1)el.appendChild(varRow('sc_rip'));
  ['wk_zoom','sc_wsz','wk_cut','sc_ini','sc_inv','sc_camt','sc_bden','sc_subj','sc_shim','sc_age','sc_bleed'].forEach(k=>el.appendChild(varRow(k)))}
 function scLook(el){const w=S.wiki,r=mk('div','krow'),h=mk('b');h.textContent='Page look';const g=mk('span','seg');
- [[0,'Encyclopedia'],[1,'Scripture'],[2,'Ransom']].forEach(([v,n])=>{const b=mk('button');b.type='button';b.textContent=n;const on=(w.lk||0)===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{w.lk=v;if(v===1)scFont();refreshMod('mVars')};g.appendChild(b)});
- r.title='Encyclopedia: Wikipedia-style pages with the word marked. Scripture: an illuminated manuscript page with the word in gold leaf. Ransom: the line so far in letters cut from magazines';r.append(h,g);el.appendChild(r)}
+ [[0,'Encyclopedia'],[1,'Scripture'],[2,'Ransom'],[3,'Magazine']].forEach(([v,n])=>{const b=mk('button');b.type='button';b.textContent=n;const on=(w.lk||0)===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{w.lk=v;if(v===1)scFont();refreshMod('mVars')};g.appendChild(b)});
+ r.title='Encyclopedia: Wikipedia-style pages with the word marked. Scripture: an illuminated manuscript page with the word in gold leaf. Ransom: the line so far in letters cut from magazines. Magazine: a new magazine page on every cut, with the line as its headline';r.append(h,g);el.appendChild(r)}
 
 // ---- Variable Matrix › Wiki ----
 function rnTab(el){const rn=S.wiki.rn;const seg=(lab,opts,get,set,tip)=>{const r=mk('div','krow'),h=mk('b');h.textContent=lab;const g=mk('span','seg');if(tip)r.title=tip;
@@ -3867,7 +3946,7 @@ function rnTab(el){const rn=S.wiki.rn;const seg=(lab,opts,get,set,tip)=>{const r
  seg('Letters',[[0,'Mixed case'],[1,'Capitals']],()=>rn.cs,v=>rn.cs=v);
  ['wk_zoom','wk_cut'].forEach(k=>el.appendChild(varRow(k)));el.appendChild(varRow('wk_drift'));wkShake(el);el.appendChild(varRow('wk_shs'));
  hint(el,'Ransom: each sung word is pasted after the ones before it in its line, every letter cut from a different magazine page, some with torn edges or creases. On Desk the note lies among the magazines it was cut from; the letters always sit on top and are shrunk to stay on the note. A letter keeps its look while its word is on the page; each cut only nudges the scraps. Text size, cut speed, drift and shake work as on the other looks.')}
-function wikiTab(el){scLook(el);if(rnOn()){rnTab(el);return}if(scOn()){scTab(el);el.appendChild(varRow('wk_drift'));wkShake(el);el.querySelectorAll('.xyo label').forEach(l=>{if(/^Steps/.test(l.textContent))l.remove()});el.appendChild(varRow('wk_shs'));hint(el,'Scripture: every sung word cuts to an illuminated page with the word in gold leaf, centred. Each cut brings a new page: text, initial, border, painted subjects, colors and paper all change together, in time with the cut speed. Text size sets the size of the lettering, as on the Encyclopedia look. Everything runs on the same tick: with Smoothing off, shake, drift, shimmer and paper all step together on each cut; with Smoothing on they all move smoothly together. Nothing is ever drawn over the main text; ink bleed never touches the gold. Cut speed, text size, drift and shake work as on the Encyclopedia look.');return}const w=S.wiki,box=mk('div','krow');box.id='wkTab';const h=mk('b');h.textContent='Marker color';const sw=mk('div','sw');
+function wikiTab(el){scLook(el);if(rnOn()){rnTab(el);return}if(mgOn()){mgTab(el);return}if(scOn()){scTab(el);el.appendChild(varRow('wk_drift'));wkShake(el);el.querySelectorAll('.xyo label').forEach(l=>{if(/^Steps/.test(l.textContent))l.remove()});el.appendChild(varRow('wk_shs'));hint(el,'Scripture: every sung word cuts to an illuminated page with the word in gold leaf, centred. Each cut brings a new page: text, initial, border, painted subjects, colors and paper all change together, in time with the cut speed. Text size sets the size of the lettering, as on the Encyclopedia look. Everything runs on the same tick: with Smoothing off, shake, drift, shimmer and paper all step together on each cut; with Smoothing on they all move smoothly together. Nothing is ever drawn over the main text; ink bleed never touches the gold. Cut speed, text size, drift and shake work as on the Encyclopedia look.');return}const w=S.wiki,box=mk('div','krow');box.id='wkTab';const h=mk('b');h.textContent='Marker color';const sw=mk('div','sw');
  const opts=[['#fff200','Marker yellow'],['#39ff14','Marker green'],['#ff5ac8','Marker pink'],['#5ce1ff','Marker blue'],['#ff9f1a','Marker orange'],...(TPAL[S.theme]||[]).map(c=>[c,'Theme color']),...S.pal.map(c=>[c,'Palette color'])];
  const seen=new Set();opts.forEach(([c,n])=>{if(seen.has(c.toLowerCase()))return;seen.add(c.toLowerCase());const b=mk('button');b.type='button';b.style.background=c;b.title=n+' · '+c;b.setAttribute('aria-label',n+' '+c);b.classList.toggle('on',w.mk.toLowerCase()===c.toLowerCase());b.onclick=()=>{w.mk=c;refreshMod('mVars');lyrMark()};sw.appendChild(b)});
  const ci=mk('input');ci.type='color';ci.value=w.mk;ci.title='Any color';ci.oninput=()=>{w.mk=ci.value;lyrMark();sw.querySelectorAll('button').forEach(b=>b.classList.remove('on'))};sw.appendChild(ci);box.append(h,sw);el.appendChild(box);
@@ -5535,7 +5614,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.1';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.2';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */
