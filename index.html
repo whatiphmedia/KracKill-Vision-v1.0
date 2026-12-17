@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://huggingface.co/onnx-community/depth-anything-v2-small/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.3.3</title>
+<title>KracKill$ Vision v1.3.4</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -229,7 +229,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.3</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.4</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -272,7 +272,7 @@ if(m.css){var st=document.createElement('style');st.textContent=m.css;document.h
     <div id="lanes"></div>
     <div class="hint">You always hear the original mix. Stem sliders, mute and solo only change what drives the visuals. Drag a lane to loop, drag the ruler to scrub, drop audio here.</div></div></div></section>
   <section class="mod" id="mExp" data-b="1"><div class="in"><div class="mh"><h2>Export Module</h2><i class="hz"></i></div>
-   <div class="mb"><label>File name<span class="row" style="flex-wrap:nowrap"><input id="exLoc" type="text" value="krackill_export" spellcheck="false" aria-label="File name" style="flex:1"></span></label><div class="row wfr" id="wfRow" hidden><span class="wfl">Working folder</span><b id="wfName">Not set yet</b><button id="wfBtn" type="button" title="The folder everything the app saves goes in: exports, stems, lyrics, downloaded models">Choose</button></div>
+   <div class="mb"><label>Title<span class="row" style="flex-wrap:nowrap"><input id="exLoc" type="text" value="" placeholder="the song name" spellcheck="false" aria-label="Title (leave empty for the song name)" title="The first part of the file name. Leave it empty to use the song name" style="flex:1"></span></label><label>Session<span class="row" style="flex-wrap:nowrap"><input id="exSess" type="text" value="" placeholder="numbered automatically" spellcheck="false" aria-label="Session name" title="Goes in every file name saved this session. Leave it empty for a number that counts up each time the app opens" style="flex:1"></span></label><div class="row wfr" id="wfRow" hidden><span class="wfl">Working folder</span><b id="wfName">Not set yet</b><button id="wfBtn" type="button" title="The folder everything the app saves goes in, sorted into exports, stems, lyrics, presets, logs, tools and models">Choose</button></div>
     <div class="g2"><label>Format<select id="exFmt"><option value="mp4">MP4 · H.264 + audio</option><option value="mov">MOV · H.264 + PCM (editors)</option><option value="webp">WebP (animated)</option><option value="gif">GIF</option></select></label><label>Aspect ratio<select id="exAr"></select></label>
      <label>Resolution<select id="exRes"></select></label><label>Frame rate<select id="exFps"></select></label><label title="Average video bitrate. Small ≈ YouTube’s recommended minimum, Standard ≈ YouTube’s own 1080p preset, High = a master for editing. Platforms re-encode anyway; High only helps if you'll edit or grade the file.">Quality<select id="exQ"></select></label><label>Duration (s)<span class="row" style="flex-wrap:nowrap"><button id="exMatch" class="on" aria-label="Match the loop length" title="On: match the loop length, or the whole track when no loop is set. Off: use your own value.">Loop</button><input id="exDur" aria-label="Export duration in seconds" type="number" min="1" max="600" step="0.1" value="10" style="flex:1;width:4em"></span></label><label class="ck" style="align-self:end;min-height:2em">Include grid <input type="checkbox" id="exGrid"></label></div>
     <div class="row"><button id="exRv" aria-pressed="false" title="Also write a DaVinci Resolve timeline (.fcpxml) next to an MP4/MOV export: matching frame rate, resolution and length, the audio, beat markers, and your split stems on their own tracks. In Resolve: File › Import › Timeline.">Import to Resolve</button><button id="exSt" aria-pressed="false" title="Also save the four split stems (vocals, drums, bass, other) as WAV files covering exactly the exported section, named after the video. Split the stems first.">Stems</button></div><div id="exInfo"></div><div class="bar"><i id="exBar"></i></div>
@@ -297,7 +297,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.3.3');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.3.4');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -811,15 +811,21 @@ const SPL_BASE='https://huggingface.co/Best-Practice/spleeter-4stems-onnx/resolv
 const SPL_GH='https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/main/';
 function splSrc(){const a=[];if(/^https?:$/.test(location.protocol))a.push(['this site',new URL('./',location.href).href]);a.push(['the KracKill$ GitHub repository',SPL_GH],['Hugging Face',SPL_BASE]);return a}
 const splOK=async(k,b)=>{try{return b&&b.length===SPL_SHA[k][1]&&await sha256hex(b)===SPL_SHA[k][0]}catch(e){return false}};let splBuf={};
+
+// models/<name> without asking: the working folder if it is set and allowed, the browser's storage on phones; none otherwise
+async function mdlQuiet(p){try{if(wfAble()){if(!E.dir||!WF.ok)return null;let d=E.dir;for(const n of p)d=await d.getDirectoryHandle(n,{create:true});return d}return await mdlDir(p)}catch(e){return null}}
+async function mdlKeepGet(d,nm,ok){if(!d)return null;try{const f=await(await d.getFileHandle(nm)).getFile();if(!f.size)return null;const b=new Uint8Array(await f.arrayBuffer());return await ok(b)?b:null}catch(e){return null}}
+async function mdlKeepPut(d,nm,b){if(!d)return;try{const w=await fsWriter(d,nm);await w.write(b);await w.close();dlog('info','models: kept '+nm+' in '+(d.kkp?'browser storage':'the working folder')+' for next time')}catch(e){dlog('warn','models: could not keep '+nm+' ('+(e&&e.message||e)+')')}}
 async function splBytes(prog){const ks=Object.keys(SPL_SHA),need=[];
  for(const k of ks)if(!splBuf[k])need.push(k);
  const tot=need.reduce((n,k)=>n+SPL_SHA[k][1],0);let got=0;
- for(const k of need){let b=null;const why=[];
+ const kd=await mdlQuiet(['models','spleeter']);
+ for(const k of need){let b=await mdlKeepGet(kd,k+'.fp16.onnx',x=>splOK(k,x));const why=[];if(b){splBuf[k]=b;dlog('info','Spleeter '+k+' model from models/spleeter');continue}
   for(const[nm,base]of splSrc()){let r;try{r=await fetch(base+k+'.fp16.onnx',{referrerPolicy:'no-referrer',cache:'no-store'})}catch(e){why.push(nm+': unreachable'+(CSPV?' (blocked by the security policy)':''));continue}
    if(!r.ok||!r.body){why.push(nm+': HTTP '+r.status);continue}const rd=r.body.getReader(),parts=[];let n=0;
-   try{for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;got+=value.length;prog('Loading the Spleeter models from '+nm+' for this session '+Math.round(Math.min(got,tot)/tot*100)+'% of '+Math.round(tot/1048576)+' MB')}}catch(e){got-=n;why.push(nm+': interrupted');continue}
+   try{for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;got+=value.length;prog('Loading the Spleeter models from '+nm+(kd?' (kept for next time) ':' for this session ')+Math.round(Math.min(got,tot)/tot*100)+'% of '+Math.round(tot/1048576)+' MB')}}catch(e){got-=n;why.push(nm+': interrupted');continue}
    const bb=new Uint8Array(n);let o=0;parts.forEach(p=>{bb.set(p,o);o+=p.length});if(!await splOK(k,bb)){got-=n;why.push(nm+': failed its SHA-256 check');continue}
-   b=bb;dlog('info','Spleeter '+k+' model from '+nm);break}
+   b=bb;dlog('info','Spleeter '+k+' model from '+nm);await mdlKeepPut(kd,k+'.fp16.onnx',bb);break}
   if(!b)throw new Error('the '+k+' model could not be loaded ('+why.join('; ')+'). Use Model files… to load vocals/drums/bass/other.fp16.onnx from your computer.');
   splBuf[k]=b}
  return splBuf}
@@ -885,7 +891,7 @@ try{localStorage.removeItem('wl-falkey')}catch(e){}// clears a key saved by an e
 $('bSplit').onclick=async()=>{if(T.busy){T.cancel=true;splKill('cancelled');return}if(!T.buf||T.sil){$('status').textContent='Load an audio file first';return}
  const b=$('bSplit');T.busy=true;T.cancel=false;b.textContent='Cancel split';b.disabled=false;kkSplitHU();
  const t0=performance.now();let base='';const msg=m=>{base=m;$('status').textContent=m},hb=setInterval(()=>{if(base)$('status').textContent=base+' · '+fmtS((performance.now()-t0)/1000)},1000);
- try{T.st=await splSplit(T.buf,msg);
+ try{T.smn='spleeter';T.st=await splSplit(T.buf,msg);
   msg('Coloring stem waveforms…');T.swv=[];for(const st of T.st)T.swv.push(await rgbWave(st,T.wv&&T.wv.ref));T.ver++;T.drive=true;if(T.on)tplay(tpos());
   base='';$('status').textContent='4 stems ready (Spleeter on your CPU, '+SPL_N+' worker'+(SPL_N>1?'s':'')+', '+fmtS((performance.now()-t0)/1000)+'). They drive the visuals only.'}
  catch(e){T.st=null;base='';$('status').textContent=T.cancel?'Stem split cancelled':'Stem split failed: '+e.message}
@@ -893,11 +899,11 @@ $('bSplit').onclick=async()=>{if(T.busy){T.cancel=true;splKill('cancelled');retu
 const fmtS=s=>s<60?Math.round(s)+' s':Math.floor(s/60)+' min '+String(Math.round(s%60)).padStart(2,'0')+' s';
 $('bDrive').onclick=()=>{T.drive=!T.drive;stemUI()};
 $('bPrevA').onclick=()=>{T.prev=!T.prev;ensureCtx();updGains();stemUI();$('status').textContent=T.prev?(T.st?'Previewing the timeline stem mix. Exports use this mix too (stem volume, mute and solo).':'Previewing timeline output. Split stems to hear stem volume, mute and solo.'):'Hearing the full output'};
-$('bSaveSt').onclick=async()=>{if(!T.st)return;const d=await wfReady();const base=(T.name||'track').replace(/\.[^.]+$/,'').replace(/[^\w\-. ]+/g,'_');
- for(let i=0;i<4;i++){const blob=wavBlob(T.st[i]),nm=base+'_'+STEMS[i][0].toLowerCase()+'.wav';
+$('bSaveSt').onclick=async()=>{if(!T.st)return;const d=wfAble()?await wfSub('stems',kkSong()):null,st=kkStamp();
+ for(let i=0;i<4;i++){const blob=wavBlob(T.st[i]),nm=kkName(kkSong(),STEMS[i][0].toLowerCase(),T.smn||'stems',st)+'.wav';
   if(d){try{const fh=await d.getFileHandle(await freeName(d,nm),{create:true}),w=await fh.createWritable();await w.write(blob);await w.close();continue}catch(e){}}
   const a=mk('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);await new Promise(r=>setTimeout(r,400))}
- toast('Saved 4 stems'+(E.dir?' to '+E.dir.name:''))};
+ toast('Saved 4 stems'+(E.dir?' to '+E.dir.name+'/stems/'+kkSong():''))};
 function wavBlob(b){const ch=b.numberOfChannels,n=b.length,bl=44+n*ch*2,ab=new ArrayBuffer(bl),v=new DataView(ab);let p=0;const s=t=>{for(const c of t)v.setUint8(p++,c.charCodeAt(0))},u32=x=>{v.setUint32(p,x,true);p+=4},u16=x=>{v.setUint16(p,x,true);p+=2};
  s('RIFF');u32(bl-8);s('WAVE');s('fmt ');u32(16);u16(1);u16(ch);u32(b.sampleRate);u32(b.sampleRate*ch*2);u16(ch*2);u16(16);s('data');u32(n*ch*2);
  const d=[];for(let i=0;i<ch;i++)d.push(b.getChannelData(i));for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const x=Math.max(-1,Math.min(1,d[c][i]));v.setInt16(p,x<0?x*32768:x*32767,true);p+=2}return new Blob([ab],{type:'audio/wav'})}
@@ -1731,7 +1737,7 @@ let PC=[],PCN=0,pcDirty=false;const pad2=n=>String(n).padStart(2,'0'),B64=/^[A-Z
 function pcUI(){const el=$('pcList');el.innerHTML='';$('pcInfo').textContent='this session · '+PC.length+' saved';
  PC.forEach((p,i)=>{const r=mk('div','pcr'),n=mk('span','num'),nm=mk('input'),ld=mk('button'),cp=mk('button'),x=mk('button','pcx');r.setAttribute('role','listitem');
   n.textContent=pad2(p.n);nm.type='text';nm.value=p.name;nm.maxLength=60;nm.setAttribute('aria-label','Name of preset '+pad2(p.n));nm.onchange=()=>{p.name=nm.value.trim()||'Preset '+pad2(p.n);nm.value=p.name;pcDirty=true;pcHint()};
-  ld.textContent='Load';ld.title='Apply this preset';ld.onclick=()=>{if(applyCode(p.code,'Loaded '+pad2(p.n)+' · '+p.name))$('code').value=p.code};
+  ld.textContent='Load';ld.title='Apply this preset';ld.onclick=()=>{if(applyCode(p.code,'Loaded '+pad2(p.n)+' · '+p.name)){$('code').value=p.code;KKPN=p.name}};
   cp.textContent='Code';cp.title='Put this preset’s code in the code box below (and copy it)';cp.onclick=async()=>{$('code').value=p.code;try{await navigator.clipboard.writeText(p.code);$('status').textContent='Code of '+p.name+' copied'}catch(e){$('status').textContent='Code of '+p.name+' is in the code box'}};
   x.textContent='×';x.title='Remove '+p.name+' from the cache';x.setAttribute('aria-label',x.title);x.onclick=async()=>{if(!await askSure('Delete preset '+pad2(p.n)+' · '+p.name+'? This can’t be undone'+(pcDirty?' (and it isn’t in an exported file yet).':'.'),'Delete preset'))return;const k=PC.indexOf(p);if(k>=0)PC.splice(k,1);pcDirty=true;pcUI()};
   r.append(n,nm,ld,cp,x);el.appendChild(r)});
@@ -1756,11 +1762,11 @@ addEventListener('pointerdown',e=>{const p=$('pcache');if(!p.hidden&&!p.contains
 $('pcLoad').onclick=()=>{const c=$('code').value.trim();if(!c){$('status').textContent='Paste a preset code first';return}applyCode(c,'Preset loaded from code')};
 $('code').onkeydown=e=>{if(e.key==='Enter')$('pcLoad').click()};
 $('pcCopy').onclick=async()=>{const c=presetCode();$('code').value=c;$('code').select();try{await navigator.clipboard.writeText(c);$('status').textContent='Current preset code copied (all three layers)'}catch(e){$('status').textContent='Current preset code is in the box: copy it from there'}};
-$('pcAdd').onclick=()=>{const n=++PCN,name=$('pcName').value.trim().slice(0,60)||'Preset '+pad2(n);PC.push({n,name,code:presetCode()});$('pcName').value='';pcDirty=true;pcUI();$('status').textContent='Saved to the cache as '+pad2(n)+' · '+name};
+$('pcAdd').onclick=()=>{const n=++PCN,name=$('pcName').value.trim().slice(0,60)||'Preset '+pad2(n);PC.push({n,name,code:presetCode()});KKPN=name;$('pcName').value='';pcDirty=true;pcUI();$('status').textContent='Saved to the cache as '+pad2(n)+' · '+name};
 $('pcName').onkeydown=e=>{if(e.key==='Enter')$('pcAdd').click()};
 $('pcClr').onclick=async()=>{if(!PC.length)return;if(!await askSure('Delete all '+PC.length+' preset'+(PC.length>1?'s':'')+' in this cache? This can’t be undone'+(pcDirty?', and some aren’t in an exported file yet.':'.'),'Delete all'))return;PC=[];PCN=0;pcDirty=false;pcUI();$('status').textContent='Preset cache cleared'};
-$('pcExp').onclick=()=>{if(!PC.length)return;const d=new Date(),f='krackill_presets_'+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.json';
- dlBlob(new Blob([JSON.stringify({app:'KracKill$ Vision',type:'krackill-preset-cache',v:1,exported:d.toISOString(),presets:PC.map(p=>({n:p.n,name:p.name,code:p.code}))},null,1)],{type:'application/json'}),f);
+$('pcExp').onclick=()=>{if(!PC.length)return;const d=new Date(),f=kkName('presets',kkSess(),kkStamp())+'.json';
+ dlBlob(new Blob([JSON.stringify({app:'KracKill$ Vision',type:'krackill-preset-cache',v:1,exported:d.toISOString(),presets:PC.map(p=>({n:p.n,name:p.name,code:p.code}))},null,1)],{type:'application/json'}),f,['presets']);
  pcDirty=false;pcHint();$('status').textContent='Exported '+PC.length+' preset'+(PC.length>1?'s':'')+' to '+f};
 $('pcImp').onclick=()=>$('pcFile').click();
 $('pcFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>200e6){$('status').textContent='That file is too large to be a preset cache';return}
@@ -1827,10 +1833,10 @@ function oscConnect(){if(OSCI.ws){OSCI.ws.close();return}const url=$('oscUrl').v
  ws.onerror=()=>{}}
 // downloads: the bridge module, a ready-made Open Stage Control layout, and the address list
 function oscFiles(kind){const M=oscMap(),d=new Date(),day=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
- if(kind==='bridge')return dlBlob(new Blob([OSC_BRIDGE],{type:'text/javascript'}),'krackill-osc-bridge.js');
+ if(kind==='bridge')return dlBlob(new Blob([OSC_BRIDGE],{type:'text/javascript'}),'krackill-osc-bridge.js',['tools']);
  if(kind==='csv'){const q=t=>'"'+String(t).replace(/"/g,'""')+'"',rows=[['address','type','min','max','choices','label','group'].join(',')];
   M.forEach(e=>rows.push([e.a,{f:'float',i:'int',b:'0/1',c:'r g b (0-1) or #hex'}[e.k],e.k==='b'||e.k==='c'?(e.k==='b'?0:''):OSCI.norm?0:e.min,e.k==='b'?1:e.k==='c'?'':OSCI.norm?1:e.max,q(e.opts?e.opts.map((o,i)=>i+'='+o).join(' '):''),q(e.l),q(e.g)].join(',')));
-  return dlBlob(new Blob([rows.join('\n')],{type:'text/csv'}),'krackill-osc-addresses-'+day+'.csv')}
+  return dlBlob(new Blob([rows.join('\n')],{type:'text/csv'}),'krackill-osc-addresses-'+day+'.csv',['tools'])}
  let n=0;const id=a=>'kk'+(++n),W=e=>{const base={id:id(),label:e.l,address:e.a,preArgs:'',target:'',bypass:false};
   if(e.k==='b')return Object.assign(base,{type:'button',mode:'toggle',on:1,off:0,height:40});
   if(e.k==='c')return Object.assign(base,{type:'rgb',range:{min:0,max:1},height:120});
@@ -1840,12 +1846,12 @@ function oscFiles(kind){const M=oscMap(),d=new Date(),day=d.getFullYear()+'-'+pa
  groups.forEach((gm,t)=>tabs.push({type:'tab',id:id(),label:t,layout:'grid',gridTemplate:3,scroll:true,widgets:[...gm].map(([g,es])=>({type:'panel',id:id(),label:g,layout:'vertical',scroll:true,height:'auto',widgets:es.map(W)}))}));
  tabs[0].widgets.unshift({type:'panel',id:id(),label:'KracKill$ bridge',layout:'vertical',widgets:[{type:'text',id:'kk_code',label:'Pairing code',address:'/kk/bridge/code',height:40},{type:'text',id:'kk_status',label:'Status',address:'/kk/bridge/status',height:40}]});
  const sess={createdWith:'Open Stage Control',version:'1.26.0',type:'session',content:{type:'root',id:'root',label:false,tabs,widgets:[]}};
- dlBlob(new Blob([JSON.stringify(sess,null,1)],{type:'application/json'}),'krackill-osc-layout.json')}
+ dlBlob(new Blob([JSON.stringify(sess,null,1)],{type:'application/json'}),'krackill-osc-layout.json',['tools'])}
 function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8,$('hd').getBoundingClientRect().bottom+6)+'px';pcOpen(false)}p.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');b.classList.toggle('on',on)}
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.3.3 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.3.4 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -1861,7 +1867,7 @@ async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(
  L.push('','== Layers (top to bottom)');S.lord.forEach(i=>{const st=LY[i].st,o=S.lay[i];A('Layer '+LY[i].id,(o.on?'on':'off')+' · '+BLM[o.bl]+' '+Math.round(o.op*100)+'% · '+st.shape+' · colour mode '+st.cmode+
   ' · Vision '+(st.kv.on?KVO.geo[st.kv.geo]+'/'+KVO.mode[st.kv.mode]:'off')+' · FX '+(withL(LY[i],()=>fxOrd()).join(' > ')||'none')+' · mask '+(st.mask.mode?'mode '+st.mask.mode+', '+st.mask.sh.length+' shape(s), falloff '+st.mask.fall:'off'))});
  L.push('','== Events (oldest first, up to the last 4000)',...DLOG);
- dlBlob(new Blob([L.join('\n')+'\n'],{type:'text/plain'}),'krackill-debug-'+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'-'+pad2(d.getHours())+pad2(d.getMinutes())+'.txt');$('status').textContent='Debug log downloaded'}
+ dlBlob(new Blob([L.join('\n')+'\n'],{type:'text/plain'}),kkName('debug',kkSess(),kkStamp())+'.txt',['logs']);$('status').textContent='Debug log downloaded'}
 $('bLog').onclick=()=>dlReport().catch(e=>{dlog('error','debug log: '+(e&&e.message||e));$('status').textContent='Could not build the debug log: '+(e&&e.message||e)});
 $('bOsc').onclick=()=>oscOpen($('oscp').hidden);$('oscX').onclick=()=>oscOpen(false);$('oscGo').onclick=oscConnect;$('oscCode').onkeydown=e=>{if(e.key==='Enter')oscConnect()};
 $('oscNorm').onchange=e=>{OSCI.norm=e.target.value==='1';OSCI.last.clear();oscSend(true)};
@@ -1987,7 +1993,7 @@ const VZM=matchMedia('(max-width:999px)');function vzMode(){const a=ARS[E.ar],po
  vz.style.height=port?Math.round(Math.min(vz.clientWidth*a[1]/a[0],innerHeight*.8))+'px':'';if($('exPrev'))$('exPrev').hidden=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches}
 addEventListener('resize',()=>requestAnimationFrame(vzMode));VZM.addEventListener('change',vzMode);vzMode();resize();fill('exRes',RESL,E.res,v=>E.res=+v);fill('exFps',FPSL,E.fps,v=>E.fps=+v);fill('exQ',Object.keys(EXQ).map(k=>[k,EXQ[k][1]]),E.q,v=>{E.q=v;try{localStorage.setItem('kk-exq',v)}catch(e){}});
 $('exFmt').onchange=e=>{E.fmt=e.target.value;updInfo()};
-$('exDur').oninput=()=>{E.dur=clamp(+$('exDur').value||1,1,600);updInfo()};$('exLoc').oninput=updInfo;$('exGrid').onchange=e=>{E.grid=e.target.checked;updInfo()};
+$('exDur').oninput=()=>{E.dur=clamp(+$('exDur').value||1,1,600);updInfo()};$('exLoc').oninput=updInfo;$('exSess').oninput=updInfo;$('exGrid').onchange=e=>{E.grid=e.target.checked;updInfo()};
 $('exMatch').onclick=()=>{E.match=!E.match;syncDur(true)};
 $('exRv').onclick=()=>{E.rv=!E.rv;const b=$('exRv');b.classList.toggle('on',E.rv);b.setAttribute('aria-pressed',E.rv?'true':'false');updInfo()};
 $('exSt').onclick=()=>{E.stx=!E.stx;const b=$('exSt');b.classList.toggle('on',E.stx);b.setAttribute('aria-pressed',E.stx?'true':'false');updInfo()};
@@ -2002,11 +2008,11 @@ function capDims(mx){const[w,h]=exDims(),k=Math.min(1,mx/Math.max(w,h));return[M
 const outDims=()=>E.fmt==='gif'?capDims(640):E.fmt==='webp'?capDims(1280):exDims();
 function updInfo(){const[w,h]=outDims(),vl=LY.filter((L,i)=>S.lay[i].on),fxn=vl.reduce((n,L)=>n+FXL.filter(f=>L.st.fx[f.id]).length,0),cap=E.fmt==='gif'?' (GIF max 640px)':E.fmt==='webp'?' (WebP max 1280px)':'',d=expDur().toFixed(2),src=durSrc(),
  wc=!!window.VideoEncoder&&(E.fmt==='mp4'||E.fmt==='mov'),r=[['Format',E.fmt.toUpperCase()],['Video',wc?'H.264, constant '+E.fps+' fps, '+({srgb:'sRGB',709:'Rec.709 gamma 2.4',p3:'Display P3'})[CSO]:E.fmt==='gif'?'GIF, 216 colours':E.fmt==='webp'?'animated WebP':'browser recorder'],
-  ['Audio',E.fmt==='gif'||E.fmt==='webp'?'none':!(mode==='file'&&T.buf)?'none (no track loaded)':wc?(E.fmt==='mov'?'PCM 16-bit, from the track':'AAC (or .wav alongside)'):'recorded live'],['Aspect',E.ar],['Output',w+'×'+h+cap],['Frame rate',E.fps+' fps'],['Quality',E.fmt==='gif'||E.fmt==='webp'?'n/a':EXQ[E.q][1]+' ('+({sm:'sharing',std:'uploads',hi:'editing master'})[E.q]+'), about '+(exBr(w,h,E.fps)/1e6).toFixed(0)+' Mbps · ~'+Math.round(exBr(w,h,E.fps)*expDur()/8e6)+' MB'],['Duration',d+' s ('+src+')'],['Layers',S.lord.filter(i=>S.lay[i].on).map(i=>LY[i].id+' '+BLM[S.lay[i].bl]).join(' over ')||'none'],['Krack’d Vision',vl.map(L=>L.id+': '+(L.st.kv.on?KVO.geo[L.st.kv.geo]+', '+KVO.mode[L.st.kv.mode]:'off')).join(' / ')||'—'],['Krack’d FX',fxn?fxn+' on':'none'],['Grid',E.grid?'included':'hidden'],['Resolve',!E.rv?'off':wc?'timeline .fcpxml'+(T.st&&mode==='file'?' + 4 stems':'')+' (linked by name, in the same folder)':'needs MP4/MOV'],['Stems',!E.stx?'off':T.st&&mode==='file'?'4 WAVs, the exported section':'split the stems first'],['Save to',$('exLoc').value||'—']];
+  ['Audio',E.fmt==='gif'||E.fmt==='webp'?'none':!(mode==='file'&&T.buf)?'none (no track loaded)':wc?(E.fmt==='mov'?'PCM 16-bit, from the track':'AAC (or .wav alongside)'):'recorded live'],['Aspect',E.ar],['Output',w+'×'+h+cap],['Frame rate',E.fps+' fps'],['Quality',E.fmt==='gif'||E.fmt==='webp'?'n/a':EXQ[E.q][1]+' ('+({sm:'sharing',std:'uploads',hi:'editing master'})[E.q]+'), about '+(exBr(w,h,E.fps)/1e6).toFixed(0)+' Mbps · ~'+Math.round(exBr(w,h,E.fps)*expDur()/8e6)+' MB'],['Duration',d+' s ('+src+')'],['Layers',S.lord.filter(i=>S.lay[i].on).map(i=>LY[i].id+' '+BLM[S.lay[i].bl]).join(' over ')||'none'],['Krack’d Vision',vl.map(L=>L.id+': '+(L.st.kv.on?KVO.geo[L.st.kv.geo]+', '+KVO.mode[L.st.kv.mode]:'off')).join(' / ')||'—'],['Krack’d FX',fxn?fxn+' on':'none'],['Grid',E.grid?'included':'hidden'],['Resolve',!E.rv?'off':wc?'timeline .fcpxml'+(T.st&&mode==='file'?' + 4 stems':'')+' (linked by name, in the same folder)':'needs MP4/MOV'],['Stems',!E.stx?'off':T.st&&mode==='file'?'4 WAVs, the exported section':'split the stems first'],['Save to',(wfAble()?(E.dir?E.dir.name:'working folder')+'/exports/'+kkSong()+'/':'Downloads/')+fname($('exFmt').value||'mp4')]];
  $('exInfo').textContent=w+'×'+h+' / '+E.fps+' FPS / '+d+' S '+src.toUpperCase()+' / '+E.fmt.toUpperCase()+(E.fmt==='gif'||E.fmt==='webp'?'':' ~'+Math.round(exBr(w,h,E.fps)*expDur()/8e6)+' MB')+(fxn?' / '+fxn+' FX':'')+(E.rv&&wc?' / + RESOLVE TIMELINE':'')+(E.stx&&T.st&&mode==='file'?' / + 4 STEMS':'');
  if(EW){const i=EW.doc.getElementById('inf');if(i)i.innerHTML=r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}}
 $('wfBtn').onclick=()=>wfPick();setTimeout(wfLoad,0);
-function fname(ext){let n=($('exLoc').value||'').split(/[\\/]/).pop().trim()||'krackill_export';n=n.replace(/\.[a-z0-9]{2,4}$/i,'').replace(/[^\w\-. ]+/g,'_');return n+'.'+ext}
+function fname(ext){let t=($('exLoc').value||'').split(/[\\/]/).pop().trim().replace(/\.[a-z0-9]{2,4}$/i,'');if(t==='krackill_export')t='';return kkName(t||kkSong(),KKPN||'custom',kkSess(),kkStamp())+'.'+ext}
 // MOV: H.264 recorded in an ISO/QuickTime-family container and saved as .mov; falls back to WebM where the browser can't record H.264
 function pickMime(){if(E.fmt==='gif')return['image/gif','gif'];if(E.fmt==='webp')return['image/webp','webp'];
  const c=[['video/mp4;codecs=avc1,mp4a.40.2','mp4'],['video/mp4;codecs=avc1','mp4'],['video/mp4','mp4'],['video/webm;codecs=vp9,opus','webm'],['video/webm','webm']];
@@ -2165,7 +2171,7 @@ function pvFit(){const[w,h]=outDims();if(!EW||!EW.pv||!EW.main)return[Math.min(9
 function blit(){if(!EW||!EW.pv)return;const p=EW.pv,[pw,ph]=pvFit();if(p.width!==pw||p.height!==ph){p.width=pw;p.height=ph}p.getContext('2d').drawImage(ec,0,0,pw,ph)}
 async function startExport(){if(REC||busy)return;if(wfAble()&&!WF.ok&&!EW)await wfReady();/* the folder first, while the click still counts */WKU.clear();if(E.fmt==='webp'&&!webpOK()){toast('This browser can’t encode WebP. Use Chrome or Edge, or pick GIF.');return}
  busy=true;ensureR2();const frm=E.fmt==='gif'||E.fmt==='webp',[w,h]=outDims(),vcfg=frm?null:await h264Cfg(w,h,E.fps);let[mime,ext]=pickMime();if(vcfg){ext=E.fmt;mime=E.fmt==='mov'?'video/quicktime':'video/mp4'}openEW();setMsg('Choosing save target…');
- let fh=null,sd=null;try{const wd=wfAble()?await wfReady():null;if(wd){sd=wd;fh=await wd.getFileHandle(await freeName(wd,fname(ext)),{create:true})}
+ let fh=null,sd=null;try{const wd=wfAble()?await wfReady():null;if(wd){sd=await wfSub('exports',kkSong())||wd;fh=await sd.getFileHandle(await freeName(sd,fname(ext)),{create:true})}
   else if(!wfAble()&&window.showSaveFilePicker)fh=await showSaveFilePicker({suggestedName:fname(ext),types:[{description:frm?'Animated image':'Video',accept:{[ext==='mov'?'video/quicktime':mime.split(';')[0]||'video/webm']:['.'+ext]}}]})}
  catch(e){if(e.name==='AbortError'){busy=false;setMsg('Export cancelled');return}fh=null}
  try{const dur=expDur();if(E.match&&T.buf){T.pos0=loopOn()?T.ls:0;tplay(T.pos0)}const offOK=MOBX()&&(vcfg||frm)&&mode==='file'&&!!T.buf;if(offOK&&!T.on)tplay(T.pos0);// start the render at the loop (or track) start so it lines up
@@ -2238,13 +2244,26 @@ async function wfReady(){if(!wfAble())return null;if(!E.dir){toast('Choose a wor
 // a folder inside it (models/…)
 async function wfSub(...p){let d=await wfReady();if(!d)return null;for(const n of p)d=await d.getDirectoryHandle(n,{create:true});return d}
 function wfUI(){const r=$('wfRow'),n=$('wfName'),b=$('wfBtn');if(!r)return;r.hidden=!wfAble();n.textContent=E.dir?E.dir.name:'Not set yet: asked on the first save';n.title=E.dir?'Everything the app saves goes in this folder':'';b.textContent=E.dir?'Change':'Choose'}
+
+// ---- where things are saved, and what they're called. In the working folder: exports/<song>/, stems/<song>/, lyrics/, presets/, logs/,
+// tools/ and models/. Names: <song>_<what>_<preset or model>_<session>_<YYYY-MM-DD>_<HHMM>; date and 24-hour time without a colon so
+// files sort in time order and the names work on Windows, macOS and phones; every part made safe and kept short. The session is a number
+// that counts up each time the app opens (or the name typed in Export › Session).
+let KKSN=1;try{KKSN=(parseInt(localStorage.getItem('kk-session-n')||'0',10)||0)+1;localStorage.setItem('kk-session-n',String(KKSN))}catch(e){}
+let KKPN='';// the preset last saved or loaded
+const kkSafe=(t,n)=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\-.]+/g,'-').replace(/-{2,}/g,'-').replace(/^[-.]+|[-.]+$/g,'').slice(0,n||40);
+const kkSong=()=>kkSafe((T.name||'').replace(/\.[^.]+$/,''))||'untitled';
+const kkSess=()=>{const v=($('exSess')&&$('exSess').value||'').trim();return v?kkSafe(v,30):'S'+String(KKSN).padStart(3,'0')};
+const kkStamp=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'_'+pad2(d.getHours())+pad2(d.getMinutes())};
+const kkName=(...a)=>a.filter(Boolean).map(x=>kkSafe(x)).filter(Boolean).join('_');
+async function wfIn(...p){if(!wfAble())return null;return await wfSub(...p)}
 function dlRaw(b,n){const a=mk('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 // save a file: into the working folder (never over an existing file), or as a download
 {const typing=t=>!!t&&(t.isContentEditable||t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&/^(text|search|number|email|url|password|tel)$/.test(t.type||'text')));
  const sp=e=>(e.code==='Space'||e.key===' ')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e.target);
  addEventListener('keydown',e=>{if(!sp(e))return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)$('bPlay').click()},true);
  addEventListener('keyup',e=>{if(!sp(e))return;e.preventDefault();e.stopImmediatePropagation()},true)}
-function dlBlob(b,n){(async()=>{const d=wfAble()?await wfReady():null;if(d){try{const nm=await freeName(d,n),h=await d.getFileHandle(nm,{create:true}),w=await h.createWritable();await w.write(b);await w.close();$('status').textContent='Saved '+nm+' in '+d.name;return}catch(e){}}dlRaw(b,n)})()}
+function dlBlob(b,n,sub){(async()=>{const d=wfAble()?await(sub&&sub.length?wfSub(...sub):wfReady()):null;if(d){try{const nm=await freeName(d,n),h=await d.getFileHandle(nm,{create:true}),w=await h.createWritable();await w.write(b);await w.close();$('status').textContent='Saved '+nm+' in '+(E.dir?E.dir.name+'/':'')+(sub||[]).join('/');return}catch(e){}}dlRaw(b,n)})()}
 function dlOld(b,n){const a=mk('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 function endExport(ok,msg){oexEnd(REC);REC=null;wlOff();window.KKX=0;setMsg(ok?'Export successful':'Export failed');setBar(ok?100:0);const k=EW&&EW.kill;EW=null;setTimeout(()=>{if(k)k();window.focus();setBar(0);toast(ok?'Export successful — '+msg:'Export failed — '+msg)},ok?700:0)}
 function cancelExport(m){const r=REC;oexEnd(r);REC=null;wlOff();window.KKX=0;try{if(r&&r.mr&&r.mr.state!=='inactive')r.mr.stop()}catch(e){}if(r&&r.ve)try{r.ve.close()}catch(e){}if(r&&r.pk)r.pk.free();if(r&&r.dst)try{(r.asrc||outG).disconnect(r.dst)}catch(e){}setBar(0);toast(m)}
@@ -4021,7 +4040,7 @@ function wkCredits(ks){ks=ks||[...WKU];const ts=new Set();ks.forEach(k=>{const d
  return 'Text shown in this video comes from Wikipedia, the free encyclopedia (https://en.wikipedia.org), licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\nArticles:\n'+
   [...ts].sort().map(t=>t+' · https://en.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_'))).join('\n')+'\n'}
 function wkCopyCredits(){const c=wkCredits(WKU.size?[...WKU]:wkCreditWords());if(!c){$('status').textContent='No Wikipedia text has been shown yet';return}
- try{navigator.clipboard.writeText(c).then(()=>{$('status').textContent='Wikipedia credits copied'},()=>dlBlob(new Blob([c],{type:'text/plain'}),'wikipedia-credits.txt'))}catch(e){dlBlob(new Blob([c],{type:'text/plain'}),'wikipedia-credits.txt')}}
+ try{navigator.clipboard.writeText(c).then(()=>{$('status').textContent='Wikipedia credits copied'},()=>dlBlob(new Blob([c],{type:'text/plain'}),kkName(kkSong(),'wikipedia-credits')+'.txt',['exports',kkSong()]))}catch(e){dlBlob(new Blob([c],{type:'text/plain'}),kkName(kkSong(),'wikipedia-credits')+'.txt',['exports',kkSong()])}}
 
 // ---- Variable Matrix › Wiki › Shake: an XY pad. The dot sets Shake X (left to right, 0 to 1) and Shake Y (bottom to top); arrow keys nudge it
 // (Shift for bigger steps), 0 or a double-click puts it back to none. A hollow ring follows the live values while an audio source moves them.
@@ -4144,7 +4163,7 @@ $('lyrImp').onclick=()=>$('lyrF').click();
 $('lyrF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>2e6){$('status').textContent='That lyrics file is too large';return}const txt=await f.text(),n=f.name.toLowerCase();
  const W=n.endsWith('.lrc')||/^\s*\[\d+:\d+/m.test(txt)?lyrFromLrc(txt):n.endsWith('.srt')||/-->/.test(txt)?lyrFromSrt(txt):lyrFromText(txt);lyrSet(W,W.length?'Lyrics imported from '+f.name+' · '+W.length+' words':'No lyrics found in '+f.name)};
 $('lyrExp').onclick=()=>{const W=LYR.w;if(!W.length){$('status').textContent='No lyrics to export';return}const ts=t=>'['+String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0')+']',wt=t=>'<'+ts(t).slice(1,-1)+'>';
- let out='',ln=-1;W.forEach(w=>{if(w.ln!==ln){out+=(out?'\n':'')+(w.t0!=null?ts(w.t0):'[00:00.00]');ln=w.ln}else out+=' ';out+=(w.t0!=null?wt(w.t0):'')+w.w});dlBlob(new Blob([out+'\n'],{type:'text/plain'}),(T.name||'lyrics').replace(/\.[^.]+$/,'')+'.lrc');$('status').textContent='Lyrics exported as .lrc'};
+ let out='',ln=-1;W.forEach(w=>{if(w.ln!==ln){out+=(out?'\n':'')+(w.t0!=null?ts(w.t0):'[00:00.00]');ln=w.ln}else out+=' ';out+=(w.t0!=null?wt(w.t0):'')+w.w});dlBlob(new Blob([out+'\n'],{type:'text/plain'}),kkName(kkSong(),'lyrics',kkStamp())+'.lrc',['lyrics']);$('status').textContent='Lyrics exported as .lrc'};
 $('lyrAuto').onclick=()=>lyrAuto().catch(e=>{$('status').textContent='Auto-time failed: '+(e&&e.message||e)});
 $('lyrTapB').onclick=()=>{LYR.tap=!LYR.tap;LYR.ti=Math.max(0,LYR.sel);lyrTapUI();lyrPlace();if(LYR.tap&&T.buf&&!T.on)tplay(LYR.w[LYR.ti]&&LYR.w[LYR.ti].t0!=null?Math.max(0,LYR.w[LYR.ti].t0-2):tpos())};
 $('lyrTap').onclick=lyrTapNow;
@@ -4179,13 +4198,14 @@ let wspBuf={},WSV=null,WSW=[];/* the model files, in memory for this session onl
 try{const l=localStorage.getItem('kk-wsl');WSX.lang=l&&WSPL.includes(l)?WSPL.indexOf(l):-1}catch(e){}
 async function wspBytes(prog){const ks=Object.keys(WSP_F),need=ks.filter(k=>!wspBuf[k]);
  const tot=need.reduce((n,k)=>n+WSP_F[k][3],0);let got=0;
- for(const k of need){let b=null;const why=[];
+ const kd=await mdlQuiet(['models','whisper-base']);
+ for(const k of need){let b=await mdlKeepGet(kd,WSP_F[k][0],x=>wspOK(k,x));const why=[];if(b){wspBuf[k]=b;dlog('info','Whisper '+WSP_F[k][0]+' from models/whisper-base');continue}
   for(const[nm,url]of wspSrc(k)){let r;try{r=await fetch(url,{referrerPolicy:'no-referrer',cache:'no-store'})}catch(e){why.push(nm+': unreachable'+(CSPV?' (blocked by the security policy)':''));continue}
    if(!r.ok||!r.body){why.push(nm+': HTTP '+r.status);continue}const rd=r.body.getReader(),parts=[];let n=0;
-   try{for(;;){if(WSX.cancel)throw new Error('cancelled');const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;got+=value.length;prog('Loading the Whisper model from '+nm+' for this session '+Math.round(Math.min(got,tot)/tot*100)+'% of '+Math.round(tot/1048576)+' MB')}}
+   try{for(;;){if(WSX.cancel)throw new Error('cancelled');const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;got+=value.length;prog('Loading the Whisper model from '+nm+(kd?' (kept for next time) ':' for this session ')+Math.round(Math.min(got,tot)/tot*100)+'% of '+Math.round(tot/1048576)+' MB')}}
    catch(e){if(WSX.cancel)throw e;got-=n;why.push(nm+': interrupted');continue}
    const bb=new Uint8Array(n);let o=0;parts.forEach(p=>{bb.set(p,o);o+=p.length});if(!await wspOK(k,bb)){got-=n;why.push(nm+': failed its checksum');continue}
-   b=bb;dlog('info','Whisper '+WSP_F[k][0]+' from '+nm);break}
+   b=bb;dlog('info','Whisper '+WSP_F[k][0]+' from '+nm);await mdlKeepPut(kd,WSP_F[k][0],bb);break}
   if(!b)throw new Error('the Whisper file '+WSP_F[k][0]+' could not be loaded ('+why.join('; ')+'). Use Model files… to load encoder_model_quantized.onnx, decoder_model_merged_quantized.onnx and vocab.json from your computer.');
   wspBuf[k]=b}
  return wspBuf}
@@ -4547,7 +4567,7 @@ async function rfSplit(dP,msg){const SR=44100,C=352800,STEP=C/2,FADE=C/10,len=Ma
 async function rfRun(){const dP=wfSub(...RF_DIR);// first, while the click still counts
  const b=$('bSplit');T.busy=true;T.cancel=false;b.textContent='Cancel split';b.disabled=false;kkSplitHU();
  const t0=performance.now();let base='';const msg=m=>{base=m;$('status').textContent=m},hb=setInterval(()=>{if(base)$('status').textContent=base+' · '+fmtS((performance.now()-t0)/1000)},1000);
- try{const{voc,ins}=await rfSplit(dP,msg);if(T.cancel)throw new Error('cancelled');
+ try{T.smn='roformer-spleeter';const{voc,ins}=await rfSplit(dP,msg);if(T.cancel)throw new Error('cancelled');
   // Spleeter on the rest of the mix: drums, bass and other; whatever it still calls vocal goes to other
   const sp=await splSplit(ins,m=>msg('Drums, bass and other (Spleeter, voice removed): '+m));if(T.cancel)throw new Error('cancelled');
   {const o=[sp[2].getChannelData(0),sp[2].getChannelData(1)],r=[sp[1].getChannelData(0),sp[1].getChannelData(1)];for(let c=0;c<2;c++)for(let i=0;i<o[c].length;i++)o[c][i]+=r[c][i]}
@@ -4718,7 +4738,7 @@ async function scRun(){const dP=mdlDir(SC_DIR);
  const b=$('bSplit');T.busy=true;T.cancel=false;b.textContent='Cancel split';b.disabled=false;kkSplitHU();
  const t0=performance.now();let base='';const msg=m=>{base=m;$('status').textContent=m},hb=setInterval(()=>{if(base)$('status').textContent=base+' · '+fmtS((performance.now()-t0)/1000)},1000);
  try{const SR=44100,len=Math.ceil(T.buf.duration*SR),oc=new OfflineAudioContext(2,len,SR),sc=oc.createBufferSource();sc.buffer=T.buf;sc.connect(oc.destination);sc.start();const mix=await oc.startRendering();
-  const[dr,ba,ot,vo]=await scSplit(mix,dP,msg,true);if(T.cancel)throw new Error('cancelled');
+  T.smn='scnet';const[dr,ba,ot,vo]=await scSplit(mix,dP,msg,true);if(T.cancel)throw new Error('cancelled');
   const conf=async x=>x.sampleRate===T.buf.sampleRate&&x.length===T.buf.length?x:stmConform(x);
   const out=[await conf(dr),await conf(vo),await conf(ot),await conf(ba)];base='';T.busy=false;await stmUse(out,'SCNet',t0)}
  catch(e){const m=String(e&&e.message||e);base='';$('status').textContent=T.cancel||m==='cancelled'?'Stem split cancelled':'SCNet split failed: '+m;if(m!=='cancelled')dlog('error','scnet · '+m)}
@@ -4727,7 +4747,7 @@ async function scRun(){const dP=mdlDir(SC_DIR);
 async function rfscRun(){const dP=mdlDir(RF_DIR),sP=dP.then(()=>mdlDir(SC_DIR));// first, while the click still counts
  const b=$('bSplit');T.busy=true;T.cancel=false;b.textContent='Cancel split';b.disabled=false;kkSplitHU();
  const t0=performance.now();let base='';const msg=m=>{base=m;$('status').textContent=m},hb=setInterval(()=>{if(base)$('status').textContent=base+' · '+fmtS((performance.now()-t0)/1000)},1000);
- try{const{voc,ins}=await rfSplit(dP,msg);if(T.cancel)throw new Error('cancelled');const t1=performance.now();
+ try{T.smn='roformer-scnet';const{voc,ins}=await rfSplit(dP,msg);if(T.cancel)throw new Error('cancelled');const t1=performance.now();
   const[dr,ba,ot]=await scSplit(ins,sP,msg);if(T.cancel)throw new Error('cancelled');
   const conf=async x=>x.sampleRate===T.buf.sampleRate&&x.length===T.buf.length?x:stmConform(x);
   const out=[await conf(dr),await conf(voc),await conf(ot),await conf(ba)];base='';T.busy=false;
@@ -5622,13 +5642,13 @@ function krkUI(){const el=$('krkList');if(!el)return;el.innerHTML='';
  if(!KRK_H.length){const e=mk('div','hint');e.textContent='The last 20 Release the krack presses show here. Load brings a look back; Keep saves it as a preset above.';el.appendChild(e);return}
  KRK_H.forEach(h=>{const r=mk('div','pcr'),n=mk('span','num'),s=mk('span','krs'),ld=mk('button'),kp=mk('button');r.setAttribute('role','listitem');n.textContent='#'+h.n;
   s.textContent=h.t.toTimeString().slice(0,8)+' · '+h.sum;s.title=h.sum;ld.textContent='Load';ld.title='Bring this look back (all layers and the camera, as they were after that press)';
-  ld.onclick=()=>applyCode(h.code,'Recalled Release the krack #'+h.n+' · '+h.sum);kp.textContent='Keep';kp.title='Save it as a preset in the list above';
+  ld.onclick=()=>{if(applyCode(h.code,'Recalled Release the krack #'+h.n+' · '+h.sum))KKPN='Krack-'+h.n};kp.textContent='Keep';kp.title='Save it as a preset in the list above';
   kp.onclick=()=>{const k=++PCN,name='Krack #'+h.n;PC.push({n:k,name,code:h.code});pcDirty=true;pcUI();$('status').textContent='Saved to the cache as '+pad2(k)+' · '+name};r.append(n,s,ld,kp);el.appendChild(r)})}
 krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.3';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.4';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */

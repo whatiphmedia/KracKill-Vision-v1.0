@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.3
+# KracKill$ Vision v1.3.4
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.3, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.4, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -755,7 +755,7 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 
 | # | Control | Use |
 |---|---|---|
-| 1 | File name / Working folder | The export's name. **Working folder** (computers): where everything the app saves goes; **Choose** / **Change** sets it. |
+| 1 | Title / Session / Working folder | **Title**: the first part of file names (empty: the song name). **Session**: goes in every file name this session (empty: a number that counts up each time the app opens). **Working folder** (computers): where everything the app saves goes; **Choose** / **Change** sets it. |
 | 2 | Format | MP4 (H.264 + audio), MOV (H.264 + PCM, for editors), animated WebP, GIF. |
 | 3 | Aspect ratio / Resolution / Frame rate / Quality | 16:9, 9:16, 1:1, 4:3, 4:5, 21:9 · 480p to 1440p · 24, 25, 30, 50, 60 fps · Small, Standard, High (see below). The viewport takes the chosen aspect ratio. |
 | 4 | Duration | **Loop** matches the loop, or the whole track when no loop is set. Otherwise type a length in seconds. |
@@ -773,7 +773,8 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
   - A WAV copy is written next to the MP4 only when the audio is Opus and **Import to Resolve** is on, because Resolve can't read Opus. If a browser can encode neither, the audio is saved as a WAV.
 - **MOV:** uses PCM audio for compatibility with editing software.
 - **Phones and tablets:** a loaded track exports frame by frame: each frame is drawn on its own clock and reacts to the track's audio at that exact moment (stems and video lanes included), so the file never skips or repeats a frame. A slow phone takes longer than the clip; the track doesn't play while it renders. The preview shows every frame, thinning out only if the phone falls behind. Mic, tab audio and WebM export in real time. The export runs inside the viewport, framed to the output's aspect ratio, with progress and buttons along its bottom. No new tab opens (a background tab stops rendering), the covered live view stops drawing, and the screen stays awake. Phones cap the video at 40 Mbps, as they hold the whole video in memory until it is saved. Keep the app in front until it finishes.
-- **Working folder (computers):** asked for the first time something is saved, then remembered in this browser (the browser asks for permission again in a new session). Exports and their side files, stems, lyrics, credits and downloaded models all go there. The video, the Resolve timeline and the stems share a name and sit together, so Resolve finds them by name. An existing file is never overwritten; the new one gets ` (2)`. Phones and browsers without folder access save to Downloads.
+- **Working folder (computers):** asked for the first time something is saved, then remembered in this browser (the browser asks for permission again in a new session). Everything is sorted into folders, each made the first time it's needed: `exports/<song>/` (videos, stills, their WAV and Resolve timeline, Wikipedia credits), `stems/<song>/`, `lyrics/`, `presets/`, `logs/`, `tools/` (OSC files) and `models/`. An existing file is never overwritten; the new one gets ` (2)`. Phones and browsers without folder access save to Downloads with the same names.
+- **File names:** `<song>_<preset>_<session>_<YYYY-MM-DD>_<HHMM>` for exports (stems name their model instead of a preset, e.g. `Song_vocals_spleeter_2026-12-16_2337.wav`). The preset is the one last saved or loaded ("custom" otherwise); the time has no colon so names sort and work on every system; spaces and symbols become dashes.
 - **Framing:** the viewport shows the export's aspect ratio, and effects, overlays and Krack'd Vision are sized against the frame's short side, so 9:16 matches the export and 16:9 is unchanged.
 - **Quality:** average video bitrate (VBR), shown with an estimated file size:
 
@@ -942,7 +943,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer, SCNet and Depth Anything model folders on Hugging Face, and Wikipedia's API address (used only when Lyrics › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
 | Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer, SCNet and Depth Anything model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
-| Models in memory | Spleeter and Whisper are kept in memory for the session only. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB), SCNet (13 MB) and Depth Anything V2 Small (27 MB) are saved once in the working folder you chose (or the browser's private storage for this site); on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
+| Models | Spleeter and Whisper are kept in `models/spleeter` and `models/whisper-base` once the working folder is open (the browser's private storage on phones) and checked against their SHA-256 before use; otherwise they stay in memory for the session. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB), SCNet (13 MB) and Depth Anything V2 Small (27 MB) are saved once in the working folder you chose (or the browser's private storage for this site); on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
 | Head layer | The mouth module and dictionary load from this site (or the repository at a fixed commit) and must match their published SHA-256. Built on GitHub Actions from `tools/mouth`. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
@@ -1030,6 +1031,11 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.4
+
+- **Working folder:** saves are sorted into exports/<song>, stems/<song>, lyrics, presets, logs, tools and models, with names that carry the song, preset, session and date.
+- **Models:** Spleeter and Whisper are kept and checked like the other models instead of downloading every session.
 
 ### 1.3.3
 
