@@ -1824,17 +1824,17 @@ function wakeHsl(hex){const n=parseInt(String(hex).replace('#','').padEnd(6,'0')
  if(dl){s2=dl/(1-Math.abs(2*l-1));h=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;h*=60;if(h<0)h+=360}return[h,s2,l]}
 function wakeTick(){WAKR=0;if(!WAKE.size)return;const now=performance.now();
  // the gradient comes from the layer's own palette (its very dark colours left out), low intensity to high
- if(!WAKC||now-WAKT>1000){const cs=getComputedStyle(document.documentElement);let st=(S.pal||[]).map(wakeHsl).filter(q=>q[2]>.18);if(st.length<2)st=[[195,.9,.5],[330,.9,.55]];WAKC={tr:cs.getPropertyValue('--ln').trim()||'#666',fg:cs.getPropertyValue('--ac').trim()||'#f2f2f2',st};WAKT=now}
+ if(!WAKC||now-WAKT>1000){const cs=getComputedStyle(document.documentElement);let st=(S.pal||[]).map(wakeHsl).filter(q=>q[2]>.18);if(st.length<2)st=[[195,.9,.5],[330,.9,.55]];st=[st[0],st[st.length-1]];/* two palette colours only: the first and the last usable one */WAKC={tr:cs.getPropertyValue('--ln').trim()||'#666',fg:cs.getPropertyValue('--ac').trim()||'#f2f2f2',st};WAKT=now}
  const grad=t=>{const st=WAKC.st,p=clamp(t,0,1)*(st.length-1),i=Math.min(st.length-2,Math.floor(p)),f=p-i,a=st[i],b=st[i+1];let dh=b[0]-a[0];if(dh>180)dh-=360;if(dh<-180)dh+=360;return[a[0]+dh*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
  for(const e of WAKE){const cv=e.cv;if(!cv.isConnected){WAKE.delete(e);continue}const c=S.vars[e.k],d=VD[e.k];if(!c||!d)continue;const on=c.src&&c.src!=='none';if(cv.hidden===on)cv.hidden=!on;if(!on){e.u=null;continue}
   const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)continue;const dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   let lv;try{lv=V(e.k)}catch(x){continue}const sp=(d[3]-d[2])||1,u=clamp((lv-d[2])/sp,0,1),bu=clamp((c.base-d[2])/sp,0,1);
   // velocity (how fast the value moves) and its change: a change of speed or direction flashes the wake brightest; the hue turns further the faster it moves
-  const v0=e.v||0;e.v=v0+((e.u==null?0:u-e.u)-v0)*.6;e.u=u;const acc=Math.abs(e.v-v0);e.fl=Math.max((e.fl||0)*.82,clamp(acc*90,0,1));const hs=clamp(e.v*2400,-140,140);
+  const v0=e.v||0;e.v=v0+((e.u==null?0:u-e.u)-v0)*.6;e.u=u;const acc=Math.abs(e.v-v0);e.fl=Math.max((e.fl||0)*.82,clamp(acc*90,0,1));const hs=clamp(Math.abs(e.v)*60,0,.6);/* speed pushes the colour further toward the second palette colour */
   const n=Math.max(16,Math.min(128,Math.floor(W/3))),x=cv.getContext('2d'),gap=dpr,bw=(cv.width-gap*(n-1))/n,rest=1.5*dpr,hh=cv.height;if(!e.h||e.h.length!==n){e.h=new Float32Array(n).fill(rest);e.f=new Float32Array(n)}
   x.clearRect(0,0,cv.width,hh);for(let i=0;i<n;i++){const xi=(i+.5)/n,dd=(xi-u)*n/4-e.v*n*.5,pr=Math.exp(-dd*dd),t=rest+(hh-rest)*pr;
    if(t>e.h[i]){e.h[i]+=(t-e.h[i])*.85;e.f[i]=1}else{e.h[i]+=(t-e.h[i])*.45;e.f[i]*=.88}const hb=e.h[i],it=(hb-rest)/(hh-rest);
-   if(it<.06){x.globalAlpha=1;x.fillStyle=WAKC.tr}else{const g=grad(it),fr=e.f[i],fl=e.fl*pr,h2=(g[0]+hs*fr+360)%360,s2=clamp(g[1]*fr+fl*.3,0,1),l2=clamp(g[2]+(1-g[2])*(1-fr)*.9+(.92-g[2])*fl,0,.97);
+   if(it<.06){x.globalAlpha=1;x.fillStyle=WAKC.tr}else{const fr=e.f[i],g=grad(clamp(it*(1-hs)+hs*fr,0,1)),fl=e.fl*pr,h2=(g[0]+360)%360,s2=clamp(g[1]*fr+fl*.3,0,1),l2=clamp(g[2]+(1-g[2])*(1-fr)*.9+(.92-g[2])*fl,0,.97);
     x.globalAlpha=.55+.45*it;x.fillStyle='hsl('+h2.toFixed(0)+','+(s2*100).toFixed(0)+'%,'+(l2*100).toFixed(0)+'%)'}
    x.fillRect(i*(bw+gap),hh-hb,bw,hb)}
   x.globalAlpha=1;x.fillStyle=WAKC.fg;x.fillRect(Math.round(bu*(cv.width-dpr)),0,dpr,hh)}
