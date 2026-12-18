@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.9
+# KracKill$ Vision v1.3.10
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.9, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.10, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -403,7 +403,7 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Reeded glass:** straight, circular, tile, wavy or centered circle.
 - **Pixel sort:** sorts by brightness, hue, saturation, red, green, blue, or the video of another layer.
 - **Slit-scan:** Standard, High or Max resolution, with smooth steps between frames.
-- **Tracking › DAO Style:** photo blobs in 3D. Pictures from the magazine pack, or your own (image files or a .zip, kept in the tab only), sit inside tracking blobs that spawn at random depths and move (Drift, Float, Orbit, Swarm, Rise, Fall, Toward camera, Away, Jitter) while a camera move (Sway, Corners, Push in, Pull out, Breathe, Orbit, Pan, Tilt, Spiral, Cuts, Shake, or follow blobs, audio, the main camera, the pointer or phone tilt) gives real parallax. The boxes, reticles, ids, connections and labels draw on them like on detected blobs (two new labels: Name · glitch and Name · XYZ). Each blob can glitch (15 types, hit by kick, snare, hats or the beat), take a look (Hide dark, Threshold, Edges and more) and a colour effect; across depth there are Datamosh (Smear, Blocks, Layer swap) and Z warp (Ripple, Swirl, Pinch, Wave). **FX preset** sets a whole look and **Randomize DAO Style** rerolls only these variables. The look honours FLAW by be.of.dao.
+- **Tracking › DAO Style:** the tracker lifted into the viewer's 3D grid. Photo blobs (the magazine pack, or your own image files or a .zip, kept in the tab only) spawn at random inside the grid box and keep their own path (Forward on Z by default; also Drift, Float, Orbit, Swarm, Rise, Fall, Back on Z, Jitter, Toward camera), so orbiting the viewer walks round them and they turn edge-on from the side. Boxes, reticles and labels lie in each photo's plane, and connections run through the 3D space (straight, arcs that swing through depth, or steps along X, Y and Z) with a marker travelling on them. Each blob can have its own glitch (15, hit by kick, snare, hats or the beat), look and colour effect; Fragments shows whole photos, crops, or one photo shattered across the blobs so it reassembles from the front. Datamosh is worked out in the grid's front view and projected along Z onto the first two photos it meets; Z warp bends the space. Camera moves add on top of the viewer's camera. The settings live in Variable Matrix › Krack'd FX, grouped, with FX presets and a Randomize that touches only DAO Style. After FLAW by be.of.dao.
 - **Bouncing text:** any installed font by name (or picked from the list where the browser allows it), weight, italic, letter spacing, outline, glow, spin, up to 8 copies, size pulse on the beat, trail and case.
 
 | # | Control | Use |
@@ -1048,6 +1048,11 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.10
+
+- **DAO Style in 3D:** photo blobs live in the viewer's grid and keep their own paths, so the camera can walk round them; boxes, labels and connections are drawn in 3D; datamosh projects from the front onto the first two photos; Fragments (crops, one photo shattered); per-blob looks and colours; Add blend.
+- **Tracking settings** moved to Variable Matrix, in groups; Krack'd FX keeps a short pointer.
 
 ### 1.3.9
 
