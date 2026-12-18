@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.13
+# KracKill$ Vision v1.3.14
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.13, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.14, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -1048,6 +1048,15 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.14
+- DAO Style: each blob is one plane. Photo, box, reticle and label draw on it together, so nothing overlaps or drifts apart.
+- Fixed the pixel dither where two photos mixed on one card.
+- Connection lines run in true 3D and hide behind photos.
+- Sharper depth sorting (32-bit depth).
+- Datamosh lands on the front-most photo, pixel by pixel.
+- Removed the Fragments "Shards" option. DAO preset starts with mosh off.
+- Faster: labels redraw a few per frame; under 3 ms a frame at max settings.
 
 ### 1.3.13
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://huggingface.co/onnx-community/depth-anything-v2-small/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.3.13</title>
+<title>KracKill$ Vision v1.3.14</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -229,7 +229,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.13</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.14</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -297,7 +297,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.3.13');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.3.14');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -423,7 +423,7 @@ col*=mix(vec3(1.),m*1.35,p3);col*=clamp(1.-dot(c*.7,c*.7)*p5,0.,1.);return vec4(
  ['Labels',['#id (x, y)','#id','(x, y)','Size','Off','Name · glitch','Name · XYZ'],0],['Label position',['Outside top left','Inside top left','Center','Below'],0],['Label size',6,32,12],['Connection opacity',0,1,.8],
  ['Mode',['Tracking only','DAO Style','Both'],0],['Photos',['All','Your photos','Science','Motoring','Civic life','News','Living','Fashion','Models','Money','Food','Nature','Music','Nightlife','Arts','Health','History'],0],['Picture inside',['Photos','Live cut-outs','Mix'],0],
  ['Spawn area',['Anywhere','Tunnel','Wall','Column','Layered'],0],['Photo blobs',1,48,14],['Photos in detected blobs',['Off','On'],0],['Space size',.1,1.5,1],['Space depth',.1,1.5,1],['Blob size',.05,.8,.26],
- ['Blob shape',['Photo','Square','Strip'],0],['Blob type',['Rect','Rounded','Circle','Goo','Torn','Shards','Lens'],0],['Border',['Off','Thin','Polaroid'],0],
+ ['Blob shape',['Photo','Square','Strip'],0],['Blob type',['Rect','Rounded','Circle','Goo','Torn','Lens'],0],['Border',['Off','Thin','Polaroid'],0],
  ['Motion',['Drift','Float','Orbit','Swarm','Rise','Fall','Forward on Z','Back on Z','Jitter','Still','Toward camera'],6],['Motion speed',0,2,.5],['Wander',0,1,.35],['Spin',0,1,0],['Lifetime (s)',1,20,7],['Respawn on beat',['Off','On'],0],
  ['Camera move',['Blob motion','Audio','Scene camera only','Pointer or tilt','Off','Sway','Corners','Push in','Pull out','Breathe','Orbit','Pan','Tilt','Spiral','Cuts','Shake'],2],['Camera speed',0,2,1],['Parallax',0,2,1],
  ['Focus depth',.5,14,4.4],['Depth of field',0,1,.25],['Fog',0,1,.2],['Swap photos',['On respawn','On beat','Never'],0],
@@ -1398,14 +1398,14 @@ OVD.track=(x,w,h,pp,st,dt,po)=>{const tk=po.trk,dm=Math.round(pp(24)),pb=dm&&po.
 const DPG=6,DPAS=2048,DPT=Math.floor(DPAS/DPG),DPPAD=8,DPMAX=KKMOB?24:80,DPTAN=Math.tan(20*Math.PI/180);
 const DPTOP=[null,'you','sci','auto','pol','news','life','fash','model','money','food','nature','music','night','art','health','history'];
 // Depth photos presets: whole looks in one pick. DAO Style honours the look of FLAW by be.of.dao, which inspired this mode (variable index: value); every value stays editable afterwards
-const DPPRE=[['DAO Style',{25:0,26:0,27:0,28:16,30:1,31:.45,61:0,64:0,32:.3,33:0,34:0,35:0,36:6,37:.5,38:.2,39:0,40:12,41:0,45:4,46:.15,47:.1,48:0,49:14,50:.7,51:1,52:2,53:3,54:0,55:.2,56:0,57:0,58:0,60:1,7:1,8:1,9:1,10:.8,12:0,13:6,14:1,15:0,16:1,17:.7,23:.45,20:5,21:0,22:10}],
+const DPPRE=[['DAO Style',{25:0,26:0,27:0,28:16,30:1,31:.45,61:0,64:0,32:.3,33:0,34:0,35:0,36:6,37:.5,38:.2,39:0,40:12,41:0,45:4,46:.15,47:.1,48:0,49:14,50:.7,51:1,52:2,53:3,54:0,55:0,56:0,57:0,58:0,60:1,7:1,8:1,9:1,10:.8,12:0,13:6,14:1,15:0,16:1,17:.7,23:.45,20:5,21:0,22:10}],
  ['Mono cut-outs',{27:4,28:7,32:.45,34:0,36:1,37:.4,49:9,50:.6,51:1,52:3,53:1,54:2,55:0,58:0,7:1,20:5}],
  ['Thermal drift',{27:0,28:20,32:.25,34:1,36:0,37:.6,49:12,50:.5,51:0,53:0,54:4,55:.4,56:0,57:1,58:.3,59:0,7:3,20:4}],
  ['Polaroid wall',{27:2,28:24,32:.22,33:1,34:0,35:2,36:1,37:.3,46:.15,47:.05,49:0,55:0,58:0,53:0,54:0,7:3,20:4}],
  ['Tunnel flight',{27:1,28:40,32:.3,34:1,35:1,36:6,37:.8,47:.35,49:1,50:.6,51:0,52:2,53:0,54:0,58:.4,59:1,7:3,20:4}],
  ['Swarm reticles',{27:0,28:22,32:.18,34:2,36:3,37:.9,38:.6,49:1,50:.4,51:1,53:0,54:0,7:1,9:0,12:2,14:1,20:6,22:10}],
  ['Live cut-outs',{26:1,27:0,28:12,29:1,32:.3,34:3,36:0,49:1,50:.5,51:0,53:0,54:0,7:0,20:1}],
- ['Datamosh storm',{26:2,27:3,28:16,34:5,36:8,49:8,50:.8,51:1,55:.9,56:1,57:3,53:0,54:1,58:.5,59:3,7:1,20:5}]];
+ ['Datamosh storm',{26:2,27:3,28:16,34:0,36:8,49:8,50:.8,51:1,55:.9,56:1,57:3,53:0,54:1,58:.5,59:3,7:1,20:5}]];
 function dpApply(v){for(const kk in v){const q=S.vars['fx_track_'+kk];if(q)q.base=v[kk]}refreshMod('mFx');if(KG==='FX')refreshMod('mVars')}
 // Randomize: only this effect's DAO Style variables (26 onward), drawn within each one's range; the photo set and the layer's other settings stay put
 function dpRand(){const f=FXD.track,v={},r=Math.random;f.p.forEach((q,j)=>{if(j<26)return;if(Array.isArray(q[1]))v[j]=Math.floor(r()*q[1].length);else{const lo=q[1],hi=q[2];v[j]=+(lo+(hi-lo)*r()).toFixed(3)}});
@@ -1432,7 +1432,7 @@ function dpUpload(rr,a,max){let n=0;const ac=rr.autoClear;rr.autoClear=false;
  for(const tl of DPS.tiles){if(n>=max)break;if(!tl.cv||a.ver[tl.i]===tl.ver)continue;if(!tl.tex){tl.tex=new THREE.CanvasTexture(tl.cv);tl.tex.minFilter=tl.tex.magFilter=THREE.LinearFilter;tl.tex.generateMipmaps=false}
   a.rt.viewport.set(tl.i%DPG*DPT,Math.floor(tl.i/DPG)*DPT,DPT,DPT);CPM.uniforms.tD.value=tl.tex;FXM.material=CPM;rr.setRenderTarget(a.rt);rr.render(FXQ,FXC);a.ver[tl.i]=tl.ver;n++}
  a.rt.viewport.set(0,0,DPAS,DPAS);rr.autoClear=ac;return n}
-const DPVS=`attribute vec4 aP,aS,aT,aV,aU,aB,aR,aM;uniform float uWarp,uWm,uTime,uN,uF;varying vec2 vUv;varying vec4 vS,vT,vV,vB,vM,vR;varying vec3 vW;varying float vZ;
+const DPVS=`attribute vec4 aP,aS,aT,aV,aU,aB,aR,aM,aL,aK;varying vec4 vL,vK;uniform float uWarp,uWm,uTime,uN,uF;varying vec2 vUv;varying vec4 vS,vT,vV,vB,vM,vR;varying vec3 vW;varying float vZ;
 void main(){vec2 q=mix(aU.xy,aU.zw,uv);vUv=q;vec2 lp=(q-.5)*vec2(aP.w*aS.x,aP.w);float c=cos(aS.y),s=sin(aS.y);lp=mat2(c,s,-s,c)*lp;vec3 wp;
  if(aR.z>.5){vec3 cx=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),cy=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);wp=aP.xyz+cx*lp.x+cy*lp.y;}
  else{float cy2=cos(aR.x),sy2=sin(aR.x),cp=cos(aR.y),sp=sin(aR.y);vec3 l=vec3(lp.x,lp.y*cp,lp.y*sp);wp=aP.xyz+vec3(l.x*cy2+l.z*sy2,l.y,-l.x*sy2+l.z*cy2);}
@@ -1442,18 +1442,32 @@ void main(){vec2 q=mix(aU.xy,aU.zw,uv);vUv=q;vec2 lp=(q-.5)*vec2(aP.w*aS.x,aP.w)
   else if(uWm<1.5){float an=uWarp*(dz*2.4-.6)*sin(uTime*.4+.5),cs=cos(an),sn=sin(an);wp.xy=mat2(cs,sn,-sn,cs)*wp.xy;}
   else if(uWm<2.5)wp.xy*=1.-uWarp*.6*dz;
   else wp.z+=sin(wp.x*1.3+uTime*2.)*cos(wp.y*1.1-uTime*1.5)*uWarp*.9;}
- vW=wp;vM=aM;vR=aR;vec4 mv=viewMatrix*vec4(wp,1.);vZ=-mv.z;gl_Position=projectionMatrix*mv;vS=aS;vT=aT;vV=aV;vB=aB;}`;
-const DPFS=`uniform sampler2D tA,tL,tD,tM;uniform float uG,uPad,uTime,uBeat,uFoc,uDof,uFog,uN,uF,uFxA,uOp,uVelo,uHit,uMo,uFront;varying vec4 vR;uniform vec4 uFR;uniform vec3 uPal[5];varying vec2 vUv;varying vec4 vS,vT,vV,vB,vM;varying vec3 vW;varying float vZ;
+ vW=wp;vM=aM;vR=aR;vL=aL;vK=aK;vec4 mv=viewMatrix*vec4(wp,1.);vZ=-mv.z;gl_Position=projectionMatrix*mv;vS=aS;vT=aT;vV=aV;vB=aB;}`;
+const DPFS=`uniform sampler2D tA,tL,tD,tM,tFD,tLb;uniform vec2 uFZ;uniform float uLbH,uBx,uBw,uBo,uFo,uMk,uMs;varying vec4 vL,vK;uniform float uG,uPad,uTime,uBeat,uFoc,uDof,uFog,uN,uF,uFxA,uOp,uVelo,uHit,uMo,uFront;varying vec4 vR;uniform vec4 uFR;uniform vec3 uPal[5];varying vec2 vUv;varying vec4 vS,vT,vV,vB,vM;varying vec3 vW;varying float vZ;
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}
 float sdB(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
 vec3 pal(float k){int i=int(mod(floor(k*5.),5.));return i==0?uPal[0]:i==1?uPal[1]:i==2?uPal[2]:i==3?uPal[3]:uPal[4];}
 vec3 samp(vec2 cu,float b){cu=clamp(cu,0.,1.);
- if(vV.w>.5&&mod(vR.w,2.)<.5)return texture2D(tD,vec2(mix(vB.x,vB.z,cu.x),1.-mix(vB.y,vB.w,1.-cu.y))).rgb;
+ if(vV.w>.5&&mod(floor(vR.w+.5),2.)<.5)return texture2D(tD,vec2(mix(vB.x,vB.z,cu.x),1.-mix(vB.y,vB.w,1.-cu.y))).rgb;
  if(vT.x<0.)return pal(vT.w)*(.55+.3*cu.y);
- float a=vS.x;vec2 u=cu;float cf=mod(vR.w,2.);if(cf>.5)u=mix(vB.xy,vB.zw,cu);else{if(a>=1.)u.y=.5+(cu.y-.5)/a;else u.x=.5+(cu.x-.5)*a;if(vT.y<0.)u.x=1.-u.x;}
- float ts=1./uG,col=mod(vT.x,uG),row=floor(vT.x/uG);return texture2D(tA,vec2(col,row)*ts+uPad+u*(ts-2.*uPad),b).rgb;}
+ float a=vS.x;vec2 u=cu;float rw=floor(vR.w+.5),cf=mod(rw,2.);if(cf>.5)u=mix(vB.xy,vB.zw,cu);else{if(a>=1.)u.y=.5+(cu.y-.5)/a;else u.x=.5+(cu.x-.5)*a;if(vT.y<0.)u.x=1.-u.x;}
+ float ti=floor(vT.x+.5),ts=1./uG,col=mod(ti,uG),row=floor((ti+.5)/uG);return texture2D(tA,vec2(col,row)*ts+uPad+u*(ts-2.*uPad),b).rgb;}
 void main(){float a=vS.x,sh=vS.w;vec2 cu=vUv,p=(cu-.5)*vec2(a,1.);float d;
+ // the label lives in the blob's plane too: a band above (or below) the picture, read from the label sheet
+ float ppu=1./max(fwidth(vUv.y),1e-5),band=vK.z;
+ if(vK.w>.5&&(cu.y>1.||cu.y<0.)){float ly=cu.y>1.?(cu.y-1.)/band:(cu.y+band)/band,px=cu.x*a/band*32.;if(px>vK.x||px<0.)discard;
+  vec4 tx=texture2D(tLb,vec2(px/512.,1.-(floor(vL.w+.5)*32.+(1.-ly)*32.)/uLbH));float ta=tx.a*uBo*vS.z;if(ta<.3)discard;
+  if(uVelo>.5||uFront>.5)discard;gl_FragColor=vec4(vL.rgb*ta,ta);return;}
+ // the tracking box and reticle, in the same plane as the picture (widths in screen pixels)
+ vec2 q2=(cu-.5)*vec2(a,1.);float bpx=-sdB(q2,vec2(a*.5,.5))*ppu,bm=0.,cm=0.;
+ if(uBx<.5)bm=step(0.,bpx)*step(bpx,uBw);
+ else if(uBx<1.5){float L=.16*min(a,1.);bm=(abs(q2.x)>a*.5-L&&abs(q2.y)>.5-L)?step(0.,bpx)*step(bpx,uBw*1.4):0.;}
+ vec2 qp=abs(q2)*ppu;
+ if(uMk<.5)cm=((qp.x<uBw*.6&&qp.y<uMs)||(qp.y<uBw*.6&&qp.x<uMs))?1.:0.;
+ else if(uMk<1.5)cm=length(q2)*ppu<uMs*.45?1.:0.;
+ else if(uMk<2.5)cm=abs(length(q2)*ppu-uMs*.6)<uBw*.5?1.:0.;
+ float hud=max(bm,cm)*uBo;
  if(sh>6.5){vec2 q=cu-.5;float r=length(q*vec2(a,1.))/(.5*min(a,1.));cu=.5+q*(.55+.45*r*r);}
  if(sh<.5||(sh>5.5&&sh<6.5))d=sdB(p,vec2(a*.5,.5));
  else if(sh<1.5)d=sdB(p,vec2(a*.5,.5)-.07)-.07;
@@ -1461,7 +1475,8 @@ void main(){float a=vS.x,sh=vS.w;vec2 cu=vUv,p=(cu-.5)*vec2(a,1.);float d;
  else if(sh<3.5){float an=atan(p.y,p.x);d=length(p)-.43*min(a,1.)*(1.+.09*sin(an*5.+uTime*2.7+vT.w*40.)+.05*sin(an*3.-uTime*1.9+vT.w*17.));}
  else if(sh<4.5){float m=texture2D(tL,vec2(mix(vB.x,vB.z,cu.x),mix(vB.y,vB.w,1.-cu.y))).r;d=max((.5-m)*.08,sdB(p,vec2(a*.5,.5)));}
  else d=sdB(p,vec2(a*.5,.5)-.035)+(vn(p*16.+vT.w*9.)-.5)*.05+(vn(p*55.+3.)-.5)*.014;
- float aa=max(fwidth(d),1e-4),m=1.-smoothstep(-aa,aa,d);if(m<.22)discard;
+ float aa=max(fwidth(d),1e-4),m=1.-smoothstep(-aa,aa,d);if(m<.22&&hud<.5)discard;m=max(m,step(.5,hud));
+ if(uFront>1.5){gl_FragColor=vec4(clamp((vW.z-uFZ.x)/uFZ.y,0.,1.),0.,0.,1.);return;}
  if(uVelo>.5){vec2 vv=uFront>.5?vM.xy:vV.xy;gl_FragColor=vec4(vv*8.+.5,0.,1.);return;}
  float fx=vT.z,A=uFxA*uHit,bi=min(uDof*abs(vZ-uFoc)*1.1,3.),tq=floor(uTime*12.)+vT.w*91.;vec3 c;
  // glitches that move the picture inside the card (8-15); A already carries the hit (kick, snare, hats or beat)
@@ -1477,14 +1492,16 @@ void main(){float a=vS.x,sh=vS.w;vec2 cu=vUv,p=(cu-.5)*vec2(a,1.);float d;
  else if(fx>14.5){float n=mix(90.,18.,A);vec2 g=vec2(n*a,n);c=samp((floor(cu*g)+.5)/g,bi);float q=mix(24.,3.,A);c=floor(c*q)/q;}
  else c=samp(cu,bi);
  // z-space datamosh: the mosh is worked out in the grid's front view and projected back along Z onto the first two photos it meets
- if(uMo>.001&&uFront<.5&&vM.z>0.){vec2 fu=(vW.xy-uFR.xy)/uFR.zw*.5+.5;if(fu.x>0.&&fu.x<1.&&fu.y>0.&&fu.y<1.){vec4 mm=texture2D(tM,fu);c=mix(c,mm.rgb/max(mm.a,.001),clamp(mm.a,0.,1.)*uMo*vM.z);}}
- float l=dot(c,vec3(.299,.587,.114)),la=1.,uLook=floor(vM.w/10.),uCe=mod(vM.w,10.);
+ if(uMo>.001&&uFront<.5){vec2 fu=(vW.xy-uFR.xy)/uFR.zw*.5+.5;if(fu.x>0.&&fu.x<1.&&fu.y>0.&&fu.y<1.){float fz=texture2D(tFD,fu).r,mz=clamp((vW.z-uFZ.x)/uFZ.y,0.,1.),gp=fz-mz,w=gp<.012?1.:gp<.12?.5:0.;vec4 mm=texture2D(tM,fu);c=mix(c,mm.rgb/max(mm.a,.001),clamp(mm.a,0.,1.)*uMo*w);}}
+ float mw=floor(vM.w+.5),l=dot(c,vec3(.299,.587,.114)),la=1.,uLook=floor((mw+.5)/10.),uCe=mw-uLook*10.;
  if(fx>13.5&&fx<14.5)c+=smoothstep(.012,0.,abs(cu.y-fract(uTime*.6+vT.w)))*A;
  if(fx>2.5&&fx<3.5){float n=mix(60.,20.,A);float r=length(fract(cu*vec2(n*a,n))-.5),rd=.72*sqrt(1.-l),dt=1.-smoothstep(rd-.07,rd+.07,r);c=mix(c,mix(vec3(.95,.94,.9),vec3(.07),dt),A);}
  if(fx>3.5&&fx<4.5)c=mix(c,mix(uPal[3]*.22,uPal[0],l),A);
  if(fx>4.5&&fx<5.5)c=mix(c,1.-c,uBeat*A);
  if(fx>5.5&&fx<6.5)c*=1.-A*.5*step(.5,fract(gl_FragCoord.y*.25));
  // look: how the picture is cut out of its card
+ // cut-out looks key from a softened copy of the photo (a lower mip level), so they cut clean shapes instead of salt-and-pepper speckle
+ if(uLook>.5&&uLook<3.5)l=mix(l,dot(samp(cu,bi+2.4),vec3(.299,.587,.114)),.85);
  if(uLook>.5&&uLook<1.5)la=smoothstep(.1,.42,l);
  else if(uLook>1.5&&uLook<2.5)la=1.-smoothstep(.58,.9,l);
  else if(uLook>2.5&&uLook<3.5){float t=smoothstep(.44,.56,l);c=vec3(t);la=t;}
@@ -1500,20 +1517,29 @@ void main(){float a=vS.x,sh=vS.w;vec2 cu=vUv,p=(cu-.5)*vec2(a,1.);float d;
  else if(uCe>4.5)c=mix(uPal[3]*.2,uPal[0],l);
  float bd=vV.z;if(bd>1.5&&sh<1.5){float pi=sdB(p-vec2(0.,.05),vec2(a*.5-.05,.5-.11));c=mix(c,vec3(.94,.92,.87),step(0.,pi));}
  else if(bd>.5)c=mix(vec3(.06),c,smoothstep(0.,.014,-d));
- float al=m*la*vS.z*uOp*(1.-uFog*smoothstep(uN,uF*1.05,vZ));if(al<.22)discard;gl_FragColor=vec4(c*al,vR.w>1.5?al*.15:al);}`;
+  // the label inside the picture (inside top left or centre)
+ if(vK.w>.5&&vK.y>.5&&vK.y<2.5){float y0=vK.y<1.5?1.-band:.5-band*.5;if(cu.y>y0&&cu.y<y0+band){float ly=(cu.y-y0)/band,px=cu.x*a/band*32.-(vK.y<1.5?6.:(a/band*32.-vK.x)*.5);if(px>0.&&px<vK.x){float ta=texture2D(tLb,vec2(px/512.,1.-(floor(vL.w+.5)*32.+(1.-ly)*32.)/uLbH)).a;c=mix(c,vL.rgb,ta*uBo);la=max(la,ta);}}}
+ if(uBx>1.5&&uBx<2.5)c=mix(c,vL.rgb,uFo);
+ c=mix(c,vL.rgb,clamp(hud,0.,1.));la=max(la,step(.5,hud));
+ float al=m*la*vS.z*uOp*(1.-uFog*smoothstep(uN,uF*1.05,vZ));if(al<.22)discard;gl_FragColor=vec4(c*al,floor(vR.w+.5)>1.5?al*.15:al);}`;
 const DPMS=`uniform sampler2D tC,tF,tV;uniform float uK,uMd,uDec;uniform vec2 uRes;varying vec2 vUv;
 void main(){vec4 cur=texture2D(tC,vUv);vec2 uv=vUv;if(uMd>.5&&uMd<1.5){vec2 b=uRes/16.;uv=(floor(vUv*b)+.5)/b;}
  vec4 vv=texture2D(tV,uv);vec2 v=vv.a>.5?(vv.xy-.5)/8.:vec2(0.);vec4 pr=texture2D(tF,vUv-v)*uDec;
  gl_FragColor=cur*(1.-uK*pr.a)+pr*uK;}`;
 function dpMake(){const g0=new THREE.PlaneGeometry(1,1,6,6),g=new THREE.InstancedBufferGeometry();g.index=g0.index;g.setAttribute('position',g0.getAttribute('position'));g.setAttribute('uv',g0.getAttribute('uv'));
- const N=DPMAX*4,at={};['aP','aS','aT','aV','aU','aB','aR','aM'].forEach(n=>{const b=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);b.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,b);at[n]=b});g.instanceCount=0;
- const un={tA:{value:null},tL:{value:null},tD:{value:null},uG:{value:DPG},uPad:{value:DPPAD/DPAS},uTime:{value:0},uBeat:{value:0},uFoc:{value:4},uDof:{value:0},uFog:{value:0},uN:{value:2},uF:{value:8},uFxA:{value:0},uOp:{value:1},uVelo:{value:0},uHit:{value:1},uWarp:{value:0},uWm:{value:0},tM:{value:null},uMo:{value:0},uFront:{value:0},uFR:{value:new THREE.Vector4(0,0,1,1)},uPal:{value:PALV}};
+ const N=DPMAX*4,at={};['aP','aS','aT','aV','aU','aB','aR','aM','aL','aK'].forEach(n=>{const b=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);b.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,b);at[n]=b});g.instanceCount=0;
+ const un={tA:{value:null},tL:{value:null},tD:{value:null},uG:{value:DPG},uPad:{value:DPPAD/DPAS},uTime:{value:0},uBeat:{value:0},uFoc:{value:4},uDof:{value:0},uFog:{value:0},uN:{value:2},uF:{value:8},uFxA:{value:0},uOp:{value:1},uVelo:{value:0},uHit:{value:1},uWarp:{value:0},uWm:{value:0},tM:{value:null},tFD:{value:null},tLb:{value:null},uLbH:{value:1},uBx:{value:3},uBw:{value:2},uBo:{value:1},uFo:{value:0},uMk:{value:3},uMs:{value:8},uFZ:{value:new THREE.Vector2(0,1)},uMo:{value:0},uFront:{value:0},uFR:{value:new THREE.Vector4(0,0,1,1)},uPal:{value:PALV}};
  const mat=new THREE.ShaderMaterial({uniforms:un,vertexShader:DPVS,fragmentShader:DPFS,side:THREE.DoubleSide,transparent:true,depthTest:true,depthWrite:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,extensions:{derivatives:true}});
  const vmat=new THREE.ShaderMaterial({uniforms:un,vertexShader:DPVS,fragmentShader:DPFS,side:THREE.DoubleSide,depthTest:true,depthWrite:true,blending:THREE.NoBlending,extensions:{derivatives:true}});
- const mesh=new THREE.Mesh(g,mat);mesh.frustumCulled=false;const sc=new THREE.Scene();sc.add(mesh);const cam=new THREE.PerspectiveCamera(40,16/9,.05,80),fc=new THREE.OrthographicCamera(-1,1,1,-1,.01,200);
+ const mesh=new THREE.Mesh(g,mat);mesh.frustumCulled=false;const sc=new THREE.Scene();sc.add(mesh);
+ const lbc=document.createElement('canvas');lbc.width=512;lbc.height=DPMAX*32;const lbt=new THREE.CanvasTexture(lbc);lbt.minFilter=lbt.magFilter=THREE.LinearFilter;lbt.generateMipmaps=false;un.tLb.value=lbt;un.uLbH.value=lbc.height;
+ const NL=24000,lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NL*3),3).setUsage(THREE.DynamicDrawUsage));lg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(NL*3),3).setUsage(THREE.DynamicDrawUsage));lg.setDrawRange(0,0);
+ const lnm=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,depthTest:true,depthWrite:false}),ln=new THREE.LineSegments(lg,lnm);ln.frustumCulled=false;ln.renderOrder=2;
+ const pg2=new THREE.BufferGeometry();pg2.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3000*3),3).setUsage(THREE.DynamicDrawUsage));pg2.setAttribute('color',new THREE.BufferAttribute(new Float32Array(3000*3),3).setUsage(THREE.DynamicDrawUsage));pg2.setDrawRange(0,0);
+ const ptm=new THREE.PointsMaterial({size:4,sizeAttenuation:false,vertexColors:true,transparent:true,depthTest:true,depthWrite:false}),pt=new THREE.Points(pg2,ptm);pt.frustumCulled=false;pt.renderOrder=3;sc.add(ln,pt);const cam=new THREE.PerspectiveCamera(40,16/9,.05,80),fc=new THREE.OrthographicCamera(-1,1,1,-1,.01,200);
  const mm=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tF:{value:null},tV:{value:null},uK:{value:0},uMd:{value:0},uDec:{value:.985},uRes:{value:new THREE.Vector2(1,1)}},vertexShader:FXVS,fragmentShader:DPMS,depthTest:false,depthWrite:false});
- return{g,at,mat,vmat,mesh,sc,cam,fc,mm,un,cards:new Map(),field:[],cx:0,cy:0,dz:0,lb:-9,kt:0,lt:fxT,w:0,h:0,rc:null,rv:null,m1:null,m2:null,mo:null,lab:null}}
-function dpFree(po){const D=po.dp;if(!D)return;['rc','rv','m1','m2','fr'].forEach(k=>{if(D[k])D[k].dispose()});if(D.lab)D.lab.dispose();D.g.dispose();D.mat.dispose();D.vmat.dispose();D.mm.dispose();po.dp=null}
+ return{g,at,mat,vmat,mesh,sc,cam,fc,mm,lbc,lbt,lt:[],ltt:new Float32Array(DPMAX),lw:new Float32Array(DPMAX),ln,pt,lg,pg2,lnm,ptm,lbd:0,un,cards:new Map(),field:[],cx:0,cy:0,dz:0,lb:-9,kt:0,lt:fxT,w:0,h:0,rc:null,rv:null,m1:null,m2:null,mo:null,lab:null}}
+function dpFree(po){const D=po.dp;if(!D)return;['rc','rv','m1','m2','fr','fd'].forEach(k=>{if(D[k])D[k].dispose()});if(D.lab)D.lab.dispose();D.g.dispose();D.mat.dispose();D.lbt.dispose();D.lg.dispose();D.pg2.dispose();D.lnm.dispose();D.ptm.dispose();D.vmat.dispose();D.mm.dispose();po.dp=null}
 // the same Z warp the card vertices get, for the boxes and links that sit on them
 function dpWarp(p,cp,uN,uF,wk){const w=wk[0];if(!(w>.001))return p;const z=p.distanceTo(cp),dz=clamp((z-uN)/Math.max(uF-uN,.1),0,1),t=wk[2],m=wk[1];
  if(m===0){const r=Math.hypot(p.x,p.y),f=Math.sin(r*2.2-t*3+z*.9)*w*.12*z;if(r>1e-3){p.x+=p.x/r*f;p.y+=p.y/r*f}}
@@ -1521,7 +1547,7 @@ function dpWarp(p,cp,uN,uF,wk){const w=wk[0];if(!(w>.001))return p;const z=p.dis
  else if(m===2){const f=1-w*.6*dz;p.x*=f;p.y*=f}else p.z+=Math.sin(p.x*1.3+t*2)*Math.cos(p.y*1.1-t*1.5)*w*.9;return p}
 // One Euro filter: low lag on fast moves, steady when still
 function dpOE(st,x,dt,mc){if(st.x==null){st.x=x;st.d=0;return x}const al=fc=>1/(1+1/(2*Math.PI*fc*dt)),dx=(x-st.x)/dt;st.d+=al(1)*(dx-st.d);st.x+=al(mc+.6*Math.abs(st.d))*(x-st.x);return st.x}
-const dpH=n=>{n=(n*2654435761)>>>0;n^=n>>>15;n=Math.imul(n,2246822519)>>>0;n^=n>>>13;return(n>>>0)/4294967296};
+const dpCol=new THREE.Color();const dpH=n=>{n=(n*2654435761)>>>0;n^=n>>>15;n=Math.imul(n,2246822519)>>>0;n^=n>>>13;return(n>>>0)/4294967296};
 function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if(!md){if(po.dp)dpFree(po);return null}
  const W=po.w,H=po.h,asp=W/H,D=po.dp||(po.dp=dpMake()),dt=clamp(fxT-D.lt,1/240,.1);D.lt=fxT;const tk=po.trk,tr=[];
  // photos: keep the atlas topped up a tile or two at a time, and rotate one unseen tile every 2.5 s so the whole set comes round
@@ -1531,21 +1557,22 @@ function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if
  const A=dpAtlas(rr);dpUpload(rr,A,rr===R?2:99);
  // the space is the viewer's own grid box (it follows the grid's length and position), scaled by Space size and Space depth
  const GX=2.4*Math.max(.1,k(30)||1),GY0=-1.5,GY1=1.6,fd=Math.max(.05,k(31)||1),gs=grid.scale.z||1,gz=grid.position.z||0,zN=4.4+1.6,zB=Math.min(zN-1,gz-2.4*gs),zBk=zN-(zN-zB)*fd,
-  SX=GX,SY=(GY1-GY0)/2*Math.max(.1,k(30)||1),SZ=(zN-zBk)/2,GC=new THREE.Vector3(0,(GY0+GY1)/2,(zN+zBk)/2),cs=k(32)||.26,par=k(44),shp=[0,1,2,3,5,6,7][Math.round(k(34))]??0,bdr=Math.round(k(35)),src=Math.round(k(26)),fxs=Math.round(k(49)),fxm=Math.round(k(51));
+  SX=GX,SY=(GY1-GY0)/2*Math.max(.1,k(30)||1),SZ=(zN-zBk)/2,GC=new THREE.Vector3(0,(GY0+GY1)/2,(zN+zBk)/2),cs=k(32)||.26,par=k(44),shp=[0,1,2,3,5,7][Math.round(k(34))]??0,bdr=Math.round(k(35)),src=Math.round(k(26)),fxs=Math.round(k(49)),fxm=Math.round(k(51));
  const nb=lastBeat!==D.lb;D.lb=lastBeat;
  // the camera is the viewer's own (orbit, pan, camera keys and paths): the photo space stays put in the grid while the view turns round it
- const cmr=D.cam;cmr.copy(cam);cmr.updateMatrixWorld();
+ const cmr=D.cam;cmr.copy(cam);cmr.near=.25;cmr.far=Math.max(40,cam.position.length()+60);cmr.updateProjectionMatrix();cmr.updateMatrixWorld();/* a tight depth range so blobs a hair apart never flicker through each other */
  const cp=cmr.position.clone().sub(GC),cd=cmr.position.length(),near=Math.max(.15,cd-SZ*1.2),far=cd+SZ*1.2,rng=far-near,mid=cd;
  // ---- photo blobs: spawned at random spots in the depth range, moving by the Motion setting, respawned when their life ends ----
  const NB=Math.min(Math.round(k(28)),DPMAX),area=Math.round(k(27)),mo=Math.round(k(36)),ms=k(37),wa=k(38),spin=k(39),life=Math.max(1,k(40)||7);
  const fac=Math.round(k(61))===1?1:0;
  // blobs live in a box in the scene's own space (width ±Space size, depth ±Space depth) and keep their own facing, so from the side they turn edge-on
- const spawn=(b,first,ix)=>{const r=Math.random;b.sd=r();b.s2=r();b.s3=r();const nb2=Math.max(1,NB),sl=((ix??0)+.5+(r()-.5)*.4)/nb2;let x=(r()*2-1)*SX,y=(r()*2-1)*SY,z=(sl*2-1)*SZ,yaw=0,pit=0;
+ const spawn=(b,first,ix)=>{const r=Math.random;b.ix=ix??0;b.sd=r();b.s2=r();b.s3=r();const nb2=Math.max(1,NB),sl=((ix??0)+.5+(r()-.5)*.4)/nb2;let x=(r()*2-1)*SX,y=(r()*2-1)*SY,z=(sl*2-1)*SZ,yaw=0,pit=0;
   if(area===1){const an=r()*6.283,rr2=Math.min(SX,SY)*(.75+r()*.25);x=Math.cos(an)*rr2;y=Math.sin(an)*rr2}
   else if(area===2){const n2=Math.max(1,Math.round(Math.sqrt(NB*SX/SY))),m2=Math.max(1,Math.ceil(NB/n2)),i2=Math.floor(r()*n2*m2);x=((i2%n2+.5)/n2*2-1)*SX;y=((Math.floor(i2/n2)+.5)/m2*2-1)*SY;z=-SZ}
   else if(area===3){x=(r()-.5)*.35*SX;z=(r()*2-1)*SZ}
   else if(area===4){z=(Math.floor(r()*5)/4*2-1)*SZ;x*=.6;y*=.6}
-  if(!first&&mo===6)z=-SZ;if(!first&&mo===7)z=SZ;if(!first&&mo===10){const L=cp.length()||1;x=clamp(-cp.x/L*SX+(r()-.5)*SX,-SX,SX);y=clamp(-cp.y/L*SY+(r()-.5)*SY,-SY,SY);z=clamp(-cp.z/L*SZ+(r()-.5)*SZ*.5,-SZ,SZ)}
+  if(!first&&mo===6)z=-SZ*(1-r()*.12);if(!first&&mo===7)z=SZ*(1-r()*.12);
+  z+=(((ix??0)%97)/97-.5)*Math.min(.3,SZ*.04)+(r()-.5)*.02;if(!first&&mo===10){const L=cp.length()||1;x=clamp(-cp.x/L*SX+(r()-.5)*SX,-SX,SX);y=clamp(-cp.y/L*SY+(r()-.5)*SY,-SY,SY);z=clamp(-cp.z/L*SZ+(r()-.5)*SZ*.5,-SZ,SZ)}
   if(fac===1&&area!==2){yaw=(r()-.5)*2.4;pit=(r()-.5)*1.1}
   Object.assign(b,{lk:Math.floor(r()*7),ce:Math.floor(r()*6),bl:r()<.5?1:0,cz:1/(1.6+r()*2.4),cu:r(),cv:r(),x,y,z,x0:x,y0:y,z0:z,vx:(r()-.5),vy:(r()-.5),vz:(r()-.5),ph:r()*6.283,rot:0,yaw,pit,bill:fac===2?1:0,born:fxT,end:fxT+life*(.6+r()*.8),a:first?r()*.5:0,sw:fxT,big:area===4?(.6+r()*.6):0});if(Math.round(k(48))!==2||b.tile==null)b.tile=-1};
  while(D.field.length<NB){const b={id:-1-D.field.length-(D.nid=(D.nid||0)+1)*100};spawn(b,true,D.field.length);D.field.push(b)}D.field.length=NB;
@@ -1590,7 +1617,7 @@ function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if
  // front view ranks: the mosh beam lands on the first photo it meets from the front, then the second, then stops
  {const fr=inst.slice().sort((a,b)=>b.z-a.z);fr.forEach((o,ii)=>{let n2=0;const ha=o.h*.7;for(let jj=0;jj<ii&&n2<2;jj++){const q=fr[jj];if(Math.abs(q.x-o.x)<(q.h*.7+ha)&&Math.abs(q.y-o.y)<(q.h+o.h)*.5)n2++}o.rk=n2})}
  inst.sort((a,b)=>b.d-a.d);
- const at=D.at,aP=at.aP.array,aS=at.aS.array,aT=at.aT.array,aV=at.aV.array,aU=at.aU.array,aB=at.aB.array,aR=at.aR.array,aM=at.aM.array;let n=0;const NMAX=DPMAX*4,ca=Math.round(k(33));let nearZ=1e9;inst.forEach(o=>nearZ=Math.min(nearZ,o.d));
+ const at=D.at,aP=at.aP.array,aS=at.aS.array,aT=at.aT.array,aV=at.aV.array,aU=at.aU.array,aB=at.aB.array,aR=at.aR.array,aM=at.aM.array,aL=at.aL.array,aK=at.aK.array;let n=0;const NMAX=DPMAX*4,ca=Math.round(k(33));let nearZ=1e9;inst.forEach(o=>nearZ=Math.min(nearZ,o.d));
  const wk=[k(58),Math.round(k(59)),fxT];
  const GN=['','RGB','MOSAIC','HALFTONE','DUOTONE','INVERT','SCANLINE','HOLD','BLOCKS','TEAR','SMEAR','SLICE','WAVE','INTERLACE','SCAN','CRUSH'],hm=Math.round(k(52)),hit=hm===0?1:hm===1?Math.max(SV.beat,.15):hm===2?SV.lo:hm===3?SV.mi:SV.hi,hud=[];
  inst.forEach(o=>{const c=o.c,tl=c.tile>=0?T[c.tile]:null;let a=ca===1?1:ca===2?2.4:clamp(tl?tl.asp:1.3,.62,1.7);if(o.tr&&ca===0&&c.bb){const bw=(c.bb[2]-c.bb[0])*asp,bh=c.bb[3]-c.bb[1];if(bh>0&&bw>0)a=clamp(bw/bh,.5,2.2)}
@@ -1599,6 +1626,11 @@ function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if
   if(c.gs==null||(nb&&dpH(FRN+(c.id>>>0))<.5))c.gs=Math.random();let fx=fxs;if(fxm===1&&fxs)fx=1+Math.floor(c.gs*15);else if(fxm===2&&o.d>nearZ+rng*.3)fx=0;
   if(fx===7&&c.hx&&FRN%4){o.x=c.hx[0];o.y=c.hx[1]}else if(fx===7)c.hx=[o.x,o.y];
   const pc=src===1||(src===2&&c.sd<.5)?1:0,bb=c.bb||[c.s2*.6,c.s3*.6,c.s2*.6+.4,c.s3*.6+.4*asp/1.6],sh=!o.tr&&shp===4?3:shp;
+  const cmd=Math.round(k(8)),idn=((c.id<0?-c.id:c.id)%999)+1,lbm=Math.round(k(20)),lbOn=!o.tr&&lbm!==4,lpos=Math.round(k(21)),band=clamp(k(22)/100,.05,.4);
+  dpCol.set(cmd===0?CL.ac:cmd===1?'#ffffff':cmd===2?S.pal[idn%S.pal.length]:rgbHex(BE.c.map(v=>40+v*215)));
+  const row=Math.min(DPMAX-1,c.ix||0);if(lbOn){const sp2=[Math.round(sx*W),Math.round((1-sy)*H)],nm=String((c.tile>=0?c.tile:0)+1).padStart(2,'0')+' '+(tl&&tl.nm||'IMAGE'),gq=GN[fx]?GN[fx]+' '+Math.round(k(50)*hit*9)*10:'';
+   const lt=lbm===5?nm+(gq?' · '+gq:''):lbm===6?nm+'  X'+(o.x>=0?'+':'')+o.x.toFixed(1)+' Y'+(o.y>=0?'+':'')+o.y.toFixed(1)+' Z'+(o.z>=0?'+':'')+o.z.toFixed(1):lbm===0?'#'+idn+' ('+sp2[0]+', '+sp2[1]+')':lbm===1?'#'+idn:lbm===2?'('+sp2[0]+', '+sp2[1]+')':Math.round(o.h*a*100)/100+'×'+Math.round(o.h*100)/100;
+   if(D.lt[row]!==lt&&(!D.lt[row]||fxT-(D.ltt[row]||0)>.3)&&(D.lrf!==fxT?(D.lrf=fxT,D.lrn=0,1):D.lrn<3)){D.lrn++;D.lt[row]=lt;D.ltt[row]=fxT;const x2=D.lbc.getContext('2d');x2.clearRect(0,row*32,512,32);x2.font='22px "Share Tech Mono",monospace';x2.textBaseline='middle';x2.fillStyle='#fff';x2.fillText(lt,2,row*32+17);D.lw[row]=Math.min(510,x2.measureText(lt).width+4);D.lbd=1;(D.ldr||(D.ldr=new Set())).add(row)}}
   const pieces=sh===6?[[0,.26,-.05,-.04],[.26,.52,.04,.03],[.52,.77,-.02,.05],[.77,1,.06,-.03]]:[[0,1,0,0]];
   pieces.forEach(([u0,u1,dz,dr])=>{if(n>=NMAX)return;const i4=n*4;aM[i4]=c.fvx||0;aM[i4+1]=c.fvy||0;aM[i4+2]=o.rk===0?1:o.rk===1?.55:0;aM[i4+3]=0;aP[i4]=o.x;aP[i4+1]=o.y;aP[i4+2]=o.z+dz*1.2;aP[i4+3]=o.h;aR[i4]=o.yaw||0;aR[i4+1]=o.pit||0;aR[i4+2]=o.bill?1:0;
    {const lk0=Math.round(k(53)),ce0=Math.round(k(54)),bm=Math.round(k(63));aM[i4+3]=(lk0===7?(c.lk||0):lk0)*10+(ce0===6?(c.ce||0):ce0);
@@ -1606,27 +1638,34 @@ function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if
      else if(fm===2){cf=1;const hw2=o.h*a/2,hh2=o.h/2,lx=o.x-GC.x,ly=o.y-GC.y;aB[i4]=.5+(lx-hw2)/(2*SX);aB[i4+2]=.5+(lx+hw2)/(2*SX);aB[i4+1]=.5+(ly-hh2)/(2*SX);aB[i4+3]=.5+(ly+hh2)/(2*SX)}}
     aR[i4+3]=cf+((bm===1||(bm===2&&c.bl))?2:0)}
    aS[i4]=a;aS[i4+1]=o.rot+dr;aS[i4+2]=clamp(c.a,0,1);aS[i4+3]=sh;aT[i4]=c.tile;aT[i4+1]=c.sd<.3?-1:1;aT[i4+2]=fx;aT[i4+3]=c.sd;
-   aV[i4]=vx;aV[i4+1]=vy;aV[i4+2]=bdr;aV[i4+3]=pc;aU[i4]=u0;aU[i4+1]=0;aU[i4+2]=u1;aU[i4+3]=1;if(!(aR[i4+3]%2)){aB[i4]=bb[0];aB[i4+1]=bb[1];aB[i4+2]=bb[2];aB[i4+3]=bb[3]}n++});
+   aV[i4]=vx;aV[i4+1]=vy;aV[i4+2]=bdr;aV[i4+3]=pc;aU[i4]=u0;aU[i4+1]=lbOn&&lpos===3?-band:0;aU[i4+2]=u1;aU[i4+3]=lbOn&&lpos===0?1+band:1;aL[i4]=dpCol.r;aL[i4+1]=dpCol.g;aL[i4+2]=dpCol.b;aL[i4+3]=row;aK[i4]=D.lw[row]||0;aK[i4+1]=lpos;aK[i4+2]=band;aK[i4+3]=lbOn?1:0;if(!(aR[i4+3]%2)){aB[i4]=bb[0];aB[i4+1]=bb[1];aB[i4+2]=bb[2];aB[i4+3]=bb[3]}n++});
   // the photo blob as a tracking box: its rectangle on screen, for the boxes, reticles, ids, connections and labels
-  if(!o.tr&&c.a>.05){const hw=o.h*a/2,hh=o.h/2,ctr=new THREE.Vector3(o.x,o.y,o.z),cr=[];v3.copy(ctr).project(cmr);if(v3.z>1)return;
-   const cy2=Math.cos(o.yaw||0),sy2=Math.sin(o.yaw||0),cpi=Math.cos(o.pit||0),spi=Math.sin(o.pit||0),q=new THREE.Vector3();
-   [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].forEach(([lx0,ly0])=>{const rc=Math.cos(o.rot||0),rs=Math.sin(o.rot||0),lx=lx0*rc-ly0*rs,ly=lx0*rs+ly0*rc;if(o.bill){q.set(lx,ly,0).applyQuaternion(cmr.quaternion).add(ctr)}else{const y1=ly*cpi,z1=ly*spi;q.set(lx*cy2+z1*sy2+o.x,y1+o.y,-lx*sy2+z1*cy2+o.z)}dpWarp(q,cmr.position,near,far,wk);q.project(cmr);cr.push([q.x*.5+.5,.5-q.y*.5])});
-   const x0=Math.min(...cr.map(p=>p[0])),x1=Math.max(...cr.map(p=>p[0])),y0=Math.min(...cr.map(p=>p[1])),y1=Math.max(...cr.map(p=>p[1])),qd=[cr[3],cr[2],cr[0]];
-   if(x1>-.1&&x0<1.1&&y1>-.1&&y0<1.1){const wc=new THREE.Vector3(o.x,o.y,o.z);dpWarp(wc,cmr.position,near,far,wk);o.wx=wc.x;o.wy=wc.y;o.wz=wc.z}hud.push({w3:[o.wx,o.wy,o.wz],q:qd,ar:a,id:((c.id<0?-c.id:c.id)%999)+1,x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0,age:1,miss:Math.round((1-c.a)*6),m:1,z:o.d,nm:String((c.tile>=0?c.tile:0)+1).padStart(2,'0')+' '+(tl&&tl.nm||'IMAGE'),g:GN[fx]?GN[fx]+' '+Math.round(k(50)*hit*99):'',p:'X'+(o.x>=0?'+':'')+o.x.toFixed(2)+' Y'+(o.y>=0?'+':'')+o.y.toFixed(2)+' Z'+(o.z>=0?'+':'')+o.z.toFixed(2)+' · '+Math.round(c.a*100)+'%'})}});
- D.hud=hud;D.pj=(x,y,z)=>{v3.set(x,y,z).project(cmr);return v3.z>1||v3.z<-1?null:[v3.x*.5+.5,.5-v3.y*.5]};D.g.instanceCount=n;for(const kk in at)at[kk].needsUpdate=true;
+  if(!o.tr&&c.a>.05)hud.push({x:o.x,y:o.y,z:o.z,id:idn,ix:c.ix,a:c.a,col:dpCol.getHex()})});
+ D.hud=null;D.pj=(x,y,z)=>{v3.set(x,y,z).project(cmr);return v3.z>1||v3.z<-1?null:[v3.x*.5+.5,.5-v3.y*.5]};D.g.instanceCount=n;for(const kk in at)at[kk].needsUpdate=true;if(D.lbd){const tp=rr.properties.get(D.lbt),gl=rr.getContext();if(tp.__webglTexture&&D.ldr&&D.ldr.size<12){rr.state.bindTexture(gl.TEXTURE_2D,tp.__webglTexture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);const x2=D.lbc.getContext('2d'),H=D.lbc.height;for(const r of D.ldr)gl.texSubImage2D(gl.TEXTURE_2D,0,0,H-(r+1)*32,gl.RGBA,gl.UNSIGNED_BYTE,x2.getImageData(0,r*32,512,32))}else D.lbt.needsUpdate=true;D.lbd=0;D.ldr&&D.ldr.clear()}
+ {const ct=Math.round(k(14)),cs2=Math.round(k(15)),sty=Math.round(k(16)),pul=k(18),PA=D.lg.attributes.position.array,CA=D.lg.attributes.color.array,PP=D.pg2.attributes.position.array,PC=D.pg2.attributes.color.array,NL=PA.length/3;let nl=0,np=0;
+  const B=hud.map(h=>{const w=new THREE.Vector3(h.x,h.y,h.z);dpWarp(w,cmr.position,near,far,wk);return{...h,w}}).sort((p2,q)=>p2.id-q.id),pairs=[];
+  if(ct===0)for(let ii=0;ii<B.length-1;ii++)pairs.push([B[ii],B[ii+1]]);else if(ct===1)B.forEach(p2=>{let bq=null,bd=1e9;B.forEach(q=>{if(q===p2)return;const dd=p2.w.distanceTo(q.w);if(dd<bd){bd=dd;bq=q}});if(bq&&!pairs.some(([x1,y1])=>x1===bq&&y1===p2))pairs.push([p2,bq])});else if(ct===2)for(let ii=0;ii<B.length;ii++)for(let jj=ii+1;jj<B.length&&pairs.length<400;jj++)pairs.push([B[ii],B[jj]]);
+  const C2=new THREE.Color();pairs.forEach(([p2,q])=>{const A2=p2.w,B2=q.w,L=A2.distanceTo(B2),ph=(p2.id*.37+q.id*.11)%6.283,pts=[];C2.setHex(p2.col);const fa=Math.min(p2.a,q.a)*(k(23)||.8)*(1-pul*.5+pul*.5*SV.beat);
+   const add=(P0,P1,nn)=>{for(let ii=0;ii<=nn;ii++){const tt=ii/nn;pts.push([P0[0]+(P1[0]-P0[0])*tt,P0[1]+(P1[1]-P0[1])*tt,P0[2]+(P1[2]-P0[2])*tt])}};const a3=[A2.x,A2.y,A2.z],b3=[B2.x,B2.y,B2.z];
+   if(cs2===1){const C3=[(a3[0]+b3[0])/2,(a3[1]+b3[1])/2+L*.22*Math.sin(fxT*.8+ph),(a3[2]+b3[2])/2+L*.4*Math.cos(fxT*.6+ph)];for(let ii=0;ii<=16;ii++){const tt=ii/16,m1=(1-tt)*(1-tt),m2=2*(1-tt)*tt,m3=tt*tt;pts.push([a3[0]*m1+C3[0]*m2+b3[0]*m3,a3[1]*m1+C3[1]*m2+b3[1]*m3,a3[2]*m1+C3[2]*m2+b3[2]*m3])}}
+   else if(cs2===2){const P1=[b3[0],a3[1],a3[2]],P2=[b3[0],b3[1],a3[2]];add(a3,P1,4);add(P1,P2,4);add(P2,b3,6)}else add(a3,b3,12);
+   for(let ii=0;ii<pts.length-1&&nl<NL-2;ii++){if(sty===1&&ii%2)continue;const P0=pts[ii],P1=sty===2?[P0[0]+(pts[ii+1][0]-P0[0])*.3,P0[1]+(pts[ii+1][1]-P0[1])*.3,P0[2]+(pts[ii+1][2]-P0[2])*.3]:pts[ii+1];
+    PA.set(P0,nl*3);PA.set(P1,nl*3+3);for(let cc=0;cc<2;cc++){CA[(nl+cc)*3]=C2.r*fa;CA[(nl+cc)*3+1]=C2.g*fa;CA[(nl+cc)*3+2]=C2.b*fa}nl+=2}
+   if(np<3000){const tk2=.5+.5*Math.sin(fxT*(1.2+pul*2)+ph),mp=pts[Math.min(pts.length-1,Math.floor(tk2*(pts.length-1)))];PP.set(mp,np*3);PC[np*3]=C2.r;PC[np*3+1]=C2.g;PC[np*3+2]=C2.b;np++}});
+  D.lg.setDrawRange(0,ct===3?0:nl);D.lg.attributes.position.needsUpdate=D.lg.attributes.color.needsUpdate=true;D.pg2.setDrawRange(0,ct===3?0:np);D.pg2.attributes.position.needsUpdate=D.pg2.attributes.color.needsUpdate=true;D.ptm.size=Math.max(3,(k(17)||1)*3);D.lnm.blending=THREE.AdditiveBlending}
  if(shp===4&&tk&&tk.mk){if(!D.lab||D.lab.image.width!==tk.tw||D.lab.image.height!==tk.th){if(D.lab)D.lab.dispose();D.lab=new THREE.DataTexture(tk.mk,tk.tw,tk.th,THREE.LuminanceFormat);D.lab.minFilter=D.lab.magFilter=THREE.LinearFilter}D.lab.needsUpdate=true}
  const u=D.un;u.tA.value=A.rt.texture;u.tL.value=D.lab;u.tD.value=rd.texture;u.uTime.value=fxT;u.uBeat.value=SV.beat;u.uFoc.value=k(45)||cd;u.uDof.value=k(46);u.uFog.value=k(47);u.uN.value=near;u.uF.value=far;
- u.uFxA.value=k(50);u.uHit.value=hit;u.uOp.value=k(60);u.uPal.value=PALV;u.uWarp.value=k(58);u.uWm.value=Math.round(k(59));
- const sc=KKMOB?.5:1,cw=Math.max(2,Math.round(W*sc)),ch=Math.max(2,Math.round(H*sc));if(!D.rc||D.rc.width!==cw||D.rc.height!==ch){['rc'].forEach(q=>{if(D[q]){D[q].dispose();D[q]=null}});D.rc=mkRT(cw,ch);D.w=cw;D.h=ch}
+ u.uFxA.value=k(50);{const sc3=Math.min(W,H)/720*(KKMOB?.5:1);u.uBx.value=Math.round(k(7));u.uBw.value=Math.max(.5,k(9)*sc3);u.uBo.value=k(10);u.uFo.value=k(11);u.uMk.value=Math.round(k(12));u.uMs.value=Math.max(1,k(13)*sc3)}u.uHit.value=hit;u.uOp.value=k(60);u.uPal.value=PALV;u.uWarp.value=k(58);u.uWm.value=Math.round(k(59));
+ const sc=KKMOB?.5:1,cw=Math.max(2,Math.round(W*sc)),ch=Math.max(2,Math.round(H*sc));if(!D.rc||D.rc.width!==cw||D.rc.height!==ch){['rc'].forEach(q=>{if(D[q]){D[q].dispose();D[q]=null}});D.rc=mkRT(cw,ch);{const dt2=new THREE.DepthTexture(cw,ch);dt2.type=THREE.UnsignedIntType;D.rc.depthTexture=dt2}D.w=cw;D.h=ch}/* a 32-bit depth buffer: the default 16-bit one let blobs close together dither through each other */
  const ac=rr.autoClear;rr.setClearColor(0x000000,0);u.uMo.value=0;u.uFront.value=0;u.uFR.value.set(GC.x,GC.y,SX,SY);
  if(mo2>0){// the front view of the grid box: cards seen straight on, their motion, and the mosh feedback, all at 512 px
-  const fw=KKMOB?256:512,fh=Math.max(16,Math.round(fw*SY/SX));if(!D.fr||D.fr.width!==fw||D.fr.height!==fh){['fr','rv','m1','m2'].forEach(q=>{if(D[q]){D[q].dispose();D[q]=null}});D.fr=mkRT(fw,fh);D.rv=mkRT(fw>>1,fh>>1);D.m1=mkRT(fw,fh);D.m2=mkRT(fw,fh);[D.m1,D.m2].forEach(q=>{rr.setRenderTarget(q);rr.clear()})}
+  const fw=KKMOB?256:512,fh=Math.max(16,Math.round(fw*SY/SX));if(!D.fr||D.fr.width!==fw||D.fr.height!==fh){['fr','fd','rv','m1','m2'].forEach(q=>{if(D[q]){D[q].dispose();D[q]=null}});D.fr=mkRT(fw,fh);D.fd=mkRT(fw,fh);D.fd.texture.minFilter=D.fd.texture.magFilter=THREE.NearestFilter;D.rv=mkRT(fw>>1,fh>>1);D.m1=mkRT(fw,fh);D.m2=mkRT(fw,fh);[D.m1,D.m2].forEach(q=>{rr.setRenderTarget(q);rr.clear()})}
   const fc=D.fc;fc.left=-SX;fc.right=SX;fc.top=SY;fc.bottom=-SY;fc.near=.01;fc.far=SZ*2+4;fc.position.set(GC.x,GC.y,GC.z+SZ+2);fc.lookAt(GC);fc.updateProjectionMatrix();fc.updateMatrixWorld();
-  u.uFront.value=1;D.mesh.material=D.mat;rr.setRenderTarget(D.fr);rr.clear();rr.render(D.sc,fc);
-  D.mesh.material=D.vmat;u.uVelo.value=1;rr.setRenderTarget(D.rv);rr.clear();rr.render(D.sc,fc);u.uVelo.value=0;D.mesh.material=D.mat;u.uFront.value=0;
+  D.ln.visible=D.pt.visible=false;u.uFront.value=1;D.mesh.material=D.mat;rr.setRenderTarget(D.fr);rr.clear();rr.render(D.sc,fc);
+  D.mesh.material=D.vmat;u.uVelo.value=1;rr.setRenderTarget(D.rv);rr.clear();rr.render(D.sc,fc);u.uVelo.value=0;u.uFront.value=2;rr.setRenderTarget(D.fd);rr.clear();rr.render(D.sc,fc);D.mesh.material=D.mat;u.uFront.value=0;D.ln.visible=D.pt.visible=true;u.tFD.value=D.fd.texture;u.uFZ.value.set(GC.z-SZ,2*SZ);
   const m=D.mm.uniforms;m.tC.value=D.fr.texture;m.tF.value=D.m1.texture;m.tV.value=D.rv.texture;m.uK.value=key?0:mk;m.uMd.value=mmd===1?1:0;m.uDec.value=.985;m.uRes.value.set(fw,fh);FXM.material=D.mm;rr.setRenderTarget(D.m2);rr.render(FXQ,FXC);
   const q=D.m1;D.m1=D.m2;D.m2=q;u.tM.value=D.m1.texture;u.uMo.value=Math.max(mk,key?mo2*.6:0)}
- else if(D.fr){['fr','rv','m1','m2'].forEach(q=>{if(D[q]){D[q].dispose();D[q]=null}})}
+ else if(D.fr){['fr','fd','rv','m1','m2'].forEach(q=>{if(D[q]){D[q].dispose();D[q]=null}})}
  rr.setRenderTarget(D.rc);rr.clear();D.mesh.material=D.mat;u.uVelo.value=0;rr.render(D.sc,cmr);const out=D.rc;
  rr.setClearColor(0x000000,1);rr.autoClear=ac;return out.texture}
 // your own pictures for Depth photos and the magazine looks: image files or .zip packs (read here, nothing is uploaded or saved)
@@ -2184,7 +2223,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.3.13 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.3.14 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -6239,7 +6278,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.13';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.14';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */
