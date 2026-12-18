@@ -108,7 +108,7 @@ html.still .val,html.still .vale{transition:none}
 .krow>b{font-weight:500;font-size:1.1em;text-transform:uppercase}
 .kc{display:grid;grid-template-columns:1fr 8.5em 1fr;gap:.6em;align-items:end}
 .kc select{width:100%;font-size:.88em;padding:.2em .3em}
-.kh{color:var(--mu);text-transform:uppercase;border-bottom:1px solid var(--ln);padding-bottom:.2em;margin-top:.3em}.kc canvas.wake{display:block;width:100%;flex:1 0 100%;order:9;grid-column:1/-1;height:22px;margin:4px 0 2px}.kc canvas.wake[hidden]{display:none}.kh.kfx{display:flex;align-items:baseline;gap:.6em;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.08em;letter-spacing:.08em;color:var(--ink);background:var(--ac);border:0;padding:.28em .55em;margin-top:1.1em}.kh.kfx:first-child{margin-top:0}.kfx i{font-style:normal;font-family:"Share Tech Mono",monospace;font-weight:400;opacity:.65}.kfx small{margin-left:auto;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:.78em;letter-spacing:0;opacity:.7;text-transform:none}
+.kh{color:var(--mu);text-transform:uppercase;border-bottom:1px solid var(--ln);padding-bottom:.2em;margin-top:.3em}.kc canvas.wake{display:block;width:100%;flex:1 0 100%;order:9;grid-column:1/-1;height:11px;margin:3px 0 1px}.kc canvas.wake[hidden]{display:none}.kh.kfx{display:flex;align-items:baseline;gap:.6em;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.08em;letter-spacing:.08em;color:var(--ink);background:var(--ac);border:0;padding:.28em .55em;margin-top:1.1em}.kh.kfx:first-child{margin-top:0}.kfx i{font-style:normal;font-family:"Share Tech Mono",monospace;font-weight:400;opacity:.65}.kfx small{margin-left:auto;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:.78em;letter-spacing:0;opacity:.7;text-transform:none}
 .tsec{display:grid;gap:.5em;border:1px solid var(--ln);padding:.55em .65em .7em;margin:.2em 0 .5em}.tsec>.kh{margin-top:0}
 #tcur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999;display:none;will-change:transform}#tcur i{position:absolute;left:0;top:0;display:block}#tcur .tcd{width:var(--tcdot,5px);height:var(--tcdot,5px);background:var(--tcc,#fff);transition:background .15s}#tcur .tcc{width:var(--tcz,12px);height:var(--tcz,12px);box-sizing:border-box;border:var(--tcw,3px) solid var(--tcc,#fff);transition:border-color .15s}#tcur .tcc0{border-right:0;border-bottom:0}#tcur .tcc1{border-left:0;border-bottom:0}#tcur .tcc2{border-left:0;border-top:0}#tcur .tcc3{border-right:0;border-top:0}html.tcnone,html.tcnone *{cursor:none!important}#hlc{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:65}
 .krow.bd{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}.krow.bd b{width:6.5em}
@@ -1820,13 +1820,19 @@ function varRow(k){const[,n,mn,mx]=VD[k],c=S.vars[k],r=mk('div','krow'),b=mk('b'
 // rises around that point and leans the way it is moving; the thin line is the base value. One shared loop draws every visible strip
 const WAKE=new Set();let WAKR=0,WAKC=null,WAKT=0;
 function wakeAdd(cv,k){WAKE.add({cv,k,h:null,u:null,v:0});if(!WAKR)WAKR=requestAnimationFrame(wakeTick)}
-function wakeTick(){WAKR=0;if(!WAKE.size)return;const now=performance.now();if(!WAKC||now-WAKT>1000){const cs=getComputedStyle(document.documentElement);WAKC={fg:cs.getPropertyValue('--ac').trim()||'#f2f2f2',tr:cs.getPropertyValue('--ln').trim()||'#666'};WAKT=now}
- for(const e of WAKE){const cv=e.cv;if(!cv.isConnected){WAKE.delete(e);continue}const c=S.vars[e.k],d=VD[e.k];if(!c||!d)continue;const on=c.src&&c.src!=='none';if(cv.hidden===on)cv.hidden=!on;if(!on)continue;
+function wakeTick(){WAKR=0;if(!WAKE.size)return;const now=performance.now();if(!WAKC||now-WAKT>1000){const cs=getComputedStyle(document.documentElement);WAKC={tr:cs.getPropertyValue('--ln').trim()||'#666',fg:cs.getPropertyValue('--ac').trim()||'#f2f2f2'};WAKT=now}
+ // colour along the variance: the lowest the source has pushed the value recently is one hue, the highest another; the bars the wake has just
+ // left fade to white as it moves on, so the strip shows where the value is now, where it has been, and how far it swings
+ const hue=(t,s2,l2)=>{const h=(195+t*135)%360;return'hsl('+h.toFixed(0)+','+(s2*100).toFixed(0)+'%,'+(l2*100).toFixed(0)+'%)'};
+ for(const e of WAKE){const cv=e.cv;if(!cv.isConnected){WAKE.delete(e);continue}const c=S.vars[e.k],d=VD[e.k];if(!c||!d)continue;const on=c.src&&c.src!=='none';if(cv.hidden===on)cv.hidden=!on;if(!on){e.lo=e.hi=null;continue}
   const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)continue;const dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
-  let lv;try{lv=V(e.k)}catch(x){continue}const sp=(d[3]-d[2])||1,u=clamp((lv-d[2])/sp,0,1),bu=clamp((c.base-d[2])/sp,0,1);e.v+=((e.u==null?0:u-e.u)-e.v)*.3;e.u=u;
-  const n=Math.max(16,Math.min(96,Math.floor(W/4.5))),x=cv.getContext('2d'),gap=1*dpr,bw=(cv.width-gap*(n-1))/n,rest=3*dpr,hh=cv.height;if(!e.h||e.h.length!==n)e.h=new Float32Array(n).fill(rest);
-  x.clearRect(0,0,cv.width,hh);for(let i=0;i<n;i++){const xi=(i+.5)/n;let dd=(xi-u)*n/5-e.v*n*.6;const t=rest+(hh-rest)*Math.exp(-dd*dd);e.h[i]+=(t-e.h[i])*.35;const hb=e.h[i],lit=hb>rest*1.6;
-   x.fillStyle=lit?WAKC.fg:WAKC.tr;x.globalAlpha=lit?.55+.45*(hb/hh):1;x.fillRect(i*(bw+gap),hh-hb,bw,hb)}
+  let lv;try{lv=V(e.k)}catch(x){continue}const sp=(d[3]-d[2])||1,u=clamp((lv-d[2])/sp,0,1),bu=clamp((c.base-d[2])/sp,0,1);
+  e.v+=((e.u==null?0:u-e.u)-e.v)*.6;e.u=u;if(e.lo==null){e.lo=e.hi=u}e.lo=u<e.lo?u:e.lo+(u-e.lo)*.015;e.hi=u>e.hi?u:e.hi+(u-e.hi)*.015;const rg=Math.max(.02,e.hi-e.lo);
+  const n=Math.max(16,Math.min(128,Math.floor(W/3))),x=cv.getContext('2d'),gap=dpr,bw=(cv.width-gap*(n-1))/n,rest=1.5*dpr,hh=cv.height;if(!e.h||e.h.length!==n){e.h=new Float32Array(n).fill(rest);e.f=new Float32Array(n)}
+  x.clearRect(0,0,cv.width,hh);for(let i=0;i<n;i++){const xi=(i+.5)/n,dd=(xi-u)*n/4-e.v*n*.5,t=rest+(hh-rest)*Math.exp(-dd*dd);
+   if(t>e.h[i]){e.h[i]+=(t-e.h[i])*.85;e.f[i]=1}else{e.h[i]+=(t-e.h[i])*.45;e.f[i]*=.88}const hb=e.h[i],tv=clamp((xi-e.lo)/rg,0,1),inR=xi>=e.lo-.5/n&&xi<=e.hi+.5/n;
+   if(hb>rest*1.4){x.globalAlpha=.6+.4*(hb/hh);x.fillStyle=hue(tv,e.f[i],.5+.5*(1-e.f[i]))}else{x.globalAlpha=inR?.7:1;x.fillStyle=inR?hue(tv,.75,.45):WAKC.tr}
+   x.fillRect(i*(bw+gap),hh-hb,bw,hb)}
   x.globalAlpha=1;x.fillStyle=WAKC.fg;x.fillRect(Math.round(bu*(cv.width-dpr)),0,dpr,hh)}
  if(WAKE.size)WAKR=requestAnimationFrame(wakeTick)}
 function hint(el,txt){const h=mk('div','hint');h.textContent=txt;el.appendChild(h)}
