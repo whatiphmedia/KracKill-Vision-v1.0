@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.8
+# KracKill$ Vision v1.3.9
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.8, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.9, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -403,6 +403,7 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Reeded glass:** straight, circular, tile, wavy or centered circle.
 - **Pixel sort:** sorts by brightness, hue, saturation, red, green, blue, or the video of another layer.
 - **Slit-scan:** Standard, High or Max resolution, with smooth steps between frames.
+- **Tracking › DAO Style:** photo blobs in 3D. Pictures from the magazine pack, or your own (image files or a .zip, kept in the tab only), sit inside tracking blobs that spawn at random depths and move (Drift, Float, Orbit, Swarm, Rise, Fall, Toward camera, Away, Jitter) while a camera move (Sway, Corners, Push in, Pull out, Breathe, Orbit, Pan, Tilt, Spiral, Cuts, Shake, or follow blobs, audio, the main camera, the pointer or phone tilt) gives real parallax. The boxes, reticles, ids, connections and labels draw on them like on detected blobs (two new labels: Name · glitch and Name · XYZ). Each blob can glitch (15 types, hit by kick, snare, hats or the beat), take a look (Hide dark, Threshold, Edges and more) and a colour effect; across depth there are Datamosh (Smear, Blocks, Layer swap) and Z warp (Ripple, Swirl, Pinch, Wave). **FX preset** sets a whole look and **Randomize DAO Style** rerolls only these variables. The look honours FLAW by be.of.dao.
 - **Bouncing text:** any installed font by name (or picked from the list where the browser allows it), weight, italic, letter spacing, outline, glow, spin, up to 8 copies, size pulse on the beat, trail and case.
 
 | # | Control | Use |
@@ -1047,6 +1048,12 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.9
+
+- **Tracking › DAO Style:** photo blobs in 3D with blob motion, camera moves, glitches, looks, colour effects, datamosh and z warp; FX presets and a Randomize button for just these variables. After FLAW by be.of.dao.
+- **Your pictures:** image files or a .zip, for DAO Style and the magazine looks.
+- **Variable Matrix › FX:** each effect's variables start under a numbered header block.
 
 ### 1.3.8
 
