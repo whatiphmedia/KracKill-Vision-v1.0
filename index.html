@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob:; connect-src ws://127.0.0.1:* ws://localhost:* https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ 'self' https://raw.githubusercontent.com/whatiphmedia/KracKill-Vision-v1.0/ https://huggingface.co/Best-Practice/spleeter-4stems-onnx/ https://huggingface.co/onnx-community/whisper-base_timestamped/ https://huggingface.co/striimit/parakeet-tdt-0.6b-v3-webgpu/ https://huggingface.co/audiojs/mel-roformer/ https://huggingface.co/audiojs/scnet/ https://huggingface.co/onnx-community/depth-anything-v2-small/ https://*.huggingface.co https://*.hf.co https://en.wikipedia.org/w/api.php blob: data:; img-src data: blob:; media-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>KracKill$ Vision v1.3.10</title>
+<title>KracKill$ Vision v1.3.11</title>
 
 <style>
 /* fonts embedded from @fontsource 5.2.7 (SIL Open Font License 1.1): Rajdhani by Indian Type Foundry, Share Tech Mono by Carrois Type Design */
@@ -229,7 +229,7 @@ var oc=c.transferControlToOffscreen();w.postMessage({cv:oc,W:W,H:H,d:d,D:m.D,col
 /* the flight starts with the page's first frame on screen, not before it */requestAnimationFrame(function(){w.postMessage({go:1});m.t0=Date.now()});
 if(m.css){var st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}}catch(e){if(window.KK_RL)KK_RL.late=1}})();</script>
 <div id="app">
- <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.10</b><span id="status">Demo signal playing</span>
+ <header id="hd"><span id="lgw"><span id="logo" role="img" aria-label="KracKill$ logo"></span></span><b>KracKill$ Vision v1.3.11</b><span id="status">Demo signal playing</span>
   <button id="bCache" aria-expanded="false" aria-controls="pcache" title="Preset manager: save, name and recall presets, share them as codes, and export or import the whole set as a file">Preset manager</button><button id="bOsc" aria-expanded="false" aria-controls="oscp" title="OSC control: map every variable, Krack’d FX, Krack’d Vision and colour setting to an outside controller (free Open Stage Control bridge)">OSC</button><button id="bFresh" title="Re-launch: start over as on a first visit (clears every setting saved in this browser and reloads; downloaded stem models are kept)">Re-launch</button><button id="bLog" title="Download a debug log (errors, events, your setup and settings) to share when something goes wrong">Debug log</button><button id="bFull">Fullscreen</button></header>
 <div id="oscp" role="dialog" aria-label="OSC control" hidden><div class="pch"><b>OSC control</b><span id="oscSt">Not connected</span><button id="oscX" aria-label="Close OSC panel">×</button></div><div class="row"><input id="oscUrl" type="text" value="ws://127.0.0.1:8090" aria-label="Bridge address (this computer only)" spellcheck="false"><input id="oscCode" type="text" placeholder="Pairing code" maxlength="6" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button id="oscGo">Connect</button></div><div class="row"><label class="ck">Values <select id="oscNorm" aria-label="OSC value range"><option value="0">Real units</option><option value="1">0 – 1</option></select></label><button id="oscFb" class="on" aria-pressed="true" title="Send changes made here back to the controller, so its faders follow">Feedback: On</button></div><div class="row"><button id="oscBr" title="The bridge: a custom module for Open Stage Control">Bridge file</button><button id="oscLay" title="A ready-made Open Stage Control layout with a control for every address">Controller layout</button><button id="oscCsv" title="Every address with its type and range (CSV)">Address list</button></div><div class="hint">1 · Get Open Stage Control (free): openstagecontrol.ammd.net. 2 · In its launcher set <b>custom-module</b> to the bridge file and <b>load</b> to the controller layout, then Start. 3 · Type the pairing code it shows here and Connect. The bridge only works on this computer; phones and tablets can use Open Stage Control’s own page. Addresses look like /kk/a/var/waveH, /kk/b/fx/bloom/on, /kk/a/vision/geo.</div></div>
 <div id="pcache" role="dialog" aria-label="Preset manager" hidden><div class="pch"><b>Preset manager</b><span id="pcInfo"></span><button id="pcX" aria-label="Close preset cache">×</button></div><div class="row"><input id="pcName" type="text" placeholder="Name (optional)" aria-label="Name for the new preset" maxlength="60"><button id="pcAdd">Add current</button></div><div id="pcList" role="list"></div><div class="pch"><b>Recent Release the krack</b><span>last 20</span></div><div id="krkList" role="list"></div><div class="row"><input id="code" type="text" placeholder="Paste a preset code" aria-label="Preset code" spellcheck="false"><button id="pcLoad" title="Apply the pasted code">Load code</button><button id="pcCopy" title="Put the current state in the box as a code and copy it">Copy current</button></div><div class="row"><button id="pcExp">Export cache</button><button id="pcImp">Import cache…</button><button id="pcClr">Clear</button><input id="pcFile" type="file" accept=".json,application/json" hidden></div><div class="hint" id="pcHint"></div></div>
@@ -297,7 +297,7 @@ const dlStr=a=>a.map(x=>x instanceof Error?(x.stack||x.message):x&&typeof x==='o
 addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){dlog('error','could not load '+e.target.tagName.toLowerCase());return}dlog('error',(e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':'')+(e.error&&e.error.stack?'\n'+e.error.stack:''))},true);
 addEventListener('unhandledrejection',e=>dlog('reject',dlStr([e.reason])));
 addEventListener('securitypolicyviolation',e=>dlog('blocked',e.violatedDirective+' · '+(e.blockedURI||'inline')));
-dlog('start','KracKill$ Vision v1.3.10');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
+dlog('start','KracKill$ Vision v1.3.11');addEventListener('visibilitychange',()=>dlog('tab',document.hidden?'hidden (drawing pauses while the tab is in the background)':'visible'));
 {const st=document.getElementById('status');if(st)new MutationObserver(()=>{const t=st.textContent,k=t.replace(/ · \d+( min \d+)? s$/,'').replace(/ · about [^·]*/,''),now=Date.now();if(k!==dlLastSt&&!(DLSEEN.get(k)>now-6e4)){dlLastSt=k;DLSEEN.set(k,now);if(DLSEEN.size>500)DLSEEN.clear();dlog('status',t)}}).observe(st,{childList:true,characterData:true,subtree:true})}
 (function f(){dlF++;requestAnimationFrame(f)})();setInterval(()=>{dlog('perf',(dlF/30).toFixed(1)+' fps'+(performance.memory?' · JS memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':''));dlF=0},30000);
 if(!window.THREE){const d=document.createElement('div');d.setAttribute('role','alert');d.setAttribute('style','position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:2em;background:#050505;color:#f2f2f2;font:15px/1.5 monospace;text-align:center');
@@ -423,13 +423,13 @@ col*=mix(vec3(1.),m*1.35,p3);col*=clamp(1.-dot(c*.7,c*.7)*p5,0.,1.);return vec4(
  ['Labels',['#id (x, y)','#id','(x, y)','Size','Off','Name · glitch','Name · XYZ'],0],['Label position',['Outside top left','Inside top left','Center','Below'],0],['Label size',6,32,12],['Connection opacity',0,1,.8],
  ['Mode',['Tracking only','DAO Style','Both'],0],['Photos',['All','Your photos','Science','Motoring','Civic life','News','Living','Fashion','Models','Money','Food','Nature','Music','Nightlife','Arts','Health','History'],0],['Picture inside',['Photos','Live cut-outs','Mix'],0],
  ['Spawn area',['Anywhere','Tunnel','Wall','Column','Layered'],0],['Photo blobs',1,48,14],['Photos in detected blobs',['Off','On'],0],['Space size',.1,1.5,1],['Space depth',.1,1.5,1],['Blob size',.05,.8,.26],
- ['Blob shape',['Photo','Square','Strip'],0],['Blob type',['Rect','Rounded','Circle','Goo','Silhouette','Torn','Shards','Lens'],0],['Border',['Off','Thin','Polaroid'],0],
+ ['Blob shape',['Photo','Square','Strip'],0],['Blob type',['Rect','Rounded','Circle','Goo','Torn','Shards','Lens'],0],['Border',['Off','Thin','Polaroid'],0],
  ['Motion',['Drift','Float','Orbit','Swarm','Rise','Fall','Forward on Z','Back on Z','Jitter','Still','Toward camera'],6],['Motion speed',0,2,.5],['Wander',0,1,.35],['Spin',0,1,0],['Lifetime (s)',1,20,7],['Respawn on beat',['Off','On'],0],
  ['Camera move',['Blob motion','Audio','Scene camera only','Pointer or tilt','Off','Sway','Corners','Push in','Pull out','Breathe','Orbit','Pan','Tilt','Spiral','Cuts','Shake'],2],['Camera speed',0,2,1],['Parallax',0,2,1],
  ['Focus depth',.5,14,4.4],['Depth of field',0,1,.25],['Fog',0,1,.2],['Swap photos',['On respawn','On beat','Never'],0],
  ['Glitch',['None','RGB split','Mosaic','Halftone','Duotone','Invert on beat','Scanlines','Frame hold','Blocks','Tear','Smear','Slice','Wave','Interlace','Scan','Crush'],0],['Glitch amount',0,1,.5],['Glitch on',['All blobs','Random mix','Nearest only'],1],['Glitch hits on',['Always','Beat','Kick','Snare','Hats'],1],
  ['Look',['Raw','Hide dark','Hide light','Threshold','Edges','Glow','Invert','Random per blob'],0],['Colour effect',['None','Posterize','Threshold','Solarize','Thermal','Duotone','Random per blob'],0],
- ['Datamosh',0,1,0],['Mosh mode',['Smear','Blocks','Layer swap'],0],['Keyframe',['Every beat','Every 2 s','Never','Mosh on beat'],0],['Z warp',0,1,0],['Warp mode',['Ripple','Swirl','Pinch','Wave'],0],['Blob opacity',0,1,1],['Facing',['Forward','Random tilt','Face camera'],0],['Fragments',['Whole photos','Crops','One photo shattered'],0],['Blob blend',['Normal','Add','Mixed'],0]],TRS,'ov'],
+ ['Datamosh',0,1,0],['Mosh mode',['Smear','Blocks','Layer swap'],0],['Keyframe',['Every beat','Every 2 s','Never','Mosh on beat'],0],['Z warp',0,1,0],['Warp mode',['Ripple','Swirl','Pinch','Wave'],0],['Blob opacity',0,1,1],['Facing',['Forward','Random tilt'],0],['Fragments',['Whole photos','Crops','One photo shattered'],0],['Blob blend',['Normal','Add','Mixed'],0]],TRS,'ov'],
 ['blobs','Metablobs','Generate',[['Count',2,8,5],['Size',.03,.35,.13],['Speed',0,2,.45],['Threshold',.4,2.5,1],['Mix',0,1,.85],['Color',['Palette','RGB bands','White'],0]],`vec4 fx(vec2 uv){vec2 p=(uv-.5)*vec2(asp(),1.);float f=0.,tot=0.;vec3 cs=vec3(0.);int n=int(p0+.5);
 for(int i=0;i<8;i++){if(i>=n)break;float fi=float(i);vec2 c=vec2(sin(uTime*p2*(.5+fi*.13)+fi*2.1)*.55*asp(),cos(uTime*p2*(.4+fi*.17)+fi*1.3)*.38);int b=i-3*(i/3);float e=b==0?uB3.x:b==1?uB3.y:uB3.z,r=p1*(.6+e*.9+uBeat*.3),v=r*r/max(dot(p-c,p-c),1e-5);f+=v;
  vec3 col=p5<.5?palc(fi/max(float(n)-1.,1.)):p5<1.5?(b==0?vec3(1.,.15,.1):b==1?vec3(.1,1.,.3):vec3(.15,.35,1.)):vec3(1.);cs+=col*v;tot+=v;}
@@ -507,20 +507,28 @@ const FXD={};FXL.forEach(f=>FXD[f.id]=f);
 function trackVars(el,f){const k=j=>'fx_track_'+j,dm=Math.round(S.vars[k(24)].base),h=mk('div','kh kfx'),no=mk('i'),nm=mk('span'),ct=mk('small');no.textContent=String(FXL.indexOf(f)+1).padStart(2,'0');nm.textContent=f.n;ct.textContent=dm?'DAO Style':'tracking';h.append(no,nm,ct);el.appendChild(h);
  const sub=t=>{const x=mk('div','kh');x.textContent=t;el.appendChild(x)};
  const sel=j=>{const q=f.p[j],c=S.vars[k(j)],r=mk('div','krow'),b=mk('b'),s2=mk('select');b.textContent=q[0];q[1].forEach((t,ii)=>{const o=mk('option');o.value=ii;o.textContent=t;s2.appendChild(o)});s2.value=Math.round(c.base);s2.setAttribute('aria-label','Tracking '+q[0]);
-  s2.onchange=()=>{const was=Math.round(c.base);c.base=+s2.value;if(j===24){if(!was&&c.base)dpApply(DPPRE[0][1]);refreshMod('mFx');refreshMod('mVars')}if(j===42&&c.base===3&&KKMOB)dpTiltOn();if(j===25)DPS.tiles.forEach(t=>t.stale=true)};r.append(b,s2);r.dataset.k=k(j);dnaHook(r,k(j));el.appendChild(r)};
+  s2.onchange=()=>{const was=Math.round(c.base);c.base=+s2.value;if(j===24){if(!was&&c.base)dpApply(DPPRE[0][1]);refreshMod('mFx');refreshMod('mVars')}else if([7,12,14,20,26,27,36,49,51,62].includes(j))refreshMod('mVars');if(j===25)DPS.tiles.forEach(t=>t.stale=true)};r.append(b,s2);r.dataset.k=k(j);dnaHook(r,k(j));el.appendChild(r)};
  const row=j=>Array.isArray(f.p[j][1])?sel(j):el.appendChild(varRow(k(j)));const grp=(t,js)=>{sub(t);js.forEach(row)};
- grp('Detection',[0,1,2,3,4,5,6]);grp('Boxes, reticles and labels',[7,8,9,10,11,12,13,20,21,22]);grp('Connections',[14,15,16,17,18,19,23]);
- sub('DAO Style');sel(24);if(!dm){hint(el,'DAO Style lifts the tracker into the viewer’s 3D grid: photo blobs that move through the workspace, seen from any angle, with the boxes, reticles and connections in 3D.');return}
+ const V=j=>Math.round(S.vars[k(j)].base),Vf=j=>+S.vars[k(j)].base||0;
+ // a slider that opens or closes other rows refreshes the panel when it crosses zero
+ const gate=j=>{const r=el.appendChild(varRow(k(j))),was=Vf(j)>0;r.addEventListener('change',()=>{if((Vf(j)>0)!==was)refreshMod('mVars')});return r};
+ if(dm!==1)grp('Detection',[0,1,2,3,4,5,6]);
+ sub('Boxes, reticles and labels');sel(7);if(V(7)!==3){[8,9,10].forEach(row);if(V(7)!==2)row(11)}sel(12);if(V(12)!==3)row(13);sel(20);if(V(20)!==4){[21,22].forEach(row)}
+ sub('Connections');sel(14);if(V(14)!==3){[15,16,17,18,19,23].forEach(row)}
+ sub('DAO Style');sel(24);if(!dm){hint(el,'DAO Style lifts the tracker into the viewer’s 3D grid: photo blobs that keep their own path through the workspace while your view, camera keys and paths turn round them, with the boxes, reticles and connections in 3D.');return}
  {const r=mk('div','krow'),b=mk('b'),g=mk('div','row'),q2=mk('select'),o0=mk('option'),rz=mk('button');b.textContent='FX preset';o0.value='';o0.textContent='Pick a preset…';q2.appendChild(o0);DPPRE.forEach(([n2],ii)=>{const o=mk('option');o.value=ii;o.textContent=n2;q2.appendChild(o)});
   q2.onchange=()=>{const pr=DPPRE[+q2.value];if(pr){dpApply(pr[1]);$('status').textContent='DAO Style preset: '+pr[0]}};rz.textContent='Randomize';rz.title='New random values for DAO Style’s own variables only';rz.onclick=dpRand;g.append(q2,rz);r.append(b,g);el.appendChild(r)}
- grp('Photos',[25,26,62]);{const r=mk('div','row'),ad=mk('button'),cl=mk('button'),inp=mk('input'),n=RNPH.length+RNPG.length;inp.type='file';inp.accept='image/*,.zip,application/zip';inp.multiple=true;inp.hidden=true;
+ sub('Photos');sel(26);if(V(26)!==1){sel(25);sel(62);{const r=mk('div','row'),ad=mk('button'),cl=mk('button'),inp=mk('input'),n=RNPH.length+RNPG.length;inp.type='file';inp.accept='image/*,.zip,application/zip';inp.multiple=true;inp.hidden=true;
   ad.textContent=n?'Add more pictures ('+n+' yours)':'Add your photos or a .zip';ad.title='Image files or a .zip of them; read here only, never uploaded, not saved in presets. Pick Photos › Your photos to use them';cl.textContent='Clear yours';cl.disabled=!n;ad.onclick=()=>inp.click();
   inp.onchange=async()=>{$('status').textContent='Reading your pictures…';const c=await kkAddPics(inp.files);S.vars[k(25)].base=1;DPS.tiles.forEach(t=>t.stale=true);refreshMod('mVars');$('status').textContent=c+' pictures added (kept in this tab only)'};
-  cl.onclick=()=>{RNPH.length=0;RNPG.length=0;RNDK.clear();for(const id in WKL)WKL[id].key='';DPS.tiles.forEach(t=>t.stale=true);refreshMod('mVars')};r.append(ad,cl,inp);el.appendChild(r)}
- grp('Space',[27,28,30,31,61,29]);grp('Blobs',[32,33,34,35,63,60]);grp('Motion',[36,37,38,39,40,41,48]);grp('Camera',[42,43,44,45,46,47]);
- if(Math.round(S.vars[k(42)].base)===3&&KKMOB){const tb=mk('button');tb.textContent=DPIN.tilt?'Tilt is on · re-centre':'Use phone tilt for the camera';tb.onclick=()=>{dpTiltOn();setTimeout(()=>refreshMod('mVars'),400)};el.appendChild(tb)}
- grp('Glitch, look and colour',[49,50,51,52,53,54]);grp('Z space: datamosh and warp',[55,56,57,58,59])}
-function fxHid(f,j){if(f.id!=='track')return false;const m=Math.round(S.vars.fx_track_24?S.vars.fx_track_24.base:0);return j>=25&&m===0}
+  cl.onclick=()=>{RNPH.length=0;RNPG.length=0;RNDK.clear();for(const id in WKL)WKL[id].key='';DPS.tiles.forEach(t=>t.stale=true);refreshMod('mVars')};r.append(ad,cl,inp);el.appendChild(r)}sel(48)}
+ sub('Space');sel(27);[28,30,31].forEach(row);if(V(27)!==2)sel(61);
+ sub('Blobs');[32].forEach(row);if(V(62)!==2||V(26)===1)sel(33);sel(34);sel(35);sel(63);row(60);
+ sub('Motion');sel(36);const mo=V(36);if(mo!==9){row(37);if(mo!==8&&mo!==10)row(38)}row(39);row(40);sel(41);
+ sub('Depth of field and fog');[45,46,47].forEach(row);
+ sub('Glitch, look and colour');sel(49);if(V(49)||V(51)===1){row(50);sel(51);sel(52)}else sel(51);sel(53);sel(54);
+ sub('Z space');if(gate(55)&&Vf(55)>0){sel(56);sel(57)}if(gate(58)&&Vf(58)>0)sel(59)}
+function fxHid(f,j){if(f.id!=='track')return false;const m=Math.round(S.vars.fx_track_24?S.vars.fx_track_24.base:0);return j>=25&&m===0||[29,42,43,44].includes(j)}
 // the bound layer's active filters, top to bottom; filters without a place (older presets) go below, keeping the original catalogue order of application
 const isFx=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(FXD,id);
 function fxOrd(){const o=[];(Array.isArray(S.fxo)?S.fxo:[]).forEach(id=>{if(isFx(id)&&S.fx[id]&&!o.includes(id))o.push(id)});for(let i=FXL.length-1;i>=0;i--){const id=FXL[i].id;if(S.fx[id]&&!o.includes(id))o.push(id)}const c=S.fxo;if(!Array.isArray(c)||c.length!==o.length||o.some((x,i)=>x!==c[i]))S.fxo=o;return o}
@@ -1284,7 +1292,7 @@ function renderFX(rr,po,w,h,pr){const list=fxOrd().slice().reverse().map(id=>FXD
   u.tD.value=rd.texture;u.tP.value=tr?po.k1.texture:rd.texture;u.uRes.value.set(Wp,Hp);kvUni(u);FXM.material=KVM;
   if(tr){rr.setRenderTarget(po.k2);rr.render(FXQ,FXC);const t=po.k1;po.k1=po.k2;po.k2=t;rd=po.k1}// trail history lives in k1/k2
   else{rr.setRenderTarget(po.b);rr.render(FXQ,FXC);rd=po.b}}
- if(list.length&&(mm&2||S.fx.track))trackStep(rr,po,rd);
+ if(list.length&&(mm&2||S.fx.track&&Math.round(P.fx_track_24||0)!==1))trackStep(rr,po,rd);
  if(!list.some(f=>f.k!=='sc'))return rd;
  const vm=!!(S.vid.mk&&vq&&vq.act);let pre=rd;if((mm||vm)&&(rd===po.a||rd===po.b)){if(!po.pm)po.pm=mkRT(Wp,Hp);blitTo(rr,rd,po.pm);pre=po.pm}// unfiltered copy for the mask
  const nx=()=>rd===po.a?po.b:po.a;po.fbk=po.fbk||{};po.ph=po.ph||{};
@@ -1298,8 +1306,8 @@ function renderFX(rr,po,w,h,pr){const list=fxOrd().slice().reverse().map(id=>FXD
    if(!hs||hs.tw!==TW||hs.th!==TH){if(hs)hs.rt.dispose();hs=po.hs={rt:mkRT(TW*8,TH*8),tw:TW,th:TH,i:0};rr.setRenderTarget(hs.rt);rr.clear()}
    hs.i=(hs.i+1)%64;hs.rt.viewport.set(hs.i%8*TW,(hs.i>>3)*TH,TW,TH);CPM.uniforms.tD.value=rd.texture;FXM.material=CPM;rr.autoClear=false;rr.setRenderTarget(hs.rt);rr.render(FXQ,FXC);rr.autoClear=true;hs.rt.viewport.set(0,0,TW*8,TH*8);
    u.tP.value=hs.rt.texture;u.uHI.value=hs.i;u.uHold.value=TW}// 64-frame history atlas (8×8 tiles)
-  if(f.k==='ov')u.tO.value=ovDraw(po,f);
   if(f.id==='track'){const ct=dpDraw(rr,po,rd);u.tC.value=ct;u.uDp.value=ct?1:0}
+  if(f.k==='ov')u.tO.value=ovDraw(po,f);
   if(f.id==='zdepth'){const q=VLY[CUR.i],z=q&&q.act&&q.dz&&q.dz.tex;if(z){if(!po.dzr||po.dzr.width!==Wp||po.dzr.height!==Hp){if(po.dzr)po.dzr.dispose();po.dzr=mkRT(Wp,Hp)}const vu=VIDM.uniforms;vidU(vu,q,Wp,Hp);vu.tD.value=q.dz.tex;vu.uO.value=1;vu.uB.value=1;FXM.material=VIDM;rr.setRenderTarget(po.dzr);rr.clear();rr.render(FXQ,FXC);u.tO.value=po.dzr.texture;u.uHI.value=1}else{u.tO.value=rd.texture;u.uHI.value=0}}
   if(f.id==='psort'){const m=Math.round(P.fx_psort_5||0),q=m>=6?VLY[m-6]:null;u.tO.value=q&&q.act&&q.tex?q.tex:rd.texture}// the sort key can come from another layer's video
   FXM.material=m;const tg=nx();rr.setRenderTarget(tg);rr.render(FXQ,FXC);rd=tg;
@@ -1390,18 +1398,18 @@ OVD.track=(x,w,h,pp,st,dt,po)=>{const tk=po.trk,dm=Math.round(pp(24)),pb=dm&&po.
 const DPG=6,DPAS=2048,DPT=Math.floor(DPAS/DPG),DPPAD=8,DPMAX=KKMOB?24:80,DPTAN=Math.tan(20*Math.PI/180);
 const DPTOP=[null,'you','sci','auto','pol','news','life','fash','model','money','food','nature','music','night','art','health','history'];
 // Depth photos presets: whole looks in one pick. DAO Style honours the look of FLAW by be.of.dao, which inspired this mode (variable index: value); every value stays editable afterwards
-const DPPRE=[['DAO Style',{25:0,26:0,27:0,28:14,30:1,31:1,61:0,32:.3,33:0,34:0,35:0,36:6,37:.5,38:.2,39:0,40:12,41:0,42:10,43:.5,44:1.2,45:4,46:.15,47:.1,48:0,49:14,50:.7,51:1,52:2,53:3,54:0,55:.2,56:0,57:0,58:0,60:1,7:1,8:1,9:1,10:.8,12:0,13:6,14:1,15:0,16:1,17:.7,23:.45,20:5,21:0,22:10}],
- ['Mono cut-outs',{27:4,28:7,32:.45,34:0,36:1,37:.4,42:5,49:9,50:.6,51:1,52:3,53:1,54:2,55:0,58:0,7:1,20:5}],
- ['Thermal drift',{27:0,28:20,32:.25,34:1,36:0,37:.6,42:7,49:12,50:.5,51:0,53:0,54:4,55:.4,56:0,57:1,58:.3,59:0,7:3,20:4}],
- ['Polaroid wall',{27:2,28:24,32:.22,33:1,34:0,35:2,36:1,37:.3,42:11,46:.15,47:.05,49:0,55:0,58:0,53:0,54:0,7:3,20:4}],
- ['Tunnel flight',{27:1,28:40,32:.3,34:1,35:1,36:6,37:.8,42:13,47:.35,49:1,50:.6,51:0,52:2,53:0,54:0,58:.4,59:1,7:3,20:4}],
- ['Swarm reticles',{27:0,28:22,32:.18,34:2,36:3,37:.9,38:.6,42:0,49:1,50:.4,51:1,53:0,54:0,7:1,9:0,12:2,14:1,20:6,22:10}],
- ['Live cut-outs',{26:1,27:0,28:12,29:1,32:.3,34:3,36:0,42:1,49:1,50:.5,51:0,53:0,54:0,7:0,20:1}],
- ['Datamosh storm',{26:2,27:3,28:16,34:6,36:8,42:14,49:8,50:.8,51:1,55:.9,56:1,57:3,53:0,54:1,58:.5,59:3,7:1,20:5}]];
+const DPPRE=[['DAO Style',{25:0,26:0,27:0,28:14,30:1,31:1,61:0,32:.3,33:0,34:0,35:0,36:6,37:.5,38:.2,39:0,40:12,41:0,45:4,46:.15,47:.1,48:0,49:14,50:.7,51:1,52:2,53:3,54:0,55:.2,56:0,57:0,58:0,60:1,7:1,8:1,9:1,10:.8,12:0,13:6,14:1,15:0,16:1,17:.7,23:.45,20:5,21:0,22:10}],
+ ['Mono cut-outs',{27:4,28:7,32:.45,34:0,36:1,37:.4,49:9,50:.6,51:1,52:3,53:1,54:2,55:0,58:0,7:1,20:5}],
+ ['Thermal drift',{27:0,28:20,32:.25,34:1,36:0,37:.6,49:12,50:.5,51:0,53:0,54:4,55:.4,56:0,57:1,58:.3,59:0,7:3,20:4}],
+ ['Polaroid wall',{27:2,28:24,32:.22,33:1,34:0,35:2,36:1,37:.3,46:.15,47:.05,49:0,55:0,58:0,53:0,54:0,7:3,20:4}],
+ ['Tunnel flight',{27:1,28:40,32:.3,34:1,35:1,36:6,37:.8,47:.35,49:1,50:.6,51:0,52:2,53:0,54:0,58:.4,59:1,7:3,20:4}],
+ ['Swarm reticles',{27:0,28:22,32:.18,34:2,36:3,37:.9,38:.6,49:1,50:.4,51:1,53:0,54:0,7:1,9:0,12:2,14:1,20:6,22:10}],
+ ['Live cut-outs',{26:1,27:0,28:12,29:1,32:.3,34:3,36:0,49:1,50:.5,51:0,53:0,54:0,7:0,20:1}],
+ ['Datamosh storm',{26:2,27:3,28:16,34:5,36:8,49:8,50:.8,51:1,55:.9,56:1,57:3,53:0,54:1,58:.5,59:3,7:1,20:5}]];
 function dpApply(v){for(const kk in v){const q=S.vars['fx_track_'+kk];if(q)q.base=v[kk]}refreshMod('mFx');if(KG==='FX')refreshMod('mVars')}
 // Randomize: only this effect's DAO Style variables (26 onward), drawn within each one's range; the photo set and the layer's other settings stay put
 function dpRand(){const f=FXD.track,v={},r=Math.random;f.p.forEach((q,j)=>{if(j<26)return;if(Array.isArray(q[1]))v[j]=Math.floor(r()*q[1].length);else{const lo=q[1],hi=q[2];v[j]=+(lo+(hi-lo)*r()).toFixed(3)}});
- v[28]=Math.round(6+r()*22);v[60]=+(.75+r()*.25).toFixed(2);v[55]=r()<.6?0:v[55];v[58]=r()<.5?0:v[58];v[42]=v[42]===4||v[42]===3?2:v[42];dpApply(v);$('status').textContent='DAO Style randomized'}
+ v[28]=Math.round(6+r()*22);v[60]=+(.75+r()*.25).toFixed(2);v[55]=r()<.6?0:v[55];v[58]=r()<.5?0:v[58];[29,42,43,44].forEach(q=>delete v[q]);dpApply(v);$('status').textContent='DAO Style randomized'}
 const DPS={tiles:Array.from({length:DPG*DPG},(_,i)=>({i,cv:null,tex:null,ver:0,src:null,asp:1,pend:false,use:0,t:0,stale:false})),busy:0,top:-1,rot:0};
 const DPAT=new WeakMap();// renderer → its atlas render target and the tile versions it holds
 const DPIN={tx:0,ty:0,tilt:false,g0:null,b0:null,px:0,py:0};// pointer and device tilt, −1..1
@@ -1506,41 +1514,30 @@ function dpMake(){const g0=new THREE.PlaneGeometry(1,1,6,6),g=new THREE.Instance
  const mm=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tF:{value:null},tV:{value:null},uK:{value:0},uMd:{value:0},uDec:{value:.985},uRes:{value:new THREE.Vector2(1,1)}},vertexShader:FXVS,fragmentShader:DPMS,depthTest:false,depthWrite:false});
  return{g,at,mat,vmat,mesh,sc,cam,fc,mm,un,cards:new Map(),field:[],cx:0,cy:0,dz:0,lb:-9,kt:0,lt:fxT,w:0,h:0,rc:null,rv:null,m1:null,m2:null,mo:null,lab:null}}
 function dpFree(po){const D=po.dp;if(!D)return;['rc','rv','m1','m2','fr'].forEach(k=>{if(D[k])D[k].dispose()});if(D.lab)D.lab.dispose();D.g.dispose();D.mat.dispose();D.vmat.dispose();D.mm.dispose();po.dp=null}
+// the same Z warp the card vertices get, for the boxes and links that sit on them
+function dpWarp(p,cp,uN,uF,wk){const w=wk[0];if(!(w>.001))return p;const z=p.distanceTo(cp),dz=clamp((z-uN)/Math.max(uF-uN,.1),0,1),t=wk[2],m=wk[1];
+ if(m===0){const r=Math.hypot(p.x,p.y),f=Math.sin(r*2.2-t*3+z*.9)*w*.12*z;if(r>1e-3){p.x+=p.x/r*f;p.y+=p.y/r*f}}
+ else if(m===1){const an=w*(dz*2.4-.6)*Math.sin(t*.4+.5),c=Math.cos(an),s=Math.sin(an),x=p.x,y=p.y;p.x=c*x-s*y;p.y=s*x+c*y}
+ else if(m===2){const f=1-w*.6*dz;p.x*=f;p.y*=f}else p.z+=Math.sin(p.x*1.3+t*2)*Math.cos(p.y*1.1-t*1.5)*w*.9;return p}
 // One Euro filter: low lag on fast moves, steady when still
 function dpOE(st,x,dt,mc){if(st.x==null){st.x=x;st.d=0;return x}const al=fc=>1/(1+1/(2*Math.PI*fc*dt)),dx=(x-st.x)/dt;st.d+=al(1)*(dx-st.d);st.x+=al(mc+.6*Math.abs(st.d))*(x-st.x);return st.x}
 const dpH=n=>{n=(n*2654435761)>>>0;n^=n>>>15;n=Math.imul(n,2246822519)>>>0;n^=n>>>13;return(n>>>0)/4294967296};
 function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if(!md){if(po.dp)dpFree(po);return null}
- const W=po.w,H=po.h,asp=W/H,D=po.dp||(po.dp=dpMake()),dt=clamp(fxT-D.lt,1/240,.1);D.lt=fxT;const tk=po.trk,tr=tk&&Math.round(k(29))?tk.tr.filter(t=>t.age>0||t.miss===0):[];
+ const W=po.w,H=po.h,asp=W/H,D=po.dp||(po.dp=dpMake()),dt=clamp(fxT-D.lt,1/240,.1);D.lt=fxT;const tk=po.trk,tr=[];
  // photos: keep the atlas topped up a tile or two at a time, and rotate one unseen tile every 2.5 s so the whole set comes round
  const ti=Math.round(k(25));if(DPS.top!==ti){DPS.top=ti;DPS.tiles.forEach(t=>t.stale=true)}
  if(DPS.busy<2){const T=DPS.tiles,em=T.find(t=>!t.pend&&!t.cv)||T.find(t=>!t.pend&&t.stale&&!t.use)||T.find(t=>!t.pend&&t.stale);
   if(em)dpFill(em,ti);else if(fxT-DPS.rot>2.5){DPS.rot=fxT;const fr=T.filter(t=>!t.pend&&!t.use).sort((a,b)=>a.t-b.t)[0];if(fr)dpFill(fr,ti)}}
  const A=dpAtlas(rr);dpUpload(rr,A,rr===R?2:99);
  // the space is the viewer's own grid box (it follows the grid's length and position), scaled by Space size and Space depth
- const GX=2.4,GY0=-1.5,GY1=1.6,fs=Math.max(.1,k(30)||1),fd=Math.max(.1,k(31)||1),SX=GX*fs,SY=(GY1-GY0)/2*fs,SZ=GX*(grid.scale.z||1)*fd,GC=new THREE.Vector3(0,(GY0+GY1)/2,grid.position.z||0),cs=k(32)||.26,par=k(44),shp=Math.round(k(34)),bdr=Math.round(k(35)),src=Math.round(k(26)),fxs=Math.round(k(49)),fxm=Math.round(k(51));
+ const GX=2.4,GY0=-1.5,GY1=1.6,fs=Math.max(.1,k(30)||1),fd=Math.max(.1,k(31)||1),SX=GX*fs,SY=(GY1-GY0)/2*fs,SZ=GX*(grid.scale.z||1)*fd,GC=new THREE.Vector3(0,(GY0+GY1)/2,grid.position.z||0),cs=k(32)||.26,par=k(44),shp=[0,1,2,3,5,6,7][Math.round(k(34))]??0,bdr=Math.round(k(35)),src=Math.round(k(26)),fxs=Math.round(k(49)),fxm=Math.round(k(51));
  const nb=lastBeat!==D.lb;D.lb=lastBeat;
- // ---- camera: the scene camera (orbit or pan the visualizer and you move round the photo space), plus an optional move on top ----
- const drv=Math.round(k(42)),sp=k(43),t=fxT*sp;let tx=0,ty=0,cz=0,orb=0,snap=false;
- if(drv===0){let vx=0,vy=0,n=0;(tk?tk.tr:[]).forEach(q=>{if(q.px!=null){vx+=q.x-q.px;vy+=q.y-q.py;n++}q.px=q.x;q.py=q.y});if(n){vx/=n;vy/=n}D.bx=((D.bx||0)+vx*14)*.94;D.by=((D.by||0)-vy*14)*.94;tx=clamp(D.bx,-1.2,1.2);ty=clamp(D.by,-1.2,1.2)}
- else if(drv===1){tx=Math.sin(fxT*.31)*.6*(.4+SV.level)+Math.sin(fxT*.9)*.15*SV.beat;ty=Math.cos(fxT*.23)*.35*(.4+SV.level)}
- else if(drv===3){tx=DPIN.tilt?DPIN.tx:DPIN.px;ty=DPIN.tilt?DPIN.ty:DPIN.py}
- else if(drv===5){tx=Math.sin(t*.6)*.8;ty=Math.sin(t*.37)*.3}
- else if(drv===6){if(nb||D.cc==null)D.cc=((D.cc||0)+1+Math.floor(dpH(FRN)*3))%4;tx=D.cc&1?.9:-.9;ty=D.cc&2?.55:-.55}
- else if(drv===7||drv===8){D.pz=(D.pz||0)+dt*sp*.5;if(D.pz>SZ*1.4)D.pz=0;cz=drv===7?D.pz:SZ*1.4-D.pz}
- else if(drv===9)cz=Math.sin(t*.8)*SZ*.35*(.5+SV.level);
- else if(drv===10)orb=t*.18;
- else if(drv===11)tx=Math.sin(t*.3)*1.2;
- else if(drv===12)ty=Math.sin(t*.3)*.8;
- else if(drv===13){tx=Math.cos(t*.5)*.7;ty=Math.sin(t*.5)*.45;cz=(Math.sin(t*.25)*.5+.5)*SZ*.6}
- else if(drv===14){if(nb||D.ct==null)D.ct=[dpH(FRN*3+1)*2-1,dpH(FRN*7+5)*2-1,(dpH(FRN*11+2)-.5)*2.4,dpH(FRN*5)*SZ];tx=D.ct[0];ty=D.ct[1]*.6;orb=D.ct[2];cz=D.ct[3];snap=true}
- else if(drv===15){const q=(.25+SV.beat)*.25;tx=(dpH(FRN*13)-.5)*q*4;ty=(dpH(FRN*17+3)-.5)*q*3;snap=true}
- const ez=snap?1:Math.min(1,dt*6);D.cx+=(tx*par*.9-D.cx)*ez;D.cy+=(ty*par*.55-D.cy)*ez;D.cz=(D.cz||0)+(cz-(D.cz||0))*ez;if(drv===10)D.orb=orb*Math.max(.2,par);else D.orb=(D.orb||0)+(orb*par-(D.orb||0))*ez;
- const cmr=D.cam;cmr.copy(cam);if(D.orb){const p=cmr.position,px=p.x-GC.x,pz=p.z-GC.z,c2=Math.cos(D.orb),s2=Math.sin(D.orb);p.x=GC.x+px*c2+pz*s2;p.z=GC.z-px*s2+pz*c2;cmr.lookAt(GC)}
- cmr.translateX(D.cx*SX*.5);cmr.translateY(D.cy*SY*.5);cmr.translateZ(-D.cz);cmr.updateProjectionMatrix();cmr.updateMatrixWorld();
+ // the camera is the viewer's own (orbit, pan, camera keys and paths): the photo space stays put in the grid while the view turns round it
+ const cmr=D.cam;cmr.copy(cam);cmr.updateMatrixWorld();
  const cp=cmr.position.clone().sub(GC),cd=cmr.position.length(),near=Math.max(.15,cd-SZ*1.2),far=cd+SZ*1.2,rng=far-near,mid=cd;
  // ---- photo blobs: spawned at random spots in the depth range, moving by the Motion setting, respawned when their life ends ----
  const NB=Math.min(Math.round(k(28)),DPMAX),area=Math.round(k(27)),mo=Math.round(k(36)),ms=k(37),wa=k(38),spin=k(39),life=Math.max(1,k(40)||7);
- const fac=Math.round(k(61));
+ const fac=Math.round(k(61))===1?1:0;
  // blobs live in a box in the scene's own space (width ±Space size, depth ±Space depth) and keep their own facing, so from the side they turn edge-on
  const spawn=(b,first)=>{const r=Math.random;b.sd=r();b.s2=r();b.s3=r();let x=(r()*2-1)*SX,y=(r()*2-1)*SY,z=(r()*2-1)*SZ,yaw=0,pit=0;
   if(area===1){const an=r()*6.283,rr2=Math.min(SX,SY)*(.75+r()*.25);x=Math.cos(an)*rr2;y=Math.sin(an)*rr2}
@@ -1593,6 +1590,7 @@ function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if
  {const fr=inst.slice().sort((a,b)=>b.z-a.z);fr.forEach((o,ii)=>{let n2=0;const ha=o.h*.7;for(let jj=0;jj<ii&&n2<2;jj++){const q=fr[jj];if(Math.abs(q.x-o.x)<(q.h*.7+ha)&&Math.abs(q.y-o.y)<(q.h+o.h)*.5)n2++}o.rk=n2})}
  inst.sort((a,b)=>b.d-a.d);
  const at=D.at,aP=at.aP.array,aS=at.aS.array,aT=at.aT.array,aV=at.aV.array,aU=at.aU.array,aB=at.aB.array,aR=at.aR.array,aM=at.aM.array;let n=0;const NMAX=DPMAX*4,ca=Math.round(k(33));let nearZ=1e9;inst.forEach(o=>nearZ=Math.min(nearZ,o.d));
+ const wk=[k(58),Math.round(k(59)),fxT];
  const GN=['','RGB','MOSAIC','HALFTONE','DUOTONE','INVERT','SCANLINE','HOLD','BLOCKS','TEAR','SMEAR','SLICE','WAVE','INTERLACE','SCAN','CRUSH'],hm=Math.round(k(52)),hit=hm===0?1:hm===1?Math.max(SV.beat,.15):hm===2?SV.lo:hm===3?SV.mi:SV.hi,hud=[];
  inst.forEach(o=>{const c=o.c,tl=c.tile>=0?T[c.tile]:null;let a=ca===1?1:ca===2?2.4:clamp(tl?tl.asp:1.3,.62,1.7);if(o.tr&&ca===0&&c.bb){const bw=(c.bb[2]-c.bb[0])*asp,bh=c.bb[3]-c.bb[1];if(bh>0&&bw>0)a=clamp(bw/bh,.5,2.2)}
   {const fx2=(o.x-GC.x)/(2*SX),fy2=(o.y-GC.y)/(2*SY);c.fvx=c.f0!=null?clamp(fx2-c.f0,-.06,.06):0;c.fvy=c.g0!=null?clamp(fy2-c.g0,-.06,.06):0;c.f0=fx2;c.g0=fy2}
@@ -1611,9 +1609,9 @@ function dpDraw(rr,po,rd){const k=i=>P['fx_track_'+i]||0,md=Math.round(k(24));if
   // the photo blob as a tracking box: its rectangle on screen, for the boxes, reticles, ids, connections and labels
   if(!o.tr&&c.a>.05){const hw=o.h*a/2,hh=o.h/2,ctr=new THREE.Vector3(o.x,o.y,o.z),cr=[];v3.copy(ctr).project(cmr);if(v3.z>1)return;
    const cy2=Math.cos(o.yaw||0),sy2=Math.sin(o.yaw||0),cpi=Math.cos(o.pit||0),spi=Math.sin(o.pit||0),q=new THREE.Vector3();
-   [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].forEach(([lx,ly])=>{if(o.bill){q.set(lx,ly,0).applyQuaternion(cmr.quaternion).add(ctr)}else{const y1=ly*cpi,z1=ly*spi;q.set(lx*cy2+z1*sy2+o.x,y1+o.y,-lx*sy2+z1*cy2+o.z)}q.project(cmr);cr.push([q.x*.5+.5,.5-q.y*.5])});
+   [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].forEach(([lx0,ly0])=>{const rc=Math.cos(o.rot||0),rs=Math.sin(o.rot||0),lx=lx0*rc-ly0*rs,ly=lx0*rs+ly0*rc;if(o.bill){q.set(lx,ly,0).applyQuaternion(cmr.quaternion).add(ctr)}else{const y1=ly*cpi,z1=ly*spi;q.set(lx*cy2+z1*sy2+o.x,y1+o.y,-lx*sy2+z1*cy2+o.z)}dpWarp(q,cmr.position,near,far,wk);q.project(cmr);cr.push([q.x*.5+.5,.5-q.y*.5])});
    const x0=Math.min(...cr.map(p=>p[0])),x1=Math.max(...cr.map(p=>p[0])),y0=Math.min(...cr.map(p=>p[1])),y1=Math.max(...cr.map(p=>p[1])),qd=[cr[3],cr[2],cr[0]];
-   if(x1>-.1&&x0<1.1&&y1>-.1&&y0<1.1)hud.push({w3:[o.x,o.y,o.z],q:qd,ar:a,id:((c.id<0?-c.id:c.id)%999)+1,x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0,age:1,miss:Math.round((1-c.a)*6),m:1,z:o.d,nm:String((c.tile>=0?c.tile:0)+1).padStart(2,'0')+' '+(tl&&tl.nm||'IMAGE'),g:GN[fx]?GN[fx]+' '+Math.round(k(50)*hit*99):'',p:'X'+(o.x>=0?'+':'')+o.x.toFixed(2)+' Y'+(o.y>=0?'+':'')+o.y.toFixed(2)+' Z'+(o.z>=0?'+':'')+o.z.toFixed(2)+' · '+Math.round(c.a*100)+'%'})}});
+   if(x1>-.1&&x0<1.1&&y1>-.1&&y0<1.1){const wc=new THREE.Vector3(o.x,o.y,o.z);dpWarp(wc,cmr.position,near,far,wk);o.wx=wc.x;o.wy=wc.y;o.wz=wc.z}hud.push({w3:[o.wx,o.wy,o.wz],q:qd,ar:a,id:((c.id<0?-c.id:c.id)%999)+1,x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0,age:1,miss:Math.round((1-c.a)*6),m:1,z:o.d,nm:String((c.tile>=0?c.tile:0)+1).padStart(2,'0')+' '+(tl&&tl.nm||'IMAGE'),g:GN[fx]?GN[fx]+' '+Math.round(k(50)*hit*99):'',p:'X'+(o.x>=0?'+':'')+o.x.toFixed(2)+' Y'+(o.y>=0?'+':'')+o.y.toFixed(2)+' Z'+(o.z>=0?'+':'')+o.z.toFixed(2)+' · '+Math.round(c.a*100)+'%'})}});
  D.hud=hud;D.pj=(x,y,z)=>{v3.set(x,y,z).project(cmr);return v3.z>1||v3.z<-1?null:[v3.x*.5+.5,.5-v3.y*.5]};D.g.instanceCount=n;for(const kk in at)at[kk].needsUpdate=true;
  if(shp===4&&tk&&tk.mk){if(!D.lab||D.lab.image.width!==tk.tw||D.lab.image.height!==tk.th){if(D.lab)D.lab.dispose();D.lab=new THREE.DataTexture(tk.mk,tk.tw,tk.th,THREE.LuminanceFormat);D.lab.minFilter=D.lab.magFilter=THREE.LinearFilter}D.lab.needsUpdate=true}
  const u=D.un;u.tA.value=A.rt.texture;u.tL.value=D.lab;u.tD.value=rd.texture;u.uTime.value=fxT;u.uBeat.value=SV.beat;u.uFoc.value=k(45)||cd;u.uDof.value=k(46);u.uFog.value=k(47);u.uN.value=near;u.uF.value=far;
@@ -2160,7 +2158,7 @@ function oscOpen(on){const p=$('oscp'),b=$('bOsc');if(on){p.style.top=Math.max(8
 
 // debug log download: environment, capabilities, current settings, then every logged event
 async function dlReport(){const L=[],A=(k,v)=>L.push(k.padEnd(22)+v),d=new Date(),yn=b=>b?'yes':'no';
- L.push('KracKill$ Vision v1.3.10 · debug log','created '+d.toString(),'');L.push('== Environment');
+ L.push('KracKill$ Vision v1.3.11 · debug log','created '+d.toString(),'');L.push('== Environment');
  A('Browser',navigator.userAgent);A('Platform',(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'?');A('Page opened from',location.protocol==='file:'?'a local file':location.protocol+'//'+location.host);
  A('Screen',screen.width+'×'+screen.height+' @'+(devicePixelRatio||1)+'x · window '+innerWidth+'×'+innerHeight);A('CPU threads',navigator.hardwareConcurrency||'?');A('Memory (approx GB)',navigator.deviceMemory||'?');
  A('Reduced motion',RM.matches?'system asks for it ('+(S.ui.mo?'Always animate':'Follow system')+')':'no');
@@ -6215,7 +6213,7 @@ krkUI();
 $('bKrack').onclick=krackRelease;
 // ---- splash: the logo comes in over the viewport, then fades out to the waveform. It covers the viewport's own controls; click or tap to skip ----
 {const vz=$('vz'),sp=$('splash')||mk('div'),/* the splash is already in the page's markup, so the very first frame shows it */lg=mk('div','splg'),tt=mk('div','spt'),m=getComputedStyle($('logo')),pc=CL.p1||CL.fg,ez='cubic-bezier(.65,0,.35,1)';
- sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.10';
+ sp.id='splash';sp.setAttribute('aria-hidden','true');tt.textContent='KracKill$ Vision v1.3.11';
  Object.assign(lg.style,{background:pc,webkitMaskImage:m.webkitMaskImage,maskImage:m.maskImage||m.webkitMaskImage,webkitMaskSize:'contain',maskSize:'contain',webkitMaskRepeat:'no-repeat',maskRepeat:'no-repeat',webkitMaskPosition:'center',maskPosition:'center',opacity:0});
  sp.append(lg,tt);vz.appendChild(sp);let gone=false;
  window.KK_SPL=1;/* while the splash covers the window, the visualizer doesn't render under it */

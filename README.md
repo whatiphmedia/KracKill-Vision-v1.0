@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.10
+# KracKill$ Vision v1.3.11
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.10, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.3.11, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -403,7 +403,7 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Reeded glass:** straight, circular, tile, wavy or centered circle.
 - **Pixel sort:** sorts by brightness, hue, saturation, red, green, blue, or the video of another layer.
 - **Slit-scan:** Standard, High or Max resolution, with smooth steps between frames.
-- **Tracking › DAO Style:** the tracker lifted into the viewer's 3D grid. Photo blobs (the magazine pack, or your own image files or a .zip, kept in the tab only) spawn at random inside the grid box and keep their own path (Forward on Z by default; also Drift, Float, Orbit, Swarm, Rise, Fall, Back on Z, Jitter, Toward camera), so orbiting the viewer walks round them and they turn edge-on from the side. Boxes, reticles and labels lie in each photo's plane, and connections run through the 3D space (straight, arcs that swing through depth, or steps along X, Y and Z) with a marker travelling on them. Each blob can have its own glitch (15, hit by kick, snare, hats or the beat), look and colour effect; Fragments shows whole photos, crops, or one photo shattered across the blobs so it reassembles from the front. Datamosh is worked out in the grid's front view and projected along Z onto the first two photos it meets; Z warp bends the space. Camera moves add on top of the viewer's camera. The settings live in Variable Matrix › Krack'd FX, grouped, with FX presets and a Randomize that touches only DAO Style. After FLAW by be.of.dao.
+- **Tracking › DAO Style:** the tracker lifted into the viewer's 3D grid. Photo blobs (the magazine pack, or your own image files or a .zip, kept in the tab only) spawn at random inside the grid box and keep their own path (Forward on Z by default; also Drift, Float, Orbit, Swarm, Rise, Fall, Back on Z, Jitter, Toward camera), so orbiting the viewer walks round them and they turn edge-on from the side. Boxes, reticles and labels lie in each photo's plane, and connections run through the 3D space (straight, arcs that swing through depth, or steps along X, Y and Z) with a marker travelling on them. Each blob can have its own glitch (15, hit by kick, snare, hats or the beat), look and colour effect; Fragments shows whole photos, crops, or one photo shattered across the blobs so it reassembles from the front. Datamosh is worked out in the grid's front view and projected along Z onto the first two photos it meets; Z warp bends the space. The camera is the viewer's own, so orbit, pan, camera keys and camera paths all move round the photo space while the photos keep their own facing (Forward, or Random tilt). The settings live in Variable Matrix › Krack'd FX, grouped, showing only what applies to the mode and options picked, with FX presets and a Randomize that touches only DAO Style. After FLAW by be.of.dao.
 - **Bouncing text:** any installed font by name (or picked from the list where the browser allows it), weight, italic, letter spacing, outline, glow, spin, up to 8 copies, size pulse on the beat, trail and case.
 
 | # | Control | Use |
@@ -1048,6 +1048,10 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.3.11
+
+- **DAO Style:** uses the viewer's own camera (its separate camera moves are gone), photos keep their facing, and boxes, labels and links sit exactly on their photos (same frame, roll, tilt and warp). Settings show only what applies; DAO Style alone skips the frame detection.
 
 ### 1.3.10
 
