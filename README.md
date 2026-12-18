@@ -1053,7 +1053,7 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 
 - **Viewer camera in true 3D:** right-drag pans in the camera's own plane (through Z too), and scrolling in past the closest zoom flies on through the workspace; camera keys and paths keep the new depth.
 - **DAO Style:** the photo space runs along the grid from just past the camera's home position back toward the grid's far end, so photos travel past the camera; photos spawn level; Waveform can be hidden; Mode, FX preset and Waveform sit at the top of the Tracking settings. Fixed: blobs glitched (looked like noise) when Glitch was None.
-- **Reactive variables:** a variable that follows a source shows a thin wake strip under its slider: bars rise where the live value is, lean the way it moves and fade to white behind it, and the span the source has swung the value across is coloured from one hue at its low end to another at its high end.
+- **Reactive variables:** a variable that follows a source shows a thin wake strip under its slider: bars rise where the live value is and lean the way it moves; their colour runs through the layer's palette by intensity, turns further round the colour wheel the faster the value moves, flashes brightest where it speeds up, slows or turns, and fades to white behind it.
 
 ### 1.3.11
 
