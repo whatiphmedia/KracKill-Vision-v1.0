@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.3.15
+# KracKill$ Vision v1.4.0
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.3.15, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.4.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -319,8 +319,16 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 |---|---|---|
 | 1 | DNA view | The helix spins and focuses on a strand as you edit settings. |
 | 2 | Category | Motion, Noise, Volume, Shape, Transform, Look, Camera, Vision, FX, Grid, Custom, Video, Lyrics, Head. |
-| 3 | Reset to default | Resets the settings in the current category. |
-| 4 | Setting | **Base** value, a **source** and an **amount**. |
+| 3 | Overview | One bar per setting in the category. Colored bars differ from default. Click a bar to go to its setting. Hold the block on the left to reset the category. |
+| 4 | Setting | A bar for the value and a jack for its source. |
+
+**Using a setting**
+
+- **Value:** drag the bar. Click the number to type it, or drag its digits. The notch marks the default.
+- **Source:** click the jack and pick a sound or LFO, or drag the cord onto one. Double-click the jack to unplug.
+- **Reach:** hatching shows how far the source can move the setting. The tick shows where it is now. **Amount** appears under the bar.
+- **Pictures:** many settings share a picture you can drag, such as position, turn, camera, noise and time. Bars still at default are folded under it. Press **+ more** to show them.
+- **You use these most:** settings you change more than once are repeated at the top. This list is kept in your browser only.
 
 **Reactivity.** A setting with a source moves by *source × amount × its range* around its base value.
 
@@ -328,7 +336,9 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 
 **Categories:**
 
-- **Motion:** wave height, time span, time fall-off.
+- **Motion:** wave height, wave direction, wave limits, time span, time fall-off.
+  - **Wave direction** (Tunnel, Sphere, Ring): Out, In or Auto. In mirrors the wave into the shape. A wave too tall for the space inside is scaled down evenly. Auto follows whether the camera is inside.
+  - **Wave limits:** the floor fills valleys and the ceiling trims peaks. Drag either bar on the graph.
 - **Noise:** noise warp, scale, speed.
 - **Volume:** width (Y frequency), height (X amplitude), depth (Z time), spread, time length.
 - **Shape:** bend, tunnel twist and end wiggle. See [Shape](#shape).
@@ -404,11 +414,16 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Pixel sort:** sorts by brightness, hue, saturation, red, green, blue, or the video of another layer.
 - **Slit-scan:** Standard, High or Max resolution, with smooth steps between frames.
 - **Tracking › DAO Style:** the tracker lifted into the viewer's 3D grid. Photo blobs (the magazine pack, or your own image files or a .zip, kept in the tab only) spawn at random inside the grid box and keep their own path (Forward on Z by default; also Drift, Float, Orbit, Swarm, Rise, Fall, Back on Z, Jitter, Toward camera), so orbiting the viewer walks round them and they turn edge-on from the side. Boxes, reticles and labels lie in each photo's plane, and connections run through the 3D space (straight, arcs that swing through depth, or steps along X, Y and Z) with a marker travelling on them. Each blob can have its own glitch (15, hit by kick, snare, hats or the beat), look and colour effect; Fragments shows whole photos, crops, or one photo shattered across the blobs so it reassembles from the front. Datamosh is worked out in the grid's front view and projected along Z onto the first two photos it meets; Z warp bends the space. The camera is the viewer's own, so orbit, pan, camera keys and camera paths all move round the photo space while the photos keep their own facing (Forward, or Random tilt). The settings live in Variable Matrix › Krack'd FX, grouped, showing only what applies to the mode and options picked, with FX presets and a Randomize that touches only DAO Style. After FLAW by be.of.dao.
+- **Particles** (Generate): particles, trails and lyrics on the waveform. Its settings are in Variable Matrix › Krack'd FX, with presets and a Randomize for this effect only.
+   - **Flow:** particles leave the loud spheres and drift. Each one lives out its whole path.
+   - **Planets:** up to three bodies pull particles in. Position, motion, pull, swirl and reach can all be reactive.
+   - **Line runners:** trails along the width, the length or both, with every nth line, offsets, direction and origin.
+   - **Lyrics:** needs timed words in the Lyrics lane. Words run along the lines, form from particles, or stream as tiny repeated copies. A word keeps its text, color and orientation for its whole flight.
 - **Bouncing text:** any installed font by name (or picked from the list where the browser allows it), weight, italic, letter spacing, outline, glow, spin, up to 8 copies, size pulse on the beat, trail and case.
 
 | # | Control | Use |
 |---|---|---|
-| 1 | All off, Reset to default | Turn every filter off, or restore every filter's settings. |
+| 1 | All off, Reset to default | Hold to turn every filter off, or restore every filter's settings. |
 | 2 | Mask | Draw closed shapes on the visualizer, and the layer's FX apply only inside them. |
 | 3 | Order | Drag to set the stacking. The top filter is applied last, over the rest, like the layer list. |
 | 4 | Groups | Click a group to open it. |
@@ -438,7 +453,7 @@ An animated backdrop drawn on the graphics card, off by default. Switch it on in
 
 ![Color Palette Select](docs/pics/palette.png)
 
-These are the colours used by layers set to **Palette colour**. Pick a preset, edit the swatches, and save named palettes. The interface itself takes its colours from Krack'd Theme. The video lanes take their identifying colours from palette colours 2–4.
+These are the colours used by layers set to **Palette colour**. Pick one of 57 presets, edit the colours, and save named palettes. Drag a colour to reorder it, lock the ones you want to keep, and press **Shuffle** for new ones. The interface itself takes its colours from Krack'd Theme. The video lanes take their identifying colours from palette colours 2–4.
 
 **Colour space** (global, remembered in this browser): **sRGB** (default), **Rec.709** (gamma 2.4, for broadcast and grading), or **Display P3**. It sets how MP4 and MOV exports are encoded. All three are tagged with the BT.709 transfer, which players show as rendered, so the file matches the viewport. The preview and viewport always draw in sRGB, on desktop and on phones.
 
@@ -458,6 +473,8 @@ These are the colours used by layers set to **Palette colour**. Pick a preset, e
 | 8 | Logo | The header logo reacts to the selected layer's audio: hue steps on each beat, and the glow follows the level. Off by default: the logo stays still until the first tap, reacts while the startup mix is the track, and after that only when switched on here. |
 
 The target cursor and the setting highlight give two levels of feedback: which module you are in, and which setting you are on. Both use the theme's colours.
+
+- **Tooltips:** a one or two line hint on hover, on computers only. On by default.
 
 ### Timeline & Waveform
 
@@ -567,6 +584,7 @@ The **Cam** lane under the video lanes keyframes the selected layer's camera, in
 - **File info:** name, resolution, frame rate, length, trim, place on the timeline, size, audio.
 - **Layer shows:** Waveform or Video, and **Fit** (Contain, Cover, Stretch).
 - **Move, Scale, Rotate, Opacity, Brightness.** Each can follow the music or be keyframed. Move and Scale are in picture heights.
+- **3D space:** puts the clip in the 3D grid as a plane, so it turns with the camera. Set depth, position, size, turn, tilt and roll in Variable Matrix › Video. DAO Style photos pass in front of it and behind it when the video is on the same layer or a lower one.
 - **FX mask:** the clip masks the layer's Krack'd FX.
   - **Luminance** mode applies the FX where the video is bright. **RGB** mode applies it per colour channel.
   - **Invert** flips the mask.
@@ -763,6 +781,8 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 - **Voice:** male, female or child: the head's size, shape and mouth motion.
 - **Words:** one at a time or the whole line building up; font (CHIMERA's Hershey stroke font among them), colour, size, position, fly-off and glow.
 - **Light:** the mouth module (Rust compiled to WebAssembly, 0.5 MB, from CHIMERA's articulation code, no sound engine) and the dictionary (1 MB) load the first time a layer is set to Head, from this site, and must match their SHA-256. Everything runs on the timeline's clock, so an export mouths exactly like the preview.
+
+- **Max wave displacement:** limits how far sound pushes the head out of shape.
 
 ### Export Module
 
@@ -1048,6 +1068,22 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.4.0
+- **Particles:** rebuilt. Particles flow off the waveform and live out their whole path. Up to three planets pull them in. Trails run along the waveform's lines, with every nth line, offset, direction and start point. Presets and a Randomize for this effect only.
+- **Lyrics in the particles:** timed words run along the lines, form from particles, or stream as tiny repeated words. Each word keeps its text, color and orientation from launch to finish.
+- **New controls:** every setting is one bar with a jack beside it. Plug in a sound or LFO and the bar shows how far it reaches. Tap a number to type it or roll its digits.
+- **Pictures you can drag:** time, noise, position, turn, spin, camera, bend, dots, mirror wheel, gain, tempo and LFOs. Bars you haven't changed stay folded under them.
+- **Hold to reset:** hold the button until it fills.
+- **Krack reels:** after a release, tap the shape, effects or view to keep it through the next one.
+- **Palettes:** 50 new presets, grouped by mood in Color Palette Select.
+- **Wave limits:** a floor and a ceiling for the wave, set on a small live graph in Variable Matrix, Motion.
+- **Wave direction** (Tunnel, Sphere, Ring): out, in, or auto, so the wave rises toward you when the camera is inside.
+- **Word steadiness:** words glide on the wave instead of jittering.
+- **3D video:** a video layer can sit in the 3D grid, with depth, turn, tilt and size. DAO Style photos pass in front of and behind it.
+- **Every Nth line** works on both axes, for the waveform, trails and tiny words, with a choice of which axis it applies to.
+- **Tooltips:** a short hint on hover for every control, on computers. Turn off in Krack'd Theme.
+- **Head:** Max wave displacement limits how far sound bends the head.
 
 ### 1.3.15
 - Reactive wake uses the interface theme's two accent colours.
