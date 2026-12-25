@@ -1,0 +1,154 @@
+{
+ "v": 1,
+ "d": "2026-12-24",
+ "m": "December 2026",
+ "tiles": [
+  [
+   "60 to 66%",
+   "of viewers skip a Reel in the first 3 seconds",
+   2
+  ],
+  [
+   "8.5 s",
+   "is how long the average Reel is watched",
+   3
+  ],
+  [
+   "52%",
+   "of standout TikToks are someone talking to camera",
+   4
+  ]
+ ],
+ "top": [
+  [
+   "Doomsday movie interview",
+   316,
+   "Peaking",
+   21
+  ],
+  [
+   "Gojo",
+   204,
+   "New",
+   -1
+  ],
+  [
+   "In this town everybody’s easy",
+   203,
+   "New",
+   13
+  ],
+  [
+   "Losing our baby faces together",
+   153,
+   "Fading",
+   14
+  ],
+  [
+   "Unicorn toothpaste",
+   145,
+   "Rising",
+   -1
+  ],
+  [
+   "Tell me baby glow up",
+   102,
+   "Fading",
+   15
+  ],
+  [
+   "Wearing vs styling",
+   97,
+   "",
+   15
+  ]
+ ],
+ "bars": [
+  [
+   "Reels: how much gets watched, by length",
+   [
+    [
+     "0 to 15 s",
+     66
+    ],
+    [
+     "15 to 30 s",
+     31.5
+    ],
+    [
+     "30 to 60 s",
+     22.1
+    ],
+    [
+     "Over 60 s",
+     16.4
+    ]
+   ],
+   1
+  ],
+  [
+   "TikTok: engagement, by length",
+   [
+    [
+     "Under 10 s",
+     9.2
+    ],
+    [
+     "31 to 60 s",
+     6.9
+    ],
+    [
+     "1 to 3 min",
+     7
+    ],
+    [
+     "Over 10 min",
+     4.6
+    ]
+   ],
+   5
+  ]
+ ],
+ "hooks": [
+  [
+   "PLAYING IT VS FEELING IT",
+   "From this month’s side-by-side format"
+  ],
+  [
+   "THE VERSION NOBODY HEARD",
+   "Goes with Before and after"
+  ]
+ ],
+ "src": [
+  [
+   "Virlo",
+   "https://virlo.ai/trends",
+   "creators posting in the last 7 days, checked Dec 24, 2026"
+  ],
+  [
+   "High Viz",
+   "https://www.highviz.io/instagram-reels-report/",
+   "346 Reels, updated Aug 2026"
+  ],
+  [
+   "Socialinsider",
+   "https://socialinsider.io/blog/instagram-reels-statistics/",
+   "140,000 business Reels, Jan to Jun 2026"
+  ],
+  [
+   "Metricool",
+   "https://metricool.com/press-release-instagram-study-2026/",
+   "24.4 million posts, 2026"
+  ],
+  [
+   "Volume",
+   "https://tryvolume.app/trends/2026-12",
+   "674 TikToks, Dec 1 to 23, 2026"
+  ],
+  [
+   "Revid",
+   "https://www.revid.ai/case-studies/tiktok-engagement-benchmarks",
+   "501,740 TikToks with 100,000+ views, Jan 2025 to Nov 2026"
+  ]
+ ]
+}

@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.4.0
+# KracKill$ Vision v1.5.0
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.4.0, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.5.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -35,6 +35,7 @@ Audio, video and images are processed on your computer and are never uploaded.
      - [Magazine look](#magazine-look)
    - [Head layer](#head-layer)
    - [Export Module](#export-module)
+   - [Canvas builder](#canvas-builder)
    - [Header](#header)
 6. [Interface behaviour](#interface-behaviour)
 7. [Mobile](#mobile)
@@ -568,7 +569,7 @@ The **Cam** lane under the video lanes keyframes the selected layer's camera, in
 
 | Item | Behaviour |
 |---|---|
-| Files | MP4 or WebM, up to 1 GB, so the clip's audio can still be decoded in memory. |
+| Files | MP4, MOV or WebM, up to 1 GB, so the clip's audio can still be decoded in memory. |
 | Loading | Click an empty lane or drop a file on it. Files open locally (blob URLs) and are never uploaded. |
 | Trim and place | Drag the bars at the ends of a clip to trim it. Drag the middle to move it on the timeline. |
 | Loop | Loops the trimmed clip on its own clock; the track's loop doesn't affect it. Turning it on fills the rest of the track. Dragging the right edge past the end of the source loops it automatically, and dragging back inside one pass trims again. Dashed lines mark each repeat. The clip's audio loops with it. |
@@ -792,7 +793,7 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 |---|---|---|
 | 1 | Title / Session / Working folder | **Title**: the first part of file names (empty: the song name). **Session**: goes in every file name this session (empty: a number that counts up each time the app opens). **Working folder** (computers): where everything the app saves goes; **Choose** / **Change** sets it. |
 | 2 | Format | MP4 (H.264 + audio), MOV (H.264 + PCM, for editors), animated WebP, GIF. |
-| 3 | Aspect ratio / Resolution / Frame rate / Quality | 16:9, 9:16, 1:1, 4:3, 4:5, 21:9 · 480p to 1440p · 24, 25, 30, 50, 60 fps · Small, Standard, High (see below). The viewport takes the chosen aspect ratio. |
+| 3 | Aspect ratio / Resolution / Frame rate / Quality | 16:9, 9:16, 1:1, 4:3, 4:5, 21:9 · 480p to 1440p, and 2160p (4K) where the device can encode it · 24, 25, 30, 50, 60 fps · Small, Standard, High (see below). The viewport takes the chosen aspect ratio. |
 | 4 | Duration | **Loop** matches the loop, or the whole track when no loop is set. Otherwise type a length in seconds. |
 | 5 | Include grid | Includes the workspace grid in the render. |
 | 6 | Import to Resolve | Also writes a DaVinci Resolve timeline (.fcpxml) next to an MP4/MOV, with matching frame rate, resolution and length, the audio, beat markers, and split stems on their own tracks. In Resolve, use File › Import › Timeline. |
@@ -801,7 +802,7 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 | 9 | Export render | Renders the export. |
 
 - **What is exported:** only the visualizer, with no interface.
-- **How it renders:** in real time against the playing timeline. Video lanes, keyframes and clip audio are included.
+- **How it renders:** in real time against the playing timeline on computers up to 1440p; frame by frame for 4K, the release pack, and phones. Video lanes, keyframes and clip audio are included.
 - **MP4 is one complete file** with the audio inside:
   - **AAC** at 96–192 kbps, the range every platform encoder accepts.
   - **Opus** where the browser has no AAC encoder. It plays in Chrome, Edge, Firefox, VLC and the Windows player. The finish message says when Opus was used.
@@ -822,10 +823,31 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
   Based on YouTube's upload recommendations and Premiere's H.264 presets; platforms re-encode uploads, so High only helps if the file is edited or graded.
 - **Colour:** encoded in the colour space set in Color Palette Select.
 - **While exporting:** the decorative animations (header, clock, mini game, graphs, timeline) pause, on every device.
-- **Highest resolution:** 1440p. Exports render in real time, and 4K could not be kept clean.
+- **Highest resolution:** 2160p (4K). It always renders frame by frame, so it takes longer than the clip and never drops a frame. If the device can't encode 4K, the app says so.
+- **Release pack:** one press makes four files from the same section: 16:9, 9:16, 1:1 and a silent 3 to 8 second 9:16 loop for Spotify Canvas. Rendered frame by frame.
 - **Repeated frames:** if rendering can't keep up with the frame rate, frames are repeated. The finish message says how many, so you know when to lower the resolution or turn off some Krack'd FX.
 - **Wikipedia credits:** a video that showed Wikipedia text is saved with a credits file next to it (see [Lyrics layer](#lyrics-layer)).
 - **Folding:** click the header to fold the module to a slim tab on the right, so the timeline gets the full width. Click the tab to open it.
+
+### Canvas builder
+
+![Canvas builder](docs/pics/canvas_builder.png)
+
+Text, logos and borders over your exports. Open it with **Canvas builder** in the Export Module. You place things once and they fit all four shapes: 9:16, 16:9, 1:1 and the Spotify loop.
+
+| # | Control | Use |
+|---|---|---|
+| 1 | Items | Add text, a logo, a spinning record or a player. Drag to move, drag a corner to resize. Each item has its own entrance and motion. |
+| 2 | Border | 18 frames, from a clean line to photo grids and before and after. |
+| 3 | Layouts | 22 ready-made layouts, a short-video trends panel, filming tips and suggestions. Using a layout keeps your own words. |
+| 4 | On exports | Puts the canvas on every export, or leaves it off. |
+| 5 | Guides | Shows where TikTok, Reels, Shorts and Spotify cover the picture. The note at the top says if anything is covered. |
+| 6 | Release pack | Renders all four files. |
+
+- **Live words:** `{bpm}`, `{length}`, `{year}` and `{count}` (seconds to the drop) fill themselves in.
+- **Trends panel:** figures come from published reports, listed with dates under **Where this comes from**. **Monthly updates** is off by default. On, it reads `trends.json` from this repository at most once a month.
+- **Film your clips:** shot lengths match your song's tempo. Clips you load are checked for direction, size and length.
+- **Safe areas** follow the apps' published ad guides as reported in December 2026. Apps change them, so check a post before a big release.
 
 ### Header
 
@@ -983,6 +1005,8 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Head layer | The mouth module and dictionary load from this site (or the repository at a fixed commit) and must match their published SHA-256. Built on GitHub Actions from `tools/mouth`. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
 | Settings | Stored only in this browser (localStorage): settings, lyrics, looked-up Wikipedia words. |
+| Autosave | Stored only in this browser (IndexedDB): your settings and the loaded track. Turn it off in the Preset manager. |
+| Trend updates | Off by default. On, or with **Check now**, the app reads one text file (`trends.json`) from this repository, with no cookies or referrer. It is size-limited, checked, and shown only as plain text. |
 | Presets | Codes and files are checked on load, so unknown keys and out-of-range values are dropped or clamped. |
 | OSC | See [OSC](#header). |
 
@@ -993,6 +1017,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Item | Detail |
 |---|---|
 | `index.html` | The app. |
+| `trends.json` | Short-video figures for the Canvas builder. Optional: a copy is built into the app. |
 | `vocals / drums / bass / other.fp16.onnx` | Spleeter 4-stem models (about 19.7 MB each). |
 | `whisper-base/encoder_model_quantized.onnx` | Whisper base encoder, 8-bit (23.2 MB). |
 | `whisper-base/decoder_model_merged_quantized.onnx` | Whisper base decoder, 8-bit (53.7 MB). |
@@ -1040,6 +1065,8 @@ To host your own copy:
 | AV Hershey Simplex (Stewart C. Russell, from Allen V. Hershey's strokes) | CC0 1.0 |
 | ONNX Runtime Web | MIT |
 | three.js r128 | MIT |
+| Anton (The Anton Project Authors) and Instrument Serif (The Instrument Serif Project Authors), Canvas builder | SIL Open Font License 1.1 |
+| Permanent Marker (Font Diner), Canvas builder | Apache License 2.0 |
 | UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
 | UnifrakturCook (j. 'mach' wust, after Peter Wiegel) and Grenze Gotisch (Omnibus-Type), Scripture capitals and k, x | SIL Open Font License 1.1 |
 | Depth Anything V2 Small (Lihe Yang et al.), int8 ONNX by onnx-community, Z depth effect | Apache-2.0 |
@@ -1068,6 +1095,26 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.5.0
+- **Autosave:** the session is kept in your browser and offered back next time. Turn it off in the Preset Manager. Videos and split stems have to be added again.
+- **4K export:** 2160p, rendered frame by frame. Needs a device that can encode it.
+- **Release pack:** one press makes 16:9, 9:16 and 1:1 videos plus a silent loop for Spotify Canvas.
+- **Canvas builder:** text, logos, a record and a player over your exports, placed once for every shape. 18 borders, 22 layouts, entrances and loops for all of them, safe areas for TikTok, Reels, Shorts and Spotify, and suggestions made from your track.
+- **Trends at a glance:** the Layouts tab shows what short video is doing this month, with sources. Monthly updates are off by default. When on, the app reads one small text file from this repository. Nothing is sent.
+- **Film your clips:** shot lengths from your song's tempo, tips for the layout you picked, and checks on the clips you load.
+- **Before and after** shows your raw clip next to the styled one. MOV clips can be loaded.
+- **Lighter when still:** the viewport rests when nothing in it moves.
+- Frame-by-frame exports render several frames per turn and keep going in a background tab.
+
+### 1.4.1
+- **Faster:** the interface takes about half the time per frame that it did, or less.
+- **Steady frame rate:** if the viewport can't keep up, its resolution steps down, then back up when there is room. Exports are not affected.
+- **Less graphics memory:** most effects buffers no longer carry a depth copy they never used.
+- **Gaussian blur:** 14 samples per pixel instead of 49, same look.
+- **Long exports:** finished seconds are handed to the browser as they are encoded, so memory use stays lower.
+- Closing the tab during an export now asks first.
+- Control pictures redraw after the window is resized.
 
 ### 1.4.0
 - **Particles:** rebuilt. Particles flow off the waveform and live out their whole path. Up to three planets pull them in. Trails run along the waveform's lines, with every nth line, offset, direction and start point. Presets and a Randomize for this effect only.
