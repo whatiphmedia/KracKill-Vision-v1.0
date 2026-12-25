@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.5.0
+# KracKill$ Vision v1.6.0
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.5.0, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.6.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -96,7 +96,7 @@ The visualizer stays in the centre and the modules sit around it.
 - **Start-up:** the logo plays over the visualizer, then fades out to the waveform. The splash is part of the page itself, so the very first frame already shows it and nothing behind it flashes up first. It fits inside the visualizer window at any size, phones included. Click or tap to skip it.
 - **No visualizer header:** the visualizer module has no header, so the window gets that height. Its **Lock** button sits inside the window, top right.
 - **First look:** the Tunnel form in the Front view. Glow, brightness and noise warp start at 0 and follow the music: brightness the Level, glow the Beat, noise warp Band 1. Their amounts are picked at random on each load, between 50% and 100%. Until the first click or key press the picture stays flat, and a slowly bouncing **Tap here to start** button sits in the middle of the visualizer. It stops bouncing when the system asks for reduced motion.
-- **Visualizer controls at start-up:** until the first tap, only the grid and **Tap here to start** show in the visualizer. Then the layers panel and the axis gizmo fade in. About 4 seconds later, the log bar's rocket flies across the visualizer and uncovers the Release the krack module behind it. On this first flight the rocket is as tall as the button.
+- **Visualizer controls at start-up:** until the first tap, only the grid and **Tap here to start** show in the visualizer. Then the axis gizmo fades in. About 4 seconds later, the log bar's rocket flies across the visualizer and uncovers the Release the krack module behind it. On this first flight the rocket is as tall as the button.
 - **Startup mix:** an embedded track plays once, from the first click or key press (browsers allow sound only after one). When it ends, a prompt offers **Open audio file…** or **Play the mix again**. Your own tracks end without a prompt.
 
 ---
@@ -128,7 +128,7 @@ These rules were set for the project and explain most of the choices below.
 - **Transcription on this computer.** Typing and timing lyrics by hand is the slow part. Whisper writes the words with their times from the vocal stem, without sending audio anywhere. When you already have the right words, it can keep them and take only the timing, because a transcription will mishear some words.
 - **Wikipedia only when asked.** Real article text looks better than stand-in text, but it means going online. It is off by default; when on, only the word is sent, nothing else, and every export that shows it gets a credits file, since the text is CC BY-SA.
 - **Models for the session only.** A stem split or a transcription is usually run once per session, so the models are fetched when needed and kept in memory instead of being stored in the browser. Nothing stays on the computer after the tab closes.
-- **No header on the visualizer, and a game that never takes its room.** Screen space goes to the picture first. The layer chooser moved inside the window, and on desktop the mini game strip opens inside the Timeline module instead of shrinking the visualizer.
+- **No header on the visualizer, and a game that never takes its room.** Screen space goes to the picture first. The layer stack sits outside it (a drawer on its edge, or a section under it on phones), and on desktop the mini game strip opens inside the Timeline module instead of shrinking the visualizer.
 - **Blend modes for lines.** The Look tab's blend mode can apply to the spheres, the lines or both, and Release the krack picks it too, never Multiply or Subtract, which tend to turn a random look black.
 - **Frames where they can be seen.** If you can't clearly see something in the moment, it shouldn't cost frames. Covered, folded or off-screen parts stop drawing, and the rocket's busiest moment halves the decorative ones, so the app holds 60 frames a second.
 - **One home for the rocket.** The header rocket always leaves from and parks in the Re-launch button, so every flight reads as the same rocket going out and coming back.
@@ -210,7 +210,7 @@ The timeline waveform is rendered offline through three filters at these crossov
 
 ## Modules
 
-Each module with layer buttons **a b c** shows that layer's settings. The layer panel's **a b c** buttons select the layer, and every module follows that selection.
+Each module with layer buttons **a b c** shows that layer's settings. Picking a layer in the [layer stack](#visualizer) selects it, and every module follows that selection.
 
 ### Session
 
@@ -235,12 +235,14 @@ A session timer in the style of an old LCD alarm clock, with four bodies in orbi
 
 ![Visualizer](docs/pics/visualizer.png)
 
+![Layers](docs/pics/layers.png)
+
 The module has no header, so the window takes that height.
 
 | # | Control | Use |
 |---|---|---|
-| 1 | Layers panel | Three layers, listed top to bottom, under the fixed **FX** row (the top FX layer, see [Krack'd FX](#krackd-fx)). Drag ⠿ (or focus it and press ↑ / ↓) to reorder. Each layer has show/hide, blend mode and opacity. Click its title to fold it to one line; it eases shut and open in 0.24 s. |
-| 2 | Lock | On computers the viewport keeps its place while a side module grows on hover (it never changes size). On phones it stays pinned at the top while the modules scroll (on by default). Each device remembers its own choice. On narrow windows the open layer panel reaches under it, so it fades out while the panel is open. |
+| 1 | Layers | The layer stack, top to bottom: the **FX** layer, **A**, **B**, **C** and the background (**BG**). On computers it opens from the **Layers** tab on the viewer's right edge, outside the picture. On phones it is a section under the picture that folds to one line. Press a slab to pick it, drag it up or down to reorder, press its box to switch it on or off. How full a slab is shows its opacity. Blend and opacity of the picked level sit below it. Keyboard: up and down pick, Alt with up or down moves, Enter switches on or off. |
+| 2 | Lock | On computers the viewport keeps its place while a side module grows on hover (it never changes size). On phones it stays pinned at the top while the modules scroll (on by default). Each device remembers its own choice. |
 | 3 | Axis gizmo | X amplitude (vertical), Y frequency (horizontal), Z time (depth). |
 | 4 | Waveform / Video / Lyrics | What the selected layer shows. **Video** is greyed out until a clip is routed to that layer. **Lyrics** shows lyric-driven pages, encyclopedia or illuminated scripture (see [Lyrics layer](#lyrics-layer)). **Head** shows a 3D head singing the lyrics (see [Head layer](#head-layer)). |
 | 5 | Grid | Shows or hides the workspace grid. |
@@ -349,7 +351,6 @@ At the same moment a shockwave ripples from the left edge across the whole visua
   - **Glow** is stored with the points and lines drawn at that moment. A glow burst lights only that slice, and the slice keeps its glow as it moves back along the time axis.
   - **Glow time fall-off** sets how fast that glow fades as it ages.
 - **Camera:** zoom, field of view, auto orbit, elevation offset, roll, shake intensity, shake frequency (Hz) and shake randomness. Shake timing: Steps and Smoothing (as on the lyrics shake), Random timing (random fast, medium or slow, every beat, every bar, or on detected hits) and a seed. At each random event the shake is pushed up (to 2.5×) or pulled down by a random amount; the same seed gives the same pattern, so exports match the preview.
-- **Vision:** the Krack'd Vision sliders.
 - **FX:** the parameters of the filters that are turned on.
 - **Grid:** dot counts on Y (frequency) and Z (time), a Dots Y = semitone bands switch (one dot per note, on or off), Lines and dots (both directions, horizontal only or vertical only, keeping every Nth row or column), helix turns, Volume levels (4 to 24 loudness steps, 10 by default), and the wrap seam for tunnel, sphere and ring.
   - Mirror puts low frequencies at the seam and high frequencies opposite it.
@@ -399,17 +400,23 @@ A kaleidoscope filter over the visualizer. It is applied **before** Krack'd FX, 
 | 1 | On/off, Randomize, Reset | Turn Vision on or off, randomize it, or restore every setting. |
 | 2 | Presets | Save, name, recall and delete Vision looks. |
 | 3 | Styles | Geometry, mode, projection, loop, time, speed, retro. |
-| 4 | Sliders | Segments, rotation, auto rotate, zoom, auto zoom, loop rate, centre, twist, pattern mix, effect mix, trails, tunnel speed. |
+| 4 | Sliders | Segments, rotation, auto rotate, zoom, auto zoom, loop rate, centre, twist, pattern mix, effect mix, trails, tunnel speed. Each has a jack to plug in a sound or LFO. |
 
 ### Krack'd FX
 
 ![Krack'd FX](docs/pics/fx.png)
 
-These are post filters, run on top of Krack'd Vision, both live and in the export. The catalogue is a grouped, sorted list of 72 filters in ten groups: Adjust, Distortion, Blur, Pixelate, Lighting, Color, Stylize, Screen, Generate and Utils.
+These are post filters, run on top of Krack'd Vision, both live and in the export. The catalogue is a grouped, sorted list of 78 filters in ten groups: Adjust, Distortion, Blur, Pixelate, Lighting, Color, Stylize, Screen, Generate and Utils.
 
 **On every filter:** **Blend** (Normal, Add, Screen, Lighten, Darken, Multiply, Overlay, Soft light, Difference, Exclusion, Subtract, Color dodge) and **Effect mix** set how it lands on what is under it. Filters that react to beats have a **Trigger**: Beat, Level, any band, any stem or either LFO. The blurs have a **Blur area**: whole frame, tilt-shift band, center circle or vignette, with focus position, size, falloff and angle.
 
-- **Z depth (video):** Depth Anything V2 Small (27 MB, downloaded once and checksum-verified) works out depth for the layer's video on this computer, on the GPU where there is WebGPU. Views: depth map, fog, depth of field, keep near, keep far, parallax and relief light. Depth is kept per clip at its frame rate, so a loop plays from memory; **Bake** works out the whole clip at once (do it before an export).
+- **Z depth (video):** depth for the layer's video or photo. Views: depth map, fog, depth of field, keep near, keep far, parallax and relief light.
+   - **Depth from the phone** is used first when the file has it: iPhone Portrait photos and Cinematic clips, Android depth photos and clips with a depth track. Nothing is downloaded or computed. iPhone depth needs a browser that reads that format; Safari is the best bet. When sending from an iPhone, keep all photo data, or the depth is removed.
+   - **Otherwise a model works it out** on your computer or phone: Depth Anything V2 Small, downloaded once (about 50 MB for a graphics card, 27 MB for the processor) and checksum-verified. It runs only when the picture changes and blends in between. Depth fills in while the clip plays, and an export finishes what is missing first.
+   - **Depth from:** another video lane can be the depth map (white is near), for depth videos made by LiDAR apps.
+- **Lens:** barrel, fish eye or dome. **Edge detect:** Sobel or Frei-Chen. Presets made with the older separate effects still load as they were.
+- **New in 1.6:** Oil paint, Liquid chrome, Voxel, Halation, Feedback tunnel, Motion smear, Slice glitch and Photocopy.
+- **Version** (Dither, ASCII, Pixel sort, Datamosh): Original or New. Older presets stay on Original.
 - **Vignette:** oval or circle, colour and centre. It replaces Lens circle; older presets load as a circle vignette.
 - **Reeded glass:** straight, circular, tile, wavy or centered circle.
 - **Pixel sort:** sorts by brightness, hue, saturation, red, green, blue, or the video of another layer.
@@ -424,10 +431,11 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 
 | # | Control | Use |
 |---|---|---|
-| 1 | All off, Reset to default | Hold to turn every filter off, or restore every filter's settings. |
+| 1 | All off | Press: every filter off, settings kept. Hold: also puts every setting back to default. |
 | 2 | Mask | Draw closed shapes on the visualizer, and the layer's FX apply only inside them. |
 | 3 | Order | Drag to set the stacking. The top filter is applied last, over the rest, like the layer list. |
 | 4 | Groups | Click a group to open it. |
+| 5 | Settings window | (Computers) Shows the settings of the filters that are on over the viewer. Off, they are in Variable Matrix › Krack'd FX, which always has all of them. On phones they are only there. |
 
 **Mask:**
 - **Invert** flips the masked area.
@@ -435,7 +443,7 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Falloff and size** sliders sit in the visualizer's top-right corner. The falloff is smooth so that soft effects have no hard edge.
 - **Video:** a video can also act as the mask (see [Video lanes](#video-lanes)).
 
-**Top FX layer:** the module's **top** page (or **FX** in the layer panel) holds a separate chain applied to the whole composition, after layers A B C are blended. It is always on top and can't be reordered; Krack'd FX is its only setting, and Variable Matrix's **top** page (FX tab only) makes its filters follow the music. Each layer keeps its own chain. It costs nothing while it has no filters on.
+**Top FX layer:** the module's **top** page (or **FX** in the layer stack) holds a separate chain applied to the whole composition, after layers A B C are blended. It is always on top and can't be reordered; Krack'd FX is its only setting, and Variable Matrix's **top** page (FX tab only) makes its filters follow the music. Each layer keeps its own chain. It costs nothing while it has no filters on.
 
 **Resolution:** filter sizes are measured against a 720-line picture and scaled to the output, so an effect looks the same in the preview, the viewport and every export size and aspect ratio. The export preview and, on computers, the viewport render at 720 lines at least, so both match the export. The waveform's lines are drawn heavier in larger renders so they keep the same weight (on phones, the weight they have in the viewport).
 
@@ -445,9 +453,9 @@ An animated backdrop drawn on the graphics card, off by default. Switch it on in
 
 - Only the chosen background's own settings show, plus Speed, Brightness, Pulse with the music, Colors and Hue shift.
 - Every setting has a music source and amount, like the Variable Matrix.
-- It sits under the bottom layer. The layer buttons in its header put it under another layer; you can also drag its **BG** row in the layers panel.
+- It sits under the bottom layer. The layer buttons in its header put it under another layer; you can also drag **BG** in the layer stack.
 - The module folds and locks like the others.
-- **Its FX** opens Krack'd FX on the **bg** page, so the background has its own filters.
+- Its own filters are on the **bg** page of Krack'd FX.
 - It is saved with presets.
 
 ### Color Palette Select
@@ -484,11 +492,11 @@ The target cursor and the setting highlight give two levels of feedback: which m
 | # | Control | Use |
 |---|---|---|
 | 1 | Input | Demo, Mic, Tab audio, or an audio file. The startup mix loads on the first click or key press, unless you pick another input first, and plays once. |
-| 2 | Transport | Play/Pause, Loop, Clear loop. |
+| 2 | Transport | Play/Pause and Loop. Press Loop to repeat the marked section, hold it to clear the section. |
 | 3 | Split stems / model / Load stems… / Model files… | Splits the track into 4 stems with the chosen model: **Spleeter**, **SCNet** (cleaner), or with WebGPU **RoFormer + Spleeter** and **RoFormer + SCNet** (best). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
 | 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings; while it is on, exports use that stem mix too (volume, mute and solo). |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
-| 6 | Game | (Computers only) Turns the mini game on or off. **Hide** on the strip puts it away until Game is pressed again. |
+| 6 | Game | (Computers only) Turns the mini game on or off. Off by default. |
 | 7 | Ruler | Drag to scrub. It shows the whole track and marks the zoomed window. |
 | 8 | Mix | RGB waveform of the track, with the output volume. The zoomed window is outlined. |
 | 9 | Stem lanes | Drums, vocals, other, bass, each with volume, **M** (mute) and **S** (solo). They appear only after a split. |
@@ -1000,7 +1008,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 | Content Security Policy | Connections are allowed only to your own computer (OSC), this site, the pinned runtime path on jsDelivr, the repository's raw files, the Spleeter, Whisper, Parakeet, Mel-Band RoFormer, SCNet and Depth Anything model folders on Hugging Face, and Wikipedia's API address (used only when Lyrics › Page text is set to Wikipedia). |
 | Runtime integrity | ONNX Runtime Web 1.31.1 files are checked with SHA-256 (SRI) before use. |
 | Model integrity | Each Spleeter, Whisper, Parakeet, RoFormer, SCNet and Depth Anything model must match its published SHA-256, whatever its source (the Whisper vocabulary, its git object id; the Parakeet vocabulary, its contents). A changed file is refused. |
-| Models | Spleeter and Whisper are kept in `models/spleeter` and `models/whisper-base` once the working folder is open (the browser's private storage on phones) and checked against their SHA-256 before use; otherwise they stay in memory for the session. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB), SCNet (13 MB) and Depth Anything V2 Small (27 MB) are saved once in the working folder you chose (or the browser's private storage for this site); on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
+| Models | Spleeter and Whisper are kept in `models/spleeter` and `models/whisper-base` once the working folder is open (the browser's private storage on phones) and checked against their SHA-256 before use; otherwise they stay in memory for the session. Parakeet (1.3 GB), Mel-Band RoFormer (464 MB), SCNet (13 MB) and Depth Anything V2 Small (27 to 99 MB, depending on the device) are saved once in the working folder you chose (or the browser's private storage for this site); on Android phones RoFormer and SCNet are kept in the browser's private storage for this site, nowhere else. |
 | Wikipedia | Off by default. When on, only the lyric word is sent, with no cookies or referrer. Replies are read in a worker and drawn only on the canvas, never inserted as HTML. |
 | Head layer | The mouth module and dictionary load from this site (or the repository at a fixed commit) and must match their published SHA-256. Built on GitHub Actions from `tools/mouth`. |
 | Embedded libraries | three.js r128 (unchanged) and the fonts are embedded in the file. |
@@ -1069,7 +1077,7 @@ To host your own copy:
 | Permanent Marker (Font Diner), Canvas builder | Apache License 2.0 |
 | UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
 | UnifrakturCook (j. 'mach' wust, after Peter Wiegel) and Grenze Gotisch (Omnibus-Type), Scripture capitals and k, x | SIL Open Font License 1.1 |
-| Depth Anything V2 Small (Lihe Yang et al.), int8 ONNX by onnx-community, Z depth effect | Apache-2.0 |
+| Depth Anything V2 Small (Lihe Yang et al.), ONNX files by onnx-community, Z depth effect | Apache-2.0 |
 | Magazine photos in `mags/` (Smithsonian Open Access, The Met Open Access, Library of Congress, NASA; list in `mags/CREDITS.md`), Magazine look | Public domain / CC0 |
 | Stock photos in `mags/` (Pexels, Kaboompics, Unsplash; marked in `mags/CREDITS.md`) | Each site's free licence (not public domain) |
 | The Delineator, 1924 (Internet Archive scan): illustrations, article text and paper grain in `mags/`, Magazine › Vintage | Public domain |
@@ -1095,6 +1103,17 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.6.0
+- **Layers moved out of the picture:** one layer stack for order, on and off, blend and opacity. A drawer on the viewer's edge on computers, a folding section under the picture on phones.
+- **Z depth rebuilt:** far faster, starts while the clip plays, and uses the depth your phone recorded when the file has it.
+- **Photos** load on video lanes as looping clips.
+- **8 new effects** in their groups, and faster Bloom, Lens blur, Star glow, Volumetric light and Shrinkwrap.
+- **Settings window** for the active effects, over the viewer. Variable Matrix now shows every setting of an effect, menus included.
+- **Fewer duplicate controls:** Loop and All off do two jobs (press or hold), one reset for the theme extras, Lens and Edge detect each combine older effects, Krack'd Vision keeps its sliders in one place. Older presets keep their look.
+- **Timeline** folds and no longer resizes on hover. The mini game is off by default.
+- **Fixed:** sliders in Krack'd FX covered other effects.
+- **OSC:** existing addresses still work. Export the layout again to get the new settings.
 
 ### 1.5.0
 - **Autosave:** the session is kept in your browser and offered back next time. Turn it off in the Preset Manager. Videos and split stems have to be added again.
