@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.6.0
+# KracKill$ Vision v1.8.0
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.6.0, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.8.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -241,7 +241,7 @@ The module has no header, so the window takes that height.
 
 | # | Control | Use |
 |---|---|---|
-| 1 | Layers | The layer stack, top to bottom: the **FX** layer, **A**, **B**, **C** and the background (**BG**). On computers it opens from the **Layers** tab on the viewer's right edge, outside the picture. On phones it is a section under the picture that folds to one line. Press a slab to pick it, drag it up or down to reorder, press its box to switch it on or off. How full a slab is shows its opacity. Blend and opacity of the picked level sit below it. Keyboard: up and down pick, Alt with up or down moves, Enter switches on or off. |
+| 1 | Layers | The layer stack, top to bottom: the **FX** layer, **A**, **B**, **C** and the background (**BG**). On computers it opens from the **Layers** tab on the viewer's right edge, above the Krack tab, in a small window beside the viewer. On phones it is a section under the picture that folds to one line. Press a slab to pick it, drag it up or down to reorder, press its box to switch it on or off. How full a slab is shows its opacity. Blend and opacity of the picked level sit below it. Keyboard: up and down pick, Alt with up or down moves, Enter switches on or off. |
 | 2 | Lock | On computers the viewport keeps its place while a side module grows on hover (it never changes size). On phones it stays pinned at the top while the modules scroll (on by default). Each device remembers its own choice. |
 | 3 | Axis gizmo | X amplitude (vertical), Y frequency (horizontal), Z time (depth). |
 | 4 | Waveform / Video / Lyrics | What the selected layer shows. **Video** is greyed out until a clip is routed to that layer. **Lyrics** shows lyric-driven pages, encyclopedia or illuminated scripture (see [Lyrics layer](#lyrics-layer)). **Head** shows a 3D head singing the lyrics (see [Head layer](#head-layer)). |
@@ -249,7 +249,7 @@ The module has no header, so the window takes that height.
 | 6 | Grid style | Each press moves the selected layer to the next grid style: all dots (three dots), all lines (three stacked lines), then dots and lines (a small dot grid). The icon shows the current style. |
 | 7 | Views | Preset camera views: centre, front, back, top, bottom, both sides. |
 | 8 | Reset camera | The small camera inside a counter-clockwise arrow. Returns the camera to the Front view. |
-| 9 | Forms | Volume, Plane, Tunnel, Sphere, Ring, Helix, Custom (shaped by an image). Switching between forms morphs the points smoothly; switching to or from Volume, which has its own point layout, changes at once. |
+| 9 | Forms | Volume, Plane, Tunnel, Sphere, Ring, Helix, Custom (shaped by an image or a 3D model). Switching between forms morphs the points smoothly; switching to or from Volume or a 3D model, which have their own point layouts, changes at once. |
 | 10 | Release the krack | One-press random look for the selected layer. See below. |
 
 - **One row of controls:** source, grid, views and reset camera share one row under the window, and the forms sit centred under it, both with equal margins either side. Color mode lives in Variable Matrix › Look; Spectrum display in Audio Input Calibration. On phones the margins tighten so both rows fit without scrolling (checked at 360, 390 and 430 px wide).
@@ -355,9 +355,14 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 - **Grid:** dot counts on Y (frequency) and Z (time), a Dots Y = semitone bands switch (one dot per note, on or off), Lines and dots (both directions, horizontal only or vertical only, keeping every Nth row or column), helix turns, Volume levels (4 to 24 loudness steps, 10 by default), and the wrap seam for tunnel, sphere and ring.
   - Mirror puts low frequencies at the seam and high frequencies opposite it.
   - Crossfade gives one full 20 Hz – 20 kHz sweep.
-- **Custom:** the image for the Custom form, per layer.
+- **Custom:** the image or 3D model for the Custom form, per layer.
   - Float value uses brightness as elevation (Cut-out hides the dark background so the form keeps the picture's silhouette); RGB value uses R, G, B as Y, X, Z positions.
-  - **3D model (OBJ):** the dots wrap the model: time runs from the bottom (now) to the top, frequency round it, and each dot sits on the outer surface, so the grid stays even. The level pushes out along the surface. A preset carries the file when it is under 3 MB.
+  - **3D model:** the dots sit on the model's outer surface, and the sound pushes them straight out from it. Reads GLB, glTF (pick the .bin with it), OBJ, STL, PLY and FBX, up to 2 million triangles (400,000 on phones). PLY scans with only points work too. Animated models come in as a still pose. Nothing is uploaded.
+    - **Fit:** Outline follows the shape at every height, with each arm and leg as its own loop. Surface spreads the dots evenly. Wrap is an even grid seen from the middle.
+    - **Normals:** the file's own are used when it has them; otherwise they are worked out, keeping hard edges. Faces that point inward are turned round.
+    - **Which way is up**, **Model size** and **Far side** (hides the dots facing away) are below it.
+    - Presets carry the model unless it is very detailed. Presets saved with an OBJ before 1.8 keep their old look; pick a Fit to update them.
+    - Not read: models compressed with Draco or meshopt, USDZ, and project files (Blender, Cinema 4D, Maya). Export those as GLB.
   - Backdrop shows the image behind the points.
   - Build spectrum drives the layer from the image instead of the audio.
 - **Video:** see [Video lanes](#video-lanes).
@@ -453,7 +458,7 @@ An animated backdrop drawn on the graphics card, off by default. Switch it on in
 
 - Only the chosen background's own settings show, plus Speed, Brightness, Pulse with the music, Colors and Hue shift.
 - Every setting has a music source and amount, like the Variable Matrix.
-- It sits under the bottom layer. The layer buttons in its header put it under another layer; you can also drag **BG** in the layer stack.
+- It sits under the bottom layer. Drag **BG** in the layer stack to put it under or over another layer.
 - The module folds and locks like the others.
 - Its own filters are on the **bg** page of Krack'd FX.
 - It is saved with presets.
@@ -1103,6 +1108,23 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.8.0
+
+- **3D models match the file:** true proportions, real outer normals, and dots that follow the shape, arms and legs included.
+- **More file types:** GLB, glTF, STL, PLY and FBX as well as OBJ. Drop one on the visualizer or use **Import 3D model** in Variable Matrix › Custom.
+- **New model settings:** Fit, which way is up, size, and hide the far side.
+- Big models load in the background.
+
+### 1.7.0
+
+- **Layer stack:** each slab shows its layer's live picture.
+- **Layers tab:** sits above the Krack tab, and its window is only as tall as its contents.
+- **Effect previews:** rest the pointer on an effect, or press and hold it on a phone, and a picture of it pops out.
+- **Faster effects:** color effects that sit next to each other are drawn in one pass.
+- **Smoother switching:** effects are prepared in the background when you open their group, so switching one on doesn't stop the picture (in browsers that support it).
+- **Stems:** SCNet downloads half as much on devices without a usable graphics card.
+- **Backgrounds:** the layer buttons in the header are gone. Drag **BG** in the layer stack instead.
 
 ### 1.6.0
 - **Layers moved out of the picture:** one layer stack for order, on and off, blend and opacity. A drawer on the viewer's edge on computers, a folding section under the picture on phones.
