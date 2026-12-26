@@ -1,10 +1,10 @@
-# KracKill$ Vision v1.8.0
+# KracKill$ Vision v1.10.0
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.8.0, shown in the header (see the [change log](#change-log)).
+- **Version:** 1.10.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -50,13 +50,15 @@ Audio, video and images are processed on your computer and are never uploaded.
 
 ## Quick start
 
-1. Open the app. The startup mix plays once, from your first click or key press.
-2. To use your own audio, pick an input in **Timeline & Waveform**: **Open audio file…**, **Mic**, **Tab audio** or **Demo**.
-3. Press **Play**.
-4. Shape the look in the side modules. Each change applies to the selected layer.
+1. Open the app. The first visit offers a 90 second tour: a drawn mouse works the real controls, shows the lyric editor, rolls Release the krack, opens the Canvas builder, and leaves you with a finished look. **Just start** skips it.
+2. Press **Open your song** in **Timeline & Waveform** (or pick **Mic**, **Tab audio** or **Demo** as the input). The levels are set to the song.
+3. Pick a look in **Variable Matrix › Quick start** (**+ 4 looks** shows the rest), then change Reaction, Wave height, Sphere size, Glow or Auto orbit.
+4. For more, press **All settings**, open the side modules, or press **Find** (or the `/` key) and type what you want. Each change applies to the selected layer.
 5. Set the format in **Export Module** and press **Export render**.
 
-For a random starting point, press **Release the krack** in the visualizer (see [Release the krack](#release-the-krack)).
+![The 12 starting looks](docs/pics/looks.jpg)
+
+For words on screen, press **Get lyrics**. For a random starting point, press **Release the krack** in the visualizer (see [Release the krack](#release-the-krack)).
 
 For lyric-driven pages: split stems, open **Lyrics** and press **Transcribe** (or paste the words), then set a layer's source to **Lyrics** (see [Lyrics](#lyrics) and [Lyrics layer](#lyrics-layer)).
 
@@ -249,6 +251,7 @@ The module has no header, so the window takes that height.
 | 6 | Grid style | Each press moves the selected layer to the next grid style: all dots (three dots), all lines (three stacked lines), then dots and lines (a small dot grid). The icon shows the current style. |
 | 7 | Views | Preset camera views: centre, front, back, top, bottom, both sides. |
 | 8 | Reset camera | The small camera inside a counter-clockwise arrow. Returns the camera to the Front view. |
+|   | Lock camera to the shape | The target beside Reset camera. The camera of the selected layer follows its waveform, model or 3D video and always turns around it; zooming can't pass it. Each layer has its own. Camera paths still play as drawn. |
 | 9 | Forms | Volume, Plane, Tunnel, Sphere, Ring, Helix, Custom (shaped by an image or a 3D model). Switching between forms morphs the points smoothly; switching to or from Volume or a 3D model, which have their own point layouts, changes at once. |
 | 10 | Release the krack | One-press random look for the selected layer. See below. |
 
@@ -309,6 +312,8 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 | 8 | LFO 1 and 2 | Shape (sine, triangle, saw up/down, square, pulse, random steps, smooth random), rate (4 bars to 1/16, triplets, or free Hz) and phase. The bar next to the name shows the current value. |
 | 9 | Lock | Keeps this module out of undo and redo (every module header has one). |
 
+- **New songs:** gain, tilt, floor and ceiling are set when a song is opened. Levels you set yourself are left alone. **On each new song** turns this off.
+- **Reaction (smooth to punchy)** in Quick start sets Attack, Peak decay and Sensitivity together.
 - **Editing bands:** click a band (or its colour box) to edit it, and drag band edges on the graph. Linked edges move together.
 - **Bands as sources:** the bands are the reactive sources offered in Variable Matrix.
 - **Tempo:** detected once from a loaded track (60–200 BPM, first beat included). Mic and tab audio follow the live beat. Tap or type to override. The tempo is shared by all layers.
@@ -356,10 +361,12 @@ At the same moment a shockwave ripples from the left edge across the whole visua
   - Mirror puts low frequencies at the seam and high frequencies opposite it.
   - Crossfade gives one full 20 Hz – 20 kHz sweep.
 - **Custom:** the image or 3D model for the Custom form, per layer.
+  - Model size, Sound reaction, Form height, Cut-out and Backdrop have sockets, so they can follow the music.
   - Float value uses brightness as elevation (Cut-out hides the dark background so the form keeps the picture's silhouette); RGB value uses R, G, B as Y, X, Z positions.
-  - **3D model:** the dots sit on the model's outer surface, and the sound pushes them straight out from it. Reads GLB, glTF (pick the .bin with it), OBJ, STL, PLY and FBX, up to 2 million triangles (400,000 on phones). PLY scans with only points work too. Animated models come in as a still pose. Nothing is uploaded.
+  - **3D model:** the dots sit on the model's outer surface, and the sound moves them straight out from it and back. Reads GLB, glTF (pick the .bin with it), OBJ, STL, PLY and FBX, up to 2 million triangles (400,000 on phones). PLY scans with only points work too. Nothing is uploaded.
     - **Fit:** Outline follows the shape at every height, with each arm and leg as its own loop. Surface spreads the dots evenly. Wrap is an even grid seen from the middle.
     - **Normals:** the file's own are used when it has them; otherwise they are worked out, keeping hard edges. Faces that point inward are turned round.
+    - **Animation (computers, GLB and glTF):** the model's first clip goes into a video lane as a looping block. Trim, move and loop it like a video. With several clips, press one to put it in a free lane at the playhead; where two blocks meet, the later one fades in. **Animation** switches it off and on. Phones and FBX files show a still pose.
     - **Which way is up**, **Model size** and **Far side** (hides the dots facing away) are below it.
     - Presets carry the model unless it is very detailed. Presets saved with an OBJ before 1.8 keep their old look; pick a Fit to update them.
     - Not read: models compressed with Draco or meshopt, USDZ, and project files (Blender, Cinema 4D, Maya). Export those as GLB.
@@ -379,6 +386,7 @@ The tab shows only the settings that apply to the selected layer's form, and eve
 | # | Setting | Use |
 |---|---|---|
 | 1 | Category | **Shape** in the category list. |
+|   | On 3D models | Bend, Twist and End wiggle work from the feet up: Bend X leans the model back or forward, Bend Y left or right. |
 | 2 | Bend X / Bend Y | Volume, Plane, Tunnel and Helix run front to back along Z. **Bend X** curves them up or down, **Bend Y** left or right. |
 | 3 | Bend position | Where the curve starts, from the front (newest) end. |
 | 4 | Bend falloff | How much of the length the curve takes. A short falloff gives a tight corner. |
@@ -498,7 +506,9 @@ The target cursor and the setting highlight give two levels of feedback: which m
 |---|---|---|
 | 1 | Input | Demo, Mic, Tab audio, or an audio file. The startup mix loads on the first click or key press, unless you pick another input first, and plays once. |
 | 2 | Transport | Play/Pause and Loop. Press Loop to repeat the marked section, hold it to clear the section. |
-| 3 | Split stems / model / Load stems… / Model files… | Splits the track into 4 stems with the chosen model: **Spleeter**, **SCNet** (cleaner), or with WebGPU **RoFormer + Spleeter** and **RoFormer + SCNet** (best). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
+|   | Open your song | Opens an audio file. |
+|   | Stem tools | Shows the split model, Load stems, Model files, Drive visuals, Save stems and Audio input preview. Open by itself once there are stems. |
+| 3 | Split stems / model / Load stems… / Model files… | First shows the memory it needs and, after the first split on this device, how long it takes. **Only the loop** splits just the marked part. Splits the track into 4 stems with the chosen model: **Spleeter**, **SCNet** (cleaner), or with WebGPU **RoFormer + Spleeter** and **RoFormer + SCNet** (best). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
 | 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings; while it is on, exports use that stem mix too (volume, mute and solo). |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
 | 6 | Game | (Computers only) Turns the mini game on or off. Off by default. |
@@ -572,6 +582,7 @@ The **Cam** lane under the video lanes keyframes the selected layer's camera, in
 | **RoFormer + Spleeter** (computers with WebGPU) | The vocal comes from Mel-Band RoFormer (Kimberley Jensen's checkpoint, MIT; ONNX by audiojs), about 12 dB vocal SDR against Spleeter's 7. The rest of the mix (the track minus that vocal) then goes through Spleeter for drums, bass and other, which split far cleaner with the voice already out. The model (464 MB) is downloaded once into the working folder (`models/mel-roformer`) and runs on the GPU in 8 s pieces. A 3-minute song takes about 1–3 minutes on a recent GPU. |
 | **SCNet** (computers and Android) | SCNet (Tong et al., MIT; int8 ONNX by audiojs, 13 MB): all four stems, about 9.4 dB drums SDR against Spleeter's 6.7. Runs on the GPU where WebGPU is available, otherwise on the CPU (it also switches to the CPU if the GPU fails, as some phones' GPUs do), in 11 s pieces. Saved once (working folder on computers, the browser's own storage on phones). |
 | **RoFormer + SCNet** (WebGPU; computers and Android) | The RoFormer vocal, then SCNet on the rest for drums and bass; Other is what's left, so the stems still add up to the track. The cleanest option. On phones both models (about 480 MB) are kept in the browser's storage; where that storage can't be used (some in-app browsers, private tabs, a full phone) they're downloaded for the session instead. A phone needs a lot of memory for RoFormer, so start with a short track. |
+| **Acapella only** (every way above) | A switch in the Split stems window. You get the vocal, and the rest of the track stays together as one Music lane. Spleeter then loads one model (20 MB) instead of four, and RoFormer skips its second pass. **Save stems** saves just the acapella. |
 | **Load stems…** (every device) | Uses stems you made elsewhere (UVR, MVSEP, a DAW). Pick up to four audio files; they're matched by name (vocals, drums, bass, other or instrumental), and unnamed ones fill the rest in order. A missing stem is silent. Each is fitted to the track's length and sample rate, and a length mismatch is reported. |
 
 - **What stems change:** what drives the visuals, the vocal used by Lyrics (Transcribe and Auto-time), and stem exports. Stems can also be sources in Variable Matrix: each stem lane's level (after its volume, mute and solo) is scaled to that stem's own loud parts, so it swings 0–1 with nothing to set.
@@ -582,6 +593,7 @@ The **Cam** lane under the video lanes keyframes the selected layer's camera, in
 
 | Item | Behaviour |
 |---|---|
+| Model animations | An animated 3D model's clips sit here as blocks with small poses of the model. They have no sound. |
 | Files | MP4, MOV or WebM, up to 1 GB, so the clip's audio can still be decoded in memory. |
 | Loading | Click an empty lane or drop a file on it. Files open locally (blob URLs) and are never uploaded. |
 | Trim and place | Drag the bars at the ends of a clip to trim it. Drag the middle to move it on the timeline. |
@@ -664,7 +676,8 @@ The words of the vocal, each with a start and end time. They drive [Lyrics layer
 
 | # | Control | Use |
 |---|---|---|
-| 1 | Paste | Paste the words, one sung line per line. |
+| 0 | Get lyrics | One press does both steps: lifts the vocal (unless stems are already in), then writes the words with their times. Also beside **Lyrics** in Timeline & Waveform. The first time on a computer with WebGPU it asks for **Best** (Parakeet v3) or **Quick** (Whisper base). With words already in, it asks whether to keep them and only take the timing. Press again to cancel. |
+| 1 | Paste | Paste the words, one sung line per line. If the lyrics are already timed, the new text keeps the times of the words it shares with the old one; **Clear the timing** starts over, and **Undo text** brings the old words and times back. |
 | 2 | Import | `.txt` (words only), `.lrc` (line times, and word times in `<mm:ss.xx>` tags) or `.srt` (cue times). Words between two known times are spread by syllable count. |
 | 3 | Export .lrc | Saves the lyrics with a time for every word. |
 | 4 | Transcribe | Writes the words with their times from the vocal (see below). Press again to stop. |
@@ -672,10 +685,11 @@ The words of the vocal, each with a start and end time. They drive [Lyrics layer
 | 6 | Auto-time | Times the words you have from the audio: finds where the vocal is active and where syllables start, spreads the words by syllable count and snaps each to the nearest syllable start. |
 | 7 | Tap | Play the track and tap (or press **T**) as each word starts. Taps start at the selected word. |
 | 8 | Word list | Every word with its start time, by line. The word being sung is marked in the Wiki marker colour as the track plays. Click a word to jump the playhead to it and select it. |
-| 9 | Selected word | Edit the text. Start and end: type a time (`1:02.37` or `62.37`), click − / + for 0.01 s, or hold them (the step grows from 0.01 s to 0.25 s over 2 s); ↑ / ↓ in the box nudge 0.01 s (Shift: 0.25 s); **At playhead**. **Skip** (the previous word stays on screen), **Add after**, **Delete**. |
+| 9 | Selected word | Edit the text. Start and end: type a time (`1:02.37` or `62.37`), click − / + for 0.01 s, or hold them (the step grows from 0.01 s to 0.25 s over 2 s); ↑ / ↓ in the box nudge 0.01 s (Shift: 0.25 s); **At playhead**. Moving Start or End moves the other end by the same amount, so the word stays as long as it was. **Nudge** unlocks that: each end then moves on its own, to make the word shorter or longer. **Move the rest too**: every later word moves by the same amount. **Skip** (the previous word stays on screen), **Add after**, **Delete**. After you correct a word, **Change … more** corrects the same word everywhere. |
 
-- **Source:** Transcribe and Auto-time use the vocal stem when stems are split (much cleaner), otherwise the mix. With a loop range set, they work only inside it.
+- **Source:** Transcribe and Auto-time use the vocal stem when stems are split, otherwise the mix. Whisper hears the stem with half the music left in, because a bare stem makes it invent words. With a loop range set, they work only inside it.
 - **Saving:** the lyrics are kept in this browser with the track name.
+- **Start-up track:** its words come with the app, so the lyric looks work right away. They leave when you open your own song.
 
 #### Transcribe
 
@@ -702,7 +716,7 @@ A layer source that fills the frame with pages cutting on every sung word, with 
 
 - **Color amount:** from black and white to full colour. It comes after the aging. The sung word keeps its colour unless **Sung word** is set to follow Color amount.
 - **Paper aging:** old grunge paper over the page: mottled yellowing, darker scorched edges, soft water stains, foxing, small wrinkles and thumb marks (the same paper texture as Scripture pages). It changes with each cut. On Magazine styles it also sets the ink bleed; Modern pages age like old office prints instead (faded CMYK ink, photo colour smudged into the margins, inky fingerprints). On the Ransom desk it touches only paper; the wood and scissors get the colour and the darker frame edges only.
-- **Subjects (chance of pictures):** how often pages carry photos. On Encyclopedia, some pages get an article thumbnail from the photo pack; on Modern pages and the Ransom desk, photos give way to plain tinted panels; Vintage switches to its text pages.
+- **Subjects (chance of pictures):** how often pages carry photos. On Encyclopedia, some article, list and title pages carry a picture from the photo pack, floated right of the text as on the site: it grows with the text, the lines beside it stop short of it, and the frame always crops it; on Modern pages and the Ransom desk, photos give way to plain tinted panels; Vintage switches to its text pages.
 
 ![Lyrics tab, Encyclopedia look](docs/pics/wiki.png)
 
@@ -807,6 +821,7 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 | 1 | Title / Session / Working folder | **Title**: the first part of file names (empty: the song name). **Session**: goes in every file name this session (empty: a number that counts up each time the app opens). **Working folder** (computers): where everything the app saves goes; **Choose** / **Change** sets it. |
 | 2 | Format | MP4 (H.264 + audio), MOV (H.264 + PCM, for editors), animated WebP, GIF. |
 | 3 | Aspect ratio / Resolution / Frame rate / Quality | 16:9, 9:16, 1:1, 4:3, 4:5, 21:9 · 480p to 1440p, and 2160p (4K) where the device can encode it · 24, 25, 30, 50, 60 fps · Small, Standard, High (see below). The viewport takes the chosen aspect ratio. |
+|   | Rendering | **Frame by frame** (default): every frame is drawn, none are repeated, and it can finish sooner or later than the song. **Live**: records while the song plays. Phones, 4K and the release pack are always frame by frame. |
 | 4 | Duration | **Loop** matches the loop, or the whole track when no loop is set. Otherwise type a length in seconds. |
 | 5 | Include grid | Includes the workspace grid in the render. |
 | 6 | Import to Resolve | Also writes a DaVinci Resolve timeline (.fcpxml) next to an MP4/MOV, with matching frame rate, resolution and length, the audio, beat markers, and split stems on their own tracks. In Resolve, use File › Import › Timeline. |
@@ -815,7 +830,8 @@ A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.ch
 | 9 | Export render | Renders the export. |
 
 - **What is exported:** only the visualizer, with no interface.
-- **How it renders:** in real time against the playing timeline on computers up to 1440p; frame by frame for 4K, the release pack, and phones. Video lanes, keyframes and clip audio are included.
+- **How it renders:** frame by frame, or live on computers up to 1440p if you choose it. Microphone, tab audio and WebM exports are always live.
+- **Cancelled or failed renders:** the finished part of an MP4 or MOV is a complete video. After a cancel you are asked whether to keep it; after an error it is saved with `_part` in its name. Video lanes, keyframes and clip audio are included.
 - **MP4 is one complete file** with the audio inside:
   - **AAC** at 96–192 kbps, the range every platform encoder accepts.
   - **Opus** where the browser has no AAC encoder. It plays in Chrome, Edge, Firefox, VLC and the Windows player. The finish message says when Opus was used.
@@ -871,7 +887,9 @@ Text, logos and borders over your exports. Open it with **Canvas builder** in th
 | 1 | Logo | Reacts to the startup mix; after that, only when switched on in Krack'd Theme › Logo. |
 | 2 | Log bar | Status readout. See below. |
 | 3 | Undo / redo | Steps through every change (Ctrl/⌘+Z, Ctrl/⌘+Shift+Z or Ctrl+Y). Locked modules keep their settings. See below. |
-| 4 | Preset manager | Save, name and recall presets, share them as codes, export or import the whole set. |
+|   | Find | Any setting, effect, look, shape, palette or button by name. Press `/` or Ctrl/⌘+K, type, and press Enter to go to it. Everyday words work too (subtitles, vertical, logo). |
+| 4 | Preset manager | Save, name and recall presets, share them as codes, export or import the whole set. Also **Save project** and **Open project…**. |
+|   | Files | The folder button, also beside **Export render**. Opens your working folder in the app: newest exports first, then stems, projects, lyrics and presets. Play a file, put a video in a lane, open a song or project, or press **System window** for the computer's own file window at that folder (a web page can't open Finder or Explorer). On phones, Firefox and Safari it lists what was saved since the app opened. |
 | 5 | OSC | Map settings to an outside OSC controller. |
 | 6 | Re-launch | The rocket button. Start over as on a first visit. See below. |
 
@@ -911,6 +929,7 @@ Text, logos and borders over your exports. Open it with **Canvas builder** in th
 | 3 | Preset codes | Paste a code and **Load code**, or **Copy current** to share the current state. |
 | 4 | Cache file | **Export cache**, **Import cache…**, **Clear**. |
 
+- **Project file (.kkv):** one file with the look, your song, its stems, your videos and their places on the timeline, and the timed lyrics. Open it with **Open project…** or drop it on the app. Pictures added to DAO Style or the magazines are not included.
 - **Contents:** a preset holds all three layers and the top FX layer, plus video-lane keyframes and routing, and the camera path.
 - **Naming:** presets are numbered by default and can be named.
 - **Codes:** a single preset can be shared as a text code.
@@ -1108,6 +1127,23 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.10.0
+
+- **First visit:** a 90 second tour, a Quick start page with 12 looks (lyrics, DAO Style, Head, 3D models), and the palette, timeline and Export open by default.
+- **Get lyrics:** one press lifts the vocal and writes the timed words.
+- **Lyrics:** moving a word's start or end keeps its length (**Nudge** unlocks it), new text keeps the old timing, and one press corrects a word everywhere.
+- **Files:** the folder button, at the top and beside Export render, lists your exports, newest first.
+- **Find:** press `/` and type any setting, effect or button.
+- **Project files:** the look, song, stems, videos and lyrics in one file.
+- **Exports:** frame by frame on computers too, and a cancelled or failed render keeps its finished part.
+- **Stems:** Acapella only skips the other stems, a loop can be split on its own, and memory and time show first.
+- **Reaction:** levels are set to each new song, plus one smooth to punchy control.
+- **Animated 3D models (computers):** GLB and glTF animations play, as looping blocks in the video lanes.
+- **3D models:** they react more clearly, and can bend, twist and stretch.
+- **Camera:** a lock that follows the shape, and zooming out no longer drifts away.
+- **Encyclopedia pages:** pictures sit beside the text, grow with it and run off the frame.
+- **Graphics restart:** the picture comes back by itself.
 
 ### 1.8.0
 
