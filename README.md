@@ -1,10 +1,11 @@
-# KracKill$ Vision v1.10.0
+# KracKill$ Vision v1.11.0
 
 A browser-based 3D audio visualizer in one HTML file. It shows the spectrum of an audio input as a volume of points, stacks three layers with filters (plus a top filter layer over the whole picture), splits stems, transcribes and times lyrics, cuts lyric-driven pages (encyclopedia, illuminated scripture or ransom-note cut-outs), draws reactive backgrounds, sings the lyrics with a 3D anatomical head, places video clips and camera moves on a timeline and exports video.
 
 - **Hosted:** https://whatiphmedia.github.io/KracKill-Vision-v1.0/
 - **Offline:** download `index.html` and open it in a browser.
-- **Version:** 1.10.0, shown in the header (see the [change log](#change-log)).
+- **Windows app (test version):** see [Windows app](#windows-app).
+- **Version:** 1.11.0, shown in the header (see the [change log](#change-log)).
 
 Audio, video and images are processed on your computer and are never uploaded.
 
@@ -13,6 +14,7 @@ Audio, video and images are processed on your computer and are never uploaded.
 ## Contents
 
 1. [Quick start](#quick-start)
+   - [Windows app](#windows-app)
    - [Examples](#examples)
 2. [Layout](#layout)
 3. [Design rules](#design-rules)
@@ -50,7 +52,7 @@ Audio, video and images are processed on your computer and are never uploaded.
 
 ## Quick start
 
-1. Open the app. The first visit offers a 90 second tour: a drawn mouse works the real controls, shows the lyric editor, rolls Release the krack, opens the Canvas builder, and leaves you with a finished look. **Just start** skips it.
+1. Open the app. The first visit offers a two minute tour with light sounds, over the drop of the start-up song: a drawn mouse works the real controls, shows the lyric editor, rolls Release the krack, opens the Canvas builder, and leaves you with a finished look. **Just start** skips it.
 2. Press **Open your song** in **Timeline & Waveform** (or pick **Mic**, **Tab audio** or **Demo** as the input). The levels are set to the song.
 3. Pick a look in **Variable Matrix › Quick start** (**+ 4 looks** shows the rest), then change Reaction, Wave height, Sphere size, Glow or Auto orbit.
 4. For more, press **All settings**, open the side modules, or press **Find** (or the `/` key) and type what you want. Each change applies to the selected layer.
@@ -61,6 +63,24 @@ Audio, video and images are processed on your computer and are never uploaded.
 For words on screen, press **Get lyrics**. For a random starting point, press **Release the krack** in the visualizer (see [Release the krack](#release-the-krack)).
 
 For lyric-driven pages: split stems, open **Lyrics** and press **Transcribe** (or paste the words), then set a layer's source to **Lyrics** (see [Lyrics](#lyrics) and [Lyrics layer](#lyrics-layer)).
+
+### Windows app
+
+A standalone version for 64-bit Windows 10 and 11, made from the same source as the web page. It is a test version.
+
+1. Download `KracKill-Vision-1.11.0-portable.exe` from [Releases](https://github.com/whatiphmedia/KracKill-Vision-v1.0/releases) (307 MB) and open it. There is no installer: on first start it unpacks itself (about 580 MB) into your own app data folder.
+2. The app isn't signed, so Windows may show "Windows protected your PC". Its SHA-256 checksum is on the release page, so you can compare it first. Then choose **More info** and **Run anyway**.
+3. If it doesn't start, a window offers safe mode and the start log.
+
+What it adds to the web version:
+
+- **8K video** (HEVC) and **10-bit** export on NVIDIA cards. New, and still being tested on real cards.
+- **Ultra:** the picture is drawn larger and scaled down for smoother edges.
+- **NVIDIA boost (optional):** faster stem split and clip depth, and a larger lyrics model. It downloads only when you ask for it (**Alt › Engine**), and every file is checked.
+- **Larger clips** and more dots in 3D scenes.
+- **Frame report** and **Find what loads the graphics card** (**Alt › Engine**). They copy text to your clipboard and send nothing.
+
+Tested on one PC with an RTX 3090 Ti. AMD and Intel cards are not tested yet.
 
 ### Examples
 
@@ -110,10 +130,10 @@ These rules were set for the project and explain most of the choices below.
 - **Free and open.** Anyone who needs visuals can use it. There are no accounts and no paid services.
 - **Self-contained.** Everything runs from the one file, including the startup mix. The only outside files are the model runtime and the stem and transcription models. They are fetched when you run the tool that needs them, checked against a published checksum, and kept in memory for that session only (see [Hosting and model files](#hosting-and-model-files)). Wikipedia lookups are off unless you turn them on.
 - **No access to other user data.** Settings stay in this browser. Presets move between sessions as files you export and import yourself.
-- **Stems drive visuals only.** You always hear the original mix. Stem volume, mute and solo change only what drives the picture.
+- **Volume never shapes the picture.** The picture reads the sound before any volume slider. Volume, mute and solo change what you hear; stem and clip levels also go into exports, Out does not.
 - **Works across browsers and on phones** where the browser allows it.
 - **Light.** Effects are drawn with plain 2D canvas or CSS, measured for frame cost, and batched (one draw per colour and brightness step, not per block). Heavy work (stems, transcription, lookups) runs in background workers, so the picture keeps its frame rate.
-- **Frames go where they can be seen.** Anything you can't clearly see in the moment stops its processing: off screen, folded away, or covered (the start-up splash, the Re-launch glitch). During the busiest moment, the big rocket, the purely decorative parts draw every other frame. The app is capped at 60 frames a second, and this keeps it there.
+- **Frames go where they can be seen.** Anything you can't clearly see in the moment stops its processing: off screen, folded away, or covered (the start-up splash, the Re-launch glitch). During the busiest moment, the big rocket, the purely decorative parts draw every other frame. The small animations take turns, and slow down before the picture does.
 - **Room for the picture.** The visualizer gets every pixel it can: it has no header, and nothing else (such as the mini game) takes height from it.
 - **Rhythm.** How things open and close matters as much as how they look. Glows and fades ease in and out with a smooth falloff, never a hard step, and linked effects end together.
 
@@ -124,6 +144,7 @@ These rules were set for the project and explain most of the choices below.
 - **Same look at every size.** Effects are scaled to the picture, not to the pixels, so the preview, the viewport and a 1440p export match.
 - **Lighter compression.** Blur and fast motion broke up under the old bitrate. Exports now aim for near-constant quality, at a higher rate.
 - **Clips loop on their own.** A short clip can fill a whole track without touching the track's loop.
+- **Two kinds of button.** Raised does something now (Export, Reset, Split stems). Flat with a highlight picks or switches something. Play is raised and stays lit while it runs.
 - **Fewer controls.** Module headers fold and open on a click, so the arrow buttons went.
 
 - **Lyrics and the Lyrics layer.** Words are part of a track's picture. The Lyrics layer turns each sung word into a hard cut to a page with that word marked (an encyclopedia page, or an illuminated manuscript with the word in gold leaf), so the visual follows the vocal, not only the spectrum. The page is its own full-frame layer, so it blends, filters and exports like any other.
@@ -260,7 +281,7 @@ The module has no header, so the window takes that height.
 - **Blend modes:** Normal, Add, Screen, Lighten, Darken, Multiply, Overlay, Soft light, Difference, Exclusion, Subtract, Color dodge.
 - **Camera:** each layer has its own camera: view, Camera settings, shake and Cam lane path. Drag to orbit, Shift-drag to pan, scroll to change distance; this moves the selected layer's camera. Camera settings in Variable Matrix › Camera can follow the music.
 - **Per-layer state:** each layer has its own geometry, spectrum history, calibration, Vision, FX, mask and video settings.
-- **Frame rate:** the viewport runs at up to 60 fps, including on 120 / 144 Hz screens. Exports are not capped.
+- **Frame rate:** the viewport aims for 60 fps and draws on whole screen refreshes, so motion stays even. A 144 Hz screen gets 72, a 120 Hz screen 60. Exports are not capped.
 
 #### Release the krack
 
@@ -340,7 +361,7 @@ At the same moment a shockwave ripples from the left edge across the whole visua
 
 **Reactivity.** A setting with a source moves by *source × amount × its range* around its base value.
 
-- **Sources:** Level, Beat, Red (bass), Green (mids), Blue (treble), the reactive bands, and the four stem lanes once they are split (each auto-scaled to its stem; lane volume, mute and solo apply).
+- **Sources:** Level, Beat, Red (bass), Green (mids), Blue (treble), the reactive bands, and the four stem lanes once they are split (each auto-scaled to its stem).
 
 **Categories:**
 
@@ -426,8 +447,11 @@ These are post filters, run on top of Krack'd Vision, both live and in the expor
 - **Z depth (video):** depth for the layer's video or photo. Views: depth map, fog, depth of field, keep near, keep far, parallax and relief light.
    - **Depth from the phone** is used first when the file has it: iPhone Portrait photos and Cinematic clips, Android depth photos and clips with a depth track. Nothing is downloaded or computed. iPhone depth needs a browser that reads that format; Safari is the best bet. When sending from an iPhone, keep all photo data, or the depth is removed.
    - **Otherwise a model works it out** on your computer or phone: Depth Anything V2 Small, downloaded once (about 50 MB for a graphics card, 27 MB for the processor) and checksum-verified. It runs only when the picture changes and blends in between. Depth fills in while the clip plays, and an export finishes what is missing first.
+   - **Photos** use finer detail. Computers whose graphics card supports it can switch **Photo depth** to **Sharper** (Depth points settings): Depth Anything 3 Mono Large, 352 MB, downloaded once and checksum-verified, then used for every photo.
+   - **Clips** can switch **Clip depth** to **Steady** on computers (Depth points settings): Video Depth Anything Small, 117 MB, downloaded once and checksum-verified. It reads 32 frames together so depth stops flickering. It works while the song is stopped, and exports finish what is missing.
    - **Depth from:** another video lane can be the depth map (white is near), for depth videos made by LiDAR apps.
 - **Lens:** barrel, fish eye or dome. **Edge detect:** Sobel or Frei-Chen. Presets made with the older separate effects still load as they were.
+- **Liquid chrome finishes:** Chrome, Gold, Deep gold, Rose gold, Copper, Black steel, Brushed steel, Heated titanium, Molten, Oil slick and Palette.
 - **New in 1.6:** Oil paint, Liquid chrome, Voxel, Halation, Feedback tunnel, Motion smear, Slice glitch and Photocopy.
 - **Version** (Dither, ASCII, Pixel sort, Datamosh): Original or New. Older presets stay on Original.
 - **Vignette:** oval or circle, colour and centre. It replaces Lens circle; older presets load as a circle vignette.
@@ -507,9 +531,9 @@ The target cursor and the setting highlight give two levels of feedback: which m
 | 1 | Input | Demo, Mic, Tab audio, or an audio file. The startup mix loads on the first click or key press, unless you pick another input first, and plays once. |
 | 2 | Transport | Play/Pause and Loop. Press Loop to repeat the marked section, hold it to clear the section. |
 |   | Open your song | Opens an audio file. |
-|   | Stem tools | Shows the split model, Load stems, Model files, Drive visuals, Save stems and Audio input preview. Open by itself once there are stems. |
+|   | Stem tools | Shows the split model, Load stems, Model files and Save stems. Open by itself once there are stems. |
 | 3 | Split stems / model / Load stems… / Model files… | First shows the memory it needs and, after the first split on this device, how long it takes. **Only the loop** splits just the marked part. Splits the track into 4 stems with the chosen model: **Spleeter**, **SCNet** (cleaner), or with WebGPU **RoFormer + Spleeter** and **RoFormer + SCNet** (best). **Load stems…** uses stems you made elsewhere. **Model files…** loads the Spleeter and Whisper model files from your computer for fully offline use, for this session. See [Stems](#stems). |
-| 4 | Drive visuals / Save stems / Audio input preview | **Drive visuals:** the stem mix drives the picture instead of the full mix. **Save stems:** writes the stems to files. **Audio input preview:** lets you hear the stem settings; while it is on, exports use that stem mix too (volume, mute and solo). |
+| 4 | Save stems / volume sliders | **Save stems** writes the stems to files. **Volume sliders** (Out, stems, clips) run in dB from silence to +6; Ctrl or Cmd+click, or a double tap, returns one to 0 dB. Touch a stem slider, mute or solo and you hear the stem mix. |
 | 5 | Lyrics | Opens the lyrics editor (see [Lyrics](#lyrics)). |
 | 6 | Game | (Computers only) Turns the mini game on or off. Off by default. |
 | 7 | Ruler | Drag to scrub. It shows the whole track and marks the zoomed window. |
@@ -802,7 +826,9 @@ Every cut is a new magazine page with the line so far as its headline and the su
 A layer source showing CHIMERA's anatomical head ([chimera.audio](https://www.chimera.audio/)) mouthing the timed lyrics, with each word popping out at the mouth. Set a layer's source to **Head** in the visualizer; the settings are in Variable Matrix › Head.
 
 - **Mouth:** the lyrics' words become phonemes (CMU dictionary, spelling rules for the rest), and the jaw, lips and tongue are planned to fill each word's own start and end. Edit the timing in Lyrics and the head follows. The vocal level can open the jaw further (**Jaw from level**). With no lyrics, the mouth follows the vocal level.
-- **Made of:** **Waveform** builds the head from the layer's own volume, so Wave height, Noise, Size by volume, colour modes, Volume and Transform all apply, and **Time runs** sends the spectrum history down, up or out from the mouth. **CHIMERA** uses its own drawing and colours.
+- **Made of:** **Waveform** builds the head from the layer's own volume, so Wave height, Noise, Size by volume, colour modes, Volume and Transform all apply, and **Time runs** sends the spectrum history down, up or out from the mouth. **CHIMERA** uses its own drawing and colours. **Eyes and teeth** shows only those, solid. **Low poly** is a solid head of flat facets with moving jaw and lips: palette, clay, chrome, gold or neon surface, **Facets** and **Edges**. **Light** (all solid parts): angle, height, strength, shadow fill, rim light and orbit, in white, a palette color or two tones; plug in the beat for a flash.
+- **Teeth and eyes:** human, vampire, shark or gapped teeth, in bone, gold, rose gold, chrome, black steel, iced or glow. **Covers** puts the metal on every tooth, a top or bottom grill, both, or the fangs. Eyes are human, cat, black, spiral or glow. **Solid eyes and teeth** puts them inside the other two heads.
+- **Effects:** Slices, Shatter, Melt, Time twist, Split open, Big eyes and mouth, Blocks, Shout rings and Stutter (held poses and short repeats), plus up to seven more heads in a ring, row, totem or tunnel. Each has a socket and costs nothing at 0.
 - **Draw:** lines, spheres or both: the visualizer's grid style button.
 - **Face:** **Face hold** and **Face area** keep the face (a little of the forehead down to the top of the neck) from distorting; **X-ray** fades the skin and brightens the insides, or the reverse below 0; **Eyes** wander or look at the camera.
 - **Movement:** sway, nod on beats, spin, **Exaggerate** (jaw, lips and tongue past normal speech), **Mouth echoes** (fading copies of where they just were).
@@ -907,7 +933,7 @@ Text, logos and borders over your exports. Open it with **Canvas builder** in th
   ![Log bar effects](docs/pics/logbar_effects.png)
 - **The rocket lives in the Re-launch button.** Every flight, a new log line, Release the krack, the start-up fly-by or a Re-launch, starts with it leaving the button to the right and ends with it coming back through the log bar and parking in the button. On desktop it flies straight on from the bar's end into the button; on phones it goes out on the right and comes round from the left. On the way in it turns from the log bar's rocket colour to the button's.
 - **Full readout:** click the log bar (it highlights on hover) to drop down the whole log, live: every status line, Release the krack change, error and start-up step as it happens, newest at the bottom. It follows new lines while you are at the bottom and stays put while you read further up. Show all lines, only changes, or only problems; **Copy** puts the shown lines on the clipboard; **Download** saves the debug log file. The readout is 70% opaque over a frosted blur with faint scan lines, and on phones it is as wide as the modules. Click the bar again, click outside, press Esc or × to close it.
-- **Same line updating** (only numbers change, such as timers and percentages): the terminal glows to the right of the text instead of relaunching the rocket. It lingers for 12 seconds after the last line (Theme › Log bar › Effect hold), then fades.
+- **Same line updating** (only numbers change, such as timers and percentages): the terminal lights up to the right of the text instead of relaunching the rocket. It lingers for 12 seconds after the last line (Theme › Log bar › Effect hold), then fades.
 - **Progress:** a percentage in the line fills a progress rule under it.
 - **Text colour:** the theme colour with the most contrast against black, with no shadow, so the small letters stay crisp.
 - **Motion:** by default the rocket flies even when the system asks for reduced motion. Theme › Log bar › Motion can make it follow the Motion setting instead.
@@ -1011,7 +1037,7 @@ The 3D visualizer, Export and Timeline modules can't be minimized by height. Exp
 |---|---|
 | Layout | Modules are stacked in one column. **Session** comes first and **Timeline & Waveform** sits directly under the visualizer, so the input and transport are reachable without scrolling. **Audio Input Calibration** comes next, then the other modules. Variable Matrix and Export start rolled up with the other minimized modules. **Pinned** (inside the visualizer window, top right) keeps the visualizer at the top while the modules scroll. With a portrait export framing (9:16, 4:5) the visualizer unpins, fills the width at that shape and scrolls with the app. The page never scrolls sideways. |
 | Header strips | Each module's animated strip stays locked to its own module. |
-| Stem tools | **Split stems**, **Drive visuals**, **Save stems** and the stem lanes work on phones too, with Spleeter on every phone. On Android, also SCNet, and RoFormer + SCNet where Chrome has WebGPU, downloaded once into the browser's own storage and checked, as on desktop. iPhone and iPad use Spleeter only: SCNet needs more memory than Safari allows a tab. **Audio input preview** works on phones too. Model files stays desktop-only. Long tracks need a lot of memory (about 1.4 MB per second of audio for the four stems), so a phone may run out on very long tracks. |
+| Stem tools | **Split stems**, **Save stems** and the stem lanes work on phones too, with Spleeter on every phone. On Android, also SCNet, and RoFormer + SCNet where Chrome has WebGPU, downloaded once into the browser's own storage and checked, as on desktop. iPhone and iPad use Spleeter only: SCNet needs more memory than Safari allows a tab. **Audio input preview** works on phones too. Model files stays desktop-only. Long tracks need a lot of memory (about 1.4 MB per second of audio for the four stems), so a phone may run out on very long tracks. |
 | OSC | The OSC button is hidden on phones. |
 | iPhone and iPad | **Open file** is its own button (iOS blocks file pickers opened from a menu). Audio starts on the first tap, plays with the silent switch on (Safari 17+), and resumes after a call or app switch. **Tab audio** is off: no iOS or Android browser can capture other tabs or apps; use **Mic**. |
 | Video | The preview picture is drawn at a maximum of 480 px. |
@@ -1102,6 +1128,8 @@ To host your own copy:
 | UnifrakturMaguntia (j. 'mach' wust, after Peter Wiegel), Scripture look | SIL Open Font License 1.1 |
 | UnifrakturCook (j. 'mach' wust, after Peter Wiegel) and Grenze Gotisch (Omnibus-Type), Scripture capitals and k, x | SIL Open Font License 1.1 |
 | Depth Anything V2 Small (Lihe Yang et al.), ONNX files by onnx-community, Z depth effect | Apache-2.0 |
+| Depth Anything 3 Mono Large (ByteDance Seed), 4-bit ONNX file by Jens Duttke, photo depth | Apache-2.0 |
+| Video Depth Anything Small (ByteDance), ONNX file by looplj, steady clip depth | Apache-2.0 |
 | Magazine photos in `mags/` (Smithsonian Open Access, The Met Open Access, Library of Congress, NASA; list in `mags/CREDITS.md`), Magazine look | Public domain / CC0 |
 | Stock photos in `mags/` (Pexels, Kaboompics, Unsplash; marked in `mags/CREDITS.md`) | Each site's free licence (not public domain) |
 | The Delineator, 1924 (Internet Archive scan): illustrations, article text and paper grain in `mags/`, Magazine › Vintage | Public domain |
@@ -1127,6 +1155,22 @@ KracKill$ Vision is free and ongoing. If you build presets you are proud of, sha
 ---
 
 ## Change log
+
+### 1.11.0
+
+- **Head:** a low poly head, an eyes and teeth mode, grills, fangs, new eyes, nine effects and copies of the head.
+- **Depth points:** a photo or clip stands in the 3D space as dots, a surface or lines, and the sound moves through it. In Video › 3D space and Custom › Depth.
+- **Photos:** depth is worked out at higher detail, with an optional sharper model on computers.
+- **Clips:** an optional steady depth model on computers.
+- **Liquid chrome:** seven more metals.
+- **Volume:** sliders in dB, Ctrl+click for 0 dB, and volume no longer changes the picture.
+- **Listens to:** a shape, or each of its bands, can follow the full song or one stem.
+- **Tour:** slower, loops the drop, and has light sounds.
+- **Lock:** the viewer is locked in place by default.
+- **Faster interface:** about half the work per frame, on computers and phones. The log bar's glow and its slider are gone.
+- **Windows app:** first test version, on the [Releases](https://github.com/whatiphmedia/KracKill-Vision-v1.0/releases) page.
+- **Smoother:** Particles, Tracking and backgrounds no longer pause the picture when first switched on.
+- **Fixed:** shapes driven by drums or bass stayed still in frame by frame exports.
 
 ### 1.10.0
 
